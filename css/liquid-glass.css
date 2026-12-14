@@ -1,0 +1,855 @@
+/* ==========================================================================
+ *  Liquid Glass — 液态玻璃
+ *  Apple-style frosted glass for the Matery blog theme.
+ *
+ *  The optical refraction is generated at runtime by liquid-glass.js (meniscus
+ *  displacement + specular maps) and referenced from here with
+ *  `backdrop-filter: url(#lg-refract-*)`. Engines that cannot run SVG filters
+ *  inside backdrop-filter keep the plain frosted-glass look.
+ *
+ *  Design notes:
+ *    - reading surfaces (article body, article cards, tag cloud) are almost
+ *      opaque white / near black so long-form text stays comfortable;
+ *    - the theme's pink→cyan gradient only survives on the navigation bar and
+ *      the footer, i.e. the two big brand surfaces;
+ *    - tags and small controls follow the light / dark scheme instead of
+ *      carrying their own colour;
+ *    - no pointer-following highlight — surfaces react on hover through the
+ *      edge and the shadow instead.
+ * ========================================================================== */
+
+/* -------------------------------------------------------------------------
+ *  1. Reading surfaces — white (light) / near black (dark)
+ * ---------------------------------------------------------------------- */
+.lg-glass,
+article .card,
+#artDetail .card,
+#indexCard .card,
+.chip-container .card,
+#toc-aside .toc-widget {
+  --lg-blur: 12px;
+  --lg-sat: 185%;
+  --lg-tint: rgba(255, 255, 255, 0.95);
+  --lg-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.40) 0%, rgba(255, 255, 255, 0.05) 46%, rgba(255, 255, 255, 0.18) 100%);
+  --lg-edge: rgba(15, 23, 42, 0.08);
+  --lg-spec: rgba(255, 255, 255, 0.95);
+  --lg-depth: 0 14px 36px rgba(15, 23, 42, 0.10), 0 2px 8px rgba(15, 23, 42, 0.05);
+
+  position: relative;
+  background:
+    var(--lg-sheen),
+    var(--lg-tint);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) contrast(1.02);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) contrast(1.02);
+  border: 1px solid var(--lg-edge);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1.5px 1px 0 var(--lg-spec),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.30),
+    inset 1px 0 1px 0 rgba(255, 255, 255, 0.30),
+    var(--lg-depth);
+  transition: box-shadow 0.34s ease, border-color 0.34s ease, background-color 0.34s ease,
+              transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* -------------------------------------------------------------------------
+ *  2. Accent surfaces — pink to cyan (light) / neutral (dark)
+ * ---------------------------------------------------------------------- */
+.lg-pill,
+.btn-floating,
+.cover-btns a {
+  --lg-blur: 10px;
+  --lg-sat: 205%;
+  --lg-tint: linear-gradient(to right, rgba(255, 182, 193, 0.50) 25%, rgba(175, 238, 238, 0.50) 100%);
+  --lg-edge: rgba(255, 255, 255, 0.60);
+  --lg-spec: rgba(255, 255, 255, 0.90);
+  --lg-depth: 0 8px 24px rgba(15, 23, 42, 0.16);
+
+  position: relative;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.05) 48%, rgba(255, 255, 255, 0.16) 100%),
+    var(--lg-tint);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  border: 1px solid var(--lg-edge);
+  box-shadow:
+    inset 0 1.5px 1px 0 var(--lg-spec),
+    var(--lg-depth);
+  transition: box-shadow 0.34s ease, border-color 0.34s ease, background-color 0.34s ease,
+              transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* -------------------------------------------------------------------------
+ *  3. Prismatic rim
+ * ---------------------------------------------------------------------- */
+.lg-glass::after,
+article .card::after,
+#artDetail .card::after,
+#indexCard .card::after,
+.chip-container .card::after,
+.lg-pill::after,
+.btn-floating::after,
+.cover-btns a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.6px;
+  pointer-events: none;
+  background: linear-gradient(130deg,
+      rgba(125, 211, 252, 0.52) 0%,
+      rgba(255, 255, 255, 0.80) 26%,
+      rgba(196, 181, 253, 0.42) 55%,
+      rgba(253, 164, 175, 0.30) 78%,
+      rgba(255, 255, 255, 0.66) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0.55;
+  z-index: 2;
+}
+
+/* -------------------------------------------------------------------------
+ *  4. Chromium refraction upgrade
+ * ---------------------------------------------------------------------- */
+html.lg-svg-refract .lg-pill,
+html.lg-svg-refract header.navbar-fixed #navContainer.nav-wrapper,
+html.lg-svg-refract .cover-btns a {
+  backdrop-filter: url(#lg-refract-pill) blur(2px) saturate(200%) contrast(1.06) brightness(1.04) !important;
+}
+
+html.lg-svg-refract .lg-glass {
+  backdrop-filter: url(#lg-refract-card) blur(3px) saturate(185%) contrast(1.02) !important;
+}
+
+html.lg-svg-refract #artDetail .card {
+  backdrop-filter: url(#lg-refract-wide) blur(3px) saturate(185%) contrast(1.02) !important;
+}
+
+html.lg-svg-refract .btn-floating {
+  backdrop-filter: url(#lg-refract-drop) blur(1.5px) saturate(205%) brightness(1.06) !important;
+}
+
+/* third-party comment widgets: keep the frosted glass, but no refraction —
+   a white iframe next to a dispersing edge turns into a rainbow blob */
+html.lg-svg-refract #artDetail .giscus-card,
+html.lg-svg-refract #artDetail .valine-card,
+html.lg-svg-refract #artDetail .waline-card {
+  backdrop-filter: blur(10px) saturate(150%) !important;
+}
+
+/* -------------------------------------------------------------------------
+ *  5. Hover feedback
+ * ---------------------------------------------------------------------- */
+.lg-glass:hover,
+article .card:hover,
+#artDetail .card:hover,
+#indexCard .card:hover,
+.chip-container .card:hover,
+.lg-pill:hover,
+.btn-floating:hover {
+  border-color: rgba(15, 23, 42, 0.16);
+  box-shadow:
+    inset 0 2px 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.34),
+    inset 1px 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 20px 48px rgba(15, 23, 42, 0.16), 0 3px 10px rgba(15, 23, 42, 0.06);
+}
+
+.lg-glass:hover,
+article .card:hover,
+#artDetail .card:hover,
+#indexCard .card:hover,
+.chip-container .card:hover,
+.lg-pill:hover,
+.btn-floating:hover {
+  transform: translateY(-2px);
+}
+
+/* -------------------------------------------------------------------------
+ *  6. Top navigation — floating glass pill
+ * ---------------------------------------------------------------------- */
+header.navbar-fixed {
+  height: 76px;
+}
+
+header.navbar-fixed nav#headNav {
+  top: 12px;
+  height: 64px;
+  background: transparent !important;
+  opacity: 1 !important;
+  /* the theme gives the nav a wide drop shadow; on a transparent full-width
+     bar it paints a soft seam across the whole page — the pill has its own */
+  box-shadow: none !important;
+}
+
+header.navbar-fixed #navContainer.nav-wrapper {
+  height: 64px;
+  margin-top: 0;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(255, 255, 255, 0.10) 100%),
+    linear-gradient(to right, rgba(255, 170, 186, 0.86) 25%, rgba(160, 235, 235, 0.86) 100%);
+  -webkit-backdrop-filter: blur(13px) saturate(200%) contrast(1.05);
+  backdrop-filter: blur(13px) saturate(200%) contrast(1.05);
+  border: 1px solid rgba(255, 255, 255, 0.60);
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.36),
+    0 14px 38px rgba(15, 23, 42, 0.18),
+    0 2px 6px rgba(15, 23, 42, 0.07);
+}
+
+/* shrink the bar to its content and lay it out as a flex row */
+@media only screen and (min-width: 601px) {
+  header.navbar-fixed #navContainer.nav-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem;
+    width: 90%;
+    max-width: 1250px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: normal;
+  }
+
+  header.navbar-fixed #navContainer .brand-logo {
+    position: static;
+    display: flex;
+    align-items: center;
+    height: 64px;
+    line-height: normal;
+  }
+
+  header.navbar-fixed #navContainer .brand-logo a {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    line-height: normal;
+  }
+
+  header.navbar-fixed #navContainer .brand-logo .logo-img {
+    height: 32px;
+    padding-bottom: 0;
+    margin-right: 10px;
+  }
+
+  header.navbar-fixed #navContainer .nav-menu {
+    float: none;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    height: 64px;
+    line-height: normal;
+  }
+
+  header.navbar-fixed #navContainer .nav-menu li {
+    float: none;
+    display: flex;
+    align-items: center;
+    height: 64px;
+    line-height: normal;
+  }
+
+  header.navbar-fixed #navContainer .nav-menu li > a {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 64px;
+    padding: 0 0.85rem;
+    line-height: normal;
+    border-radius: 999px;
+  }
+
+  header.navbar-fixed #navContainer .nav-menu li > a i {
+    display: inline-block;
+    height: auto;
+    line-height: 1;
+    font-size: 1.05rem;
+  }
+
+  /* the active page gets a small glass pill, aligned with the bar */
+  header.navbar-fixed #navContainer .nav-menu li.active {
+    background-color: rgba(255, 255, 255, 0.46);
+    border-radius: 999px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  }
+}
+
+/* keep the cover flush with the top of the page */
+.index-cover {
+  margin-top: -76px !important;
+}
+
+/* the same for every other page that carries a cover header */
+.pd-header {
+  margin-top: -76px !important;
+}
+
+/* narrow screens: a plain full-width glass bar instead of a floating pill */
+@media only screen and (max-width: 600px) {
+  header.navbar-fixed {
+    height: 68px;
+  }
+
+  header.navbar-fixed nav#headNav {
+    top: 0;
+    height: 56px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.14) 58%, rgba(255, 255, 255, 0.28) 100%),
+      linear-gradient(to right, rgba(255, 182, 193, 0.52) 25%, rgba(175, 238, 238, 0.52) 100%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(200%);
+    backdrop-filter: blur(12px) saturate(200%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.52);
+    box-shadow: inset 0 -1px 1px 0 rgba(255, 255, 255, 0.36), 0 8px 24px rgba(15, 23, 42, 0.16);
+  }
+
+  .index-cover {
+    margin-top: -56px !important;
+  }
+}
+
+/* -------------------------------------------------------------------------
+ *  7. Cover headline on a sheet of white glass
+ * ---------------------------------------------------------------------- */
+/* the cover headline stays plain text — no backing panel */
+.bg-cover .brand {
+  background: none;
+  border: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* keep the headline legible in both schemes: the theme broad
+   DarkMode .title selector used to drop it to 60% white */
+.bg-cover .title,
+.bg-cover .post-title {
+  color: #ffffff !important;
+}
+
+.bg-cover .description {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+body.DarkMode .bg-cover .title,
+body.DarkMode .bg-cover .post-title {
+  color: #ffffff !important;
+}
+
+body.DarkMode .bg-cover .description {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+/* -------------------------------------------------------------------------
+ *  8. Footer — floating glass panel
+ * ---------------------------------------------------------------------- */
+footer.page-footer {
+  background: transparent !important;
+  padding: 0 16px 16px;
+  opacity: 1 !important;
+}
+
+footer.page-footer > .container {
+  position: relative;
+  width: 90%;
+  max-width: 1250px;
+  padding: 16px 0.75rem;
+  border-radius: 24px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(255, 255, 255, 0.10) 100%),
+    linear-gradient(to right, rgba(255, 170, 186, 0.82) 25%, rgba(160, 235, 235, 0.82) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(200%) contrast(1.04);
+  backdrop-filter: blur(14px) saturate(200%) contrast(1.04);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.88),
+    0 16px 42px rgba(15, 23, 42, 0.18),
+    0 2px 8px rgba(15, 23, 42, 0.07);
+}
+
+/* the page always ends with the footer, no bare background strip below it */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+footer.page-footer {
+  margin-top: auto;
+}
+
+/* -------------------------------------------------------------------------
+ *  9. Article cards
+ * ---------------------------------------------------------------------- */
+article .card {
+  border-radius: 18px;
+}
+
+article .card .card-content {
+  background: transparent;
+}
+
+/* the wrapper around every timeline card is a white plate with a 5px radius;
+   it showed through the card 18px corners as a square white block */
+#cd-timeline .cd-timeline-content {
+  background: transparent !important;
+  border-radius: 18px;
+  box-shadow: none !important;
+}
+
+body.DarkMode #cd-timeline .cd-timeline-content {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* one single shape: no separate white block below the picture */
+#cd-timeline .card,
+#cd-timeline .cd-timeline-content .card {
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+#cd-timeline .card .card-content {
+  border-top: none !important;
+}
+
+/* the card footer used to be a separate grey block with its own divider */
+article .card .card-action,
+#cd-timeline .card .card-action,
+#artDetail .card .card-action {
+  background-color: transparent !important;
+  border-top: none !important;
+  box-shadow: none !important;
+}
+
+#cd-timeline .card .card-image img {
+  border-radius: 0;
+}
+
+#artDetail .card {
+  background:
+    var(--lg-sheen),
+    var(--lg-tint) !important;
+  box-shadow:
+    inset 0 1.5px 1px 0 var(--lg-spec),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.30),
+    0 20px 50px rgba(15, 23, 42, 0.12),
+    0 2px 8px rgba(15, 23, 42, 0.06) !important;
+}
+
+.chip-container .card {
+  border-radius: 22px;
+}
+
+/* -------------------------------------------------------------------------
+ *  10. Images inside the article — GitHub README style
+ *
+ *  Inline, centred, rounded and framed, so a picture reads as part of the
+ *  text instead of floating on top of it.
+ * ---------------------------------------------------------------------- */
+#articleContent .img-item {
+  text-align: center;
+  margin: 1.5em 0;
+  padding: 0;
+  background: transparent !important;
+}
+
+#articleContent img,
+#articleContent video,
+#articleContent iframe {
+  display: block !important;
+  float: none !important;
+  margin: 0 auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+#articleContent p img,
+#articleContent li img {
+  display: inline-block !important;
+  margin: 0.2em 0 !important;
+  vertical-align: middle;
+}
+
+#articleContent figure {
+  margin: 1.5em 0;
+  text-align: center;
+}
+
+#articleContent figure img {
+  margin: 0 auto !important;
+}
+
+body.DarkMode #articleContent img,
+body.DarkMode #articleContent video,
+body.DarkMode #articleContent iframe {
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.40);
+}
+
+body.DarkMode p[style] .img-item {
+  background-color: transparent !important;
+}
+
+/* -------------------------------------------------------------------------
+ *  11. Table of contents
+ *
+ *  The table of contents floats on the left of the article, the way a reader
+ *  sidebar does, and turns into a glass sheet.
+ * ---------------------------------------------------------------------- */
+.toc-panel {
+  position: relative;
+  margin: 0;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.05);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  overflow: hidden;
+}
+
+.toc-panel summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #3c4858;
+  user-select: none;
+}
+
+.toc-panel summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc-panel .toc-arrow {
+  margin-left: auto;
+  font-size: 0.7rem;
+  opacity: 0.6;
+  transition: transform 0.25s ease;
+}
+
+.toc-panel[open] .toc-arrow {
+  transform: rotate(180deg);
+}
+
+.toc-panel .toc-body {
+  padding: 2px 16px 14px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.toc-panel #toc-content a {
+  color: #5f6368 !important;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-decoration: none !important;
+}
+
+.toc-panel #toc-content a:hover {
+  color: #1353d7 !important;
+}
+
+.toc-panel #toc-content ul,
+.toc-panel #toc-content ol,
+.toc-panel #toc-content .toc-list {
+  margin: 0;
+  padding-left: 0.85em;
+  list-style: none !important;
+}
+
+.toc-panel #toc-content li,
+.toc-panel #toc-content .toc-list-item {
+  margin: 3px 0;
+  list-style: none !important;
+  display: block !important;
+}
+
+.toc-panel #toc-content .toc-list-item {
+  color: #5f6368 !important;
+}
+
+/* wide screens: the panel docks in the left margin of the article */
+@media (min-width: 1560px) {
+  .toc-panel {
+    position: fixed;
+    top: 96px;
+    left: max(20px, calc(50% - 625px - 280px));
+    width: 260px;
+    max-height: calc(100vh - 130px);
+    overflow-y: auto;
+    z-index: 940;
+  }
+
+  #floating-toc-btn {
+    display: none !important;
+  }
+}
+
+/* narrow screens: the panel is an overlay opened from the floating button */
+@media (max-width: 1559.98px) {
+  .toc-panel {
+    position: fixed;
+    top: 92px;
+    left: 20px;
+    width: 260px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    z-index: 950;
+    display: none;
+  }
+
+  .toc-panel.is-open {
+    display: block;
+  }
+}
+
+/* -------------------------------------------------------------------------
+ *  12. Tags — follow the light / dark scheme
+ * ---------------------------------------------------------------------- */
+.chip {
+  border-radius: 999px;
+  background-image: linear-gradient(to right, rgba(255, 182, 193, 0.68) 25%, rgba(175, 238, 238, 0.68) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  color: #2f3e4f !important;
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.92),
+    0 5px 14px rgba(15, 23, 42, 0.12);
+}
+
+/* the article tags sit on a white card, so they need a pale base */
+article .article-tags .chip,
+#artDetail .article-tag .chip {
+  background-color: rgba(255, 255, 255, 0.26) !important;
+}
+
+.chip .tag-length {
+  color: #5f6b78 !important;
+}
+
+/* the tag cloud keeps one colour per tag, but as a frosted pill */
+.chip-container .chip {
+  border-radius: 999px !important;
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.40) 0%, rgba(255, 255, 255, 0.06) 48%, rgba(255, 255, 255, 0.20) 100%) !important;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.92),
+    0 5px 14px rgba(15, 23, 42, 0.12) !important;
+  color: #34495e !important;
+}
+
+.chip-container .chip-active {
+  background-image: linear-gradient(to bottom right, rgba(255, 94, 58, 0.72) 0%, rgba(255, 42, 104, 0.72) 100%) !important;
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.52);
+}
+
+.chip-container .chip:hover {
+  background-image: linear-gradient(to right, rgba(76, 191, 48, 0.68) 0%, rgba(15, 157, 88, 0.68) 100%) !important;
+  color: #fff !important;
+}
+
+/* -------------------------------------------------------------------------
+ *  13. Comment widgets
+ * ---------------------------------------------------------------------- */
+#artDetail .twikoo-card {
+  background: #fff !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px 6px rgba(7, 17, 27, 0.06) !important;
+}
+
+#artDetail .giscus-card {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* -------------------------------------------------------------------------
+ *  14. Buttons
+ * ---------------------------------------------------------------------- */
+.top-scroll .btn-floating,
+.paging .btn-floating,
+#floating-toc-btn .btn-floating {
+  background-image: linear-gradient(to bottom right, rgba(255, 94, 58, 0.55) 0%, rgba(255, 42, 104, 0.55) 100%) !important;
+  background-color: rgba(255, 255, 255, 0.30) !important;
+  -webkit-backdrop-filter: blur(11px) saturate(200%);
+  backdrop-filter: blur(11px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  color: #fff !important;
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.85),
+    0 10px 26px rgba(15, 23, 42, 0.20);
+}
+
+.paging .btn-floating.disabled {
+  background-image: none !important;
+  background-color: rgba(15, 23, 42, 0.06) !important;
+  color: #8c959f !important;
+  opacity: 0.7;
+}
+
+/* -------------------------------------------------------------------------
+ *  15. Cover page buttons
+ * ---------------------------------------------------------------------- */
+.cover-btns a {
+  background-color: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.70);
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.70),
+    0 10px 26px rgba(15, 23, 42, 0.22);
+}
+
+.cover-btns a:hover {
+  background-color: rgba(244, 67, 54, 0.42);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+/* -------------------------------------------------------------------------
+ *  16. Dark mode — neutral black / grey glass, no gradient
+ * ---------------------------------------------------------------------- */
+body.DarkMode .lg-glass,
+body.DarkMode article .card,
+body.DarkMode #artDetail .card,
+body.DarkMode #indexCard .card,
+body.DarkMode .chip-container .card {
+  --lg-tint: rgba(20, 21, 24, 0.96);
+  --lg-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 46%, rgba(255, 255, 255, 0.05) 100%);
+  --lg-edge: rgba(255, 255, 255, 0.12);
+  --lg-spec: rgba(255, 255, 255, 0.18);
+  --lg-depth: 0 20px 50px rgba(0, 0, 0, 0.52), 0 2px 8px rgba(0, 0, 0, 0.32);
+}
+
+body.DarkMode .lg-pill,
+body.DarkMode .btn-floating,
+body.DarkMode .cover-btns a {
+  --lg-tint: rgba(48, 51, 57, 0.78);
+  --lg-edge: rgba(255, 255, 255, 0.22);
+  --lg-spec: rgba(255, 255, 255, 0.30);
+  --lg-depth: 0 8px 26px rgba(0, 0, 0, 0.46);
+}
+
+body.DarkMode header.navbar-fixed #navContainer.nav-wrapper {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(255, 255, 255, 0.09) 100%),
+    rgba(48, 51, 57, 0.80);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.10),
+    0 16px 42px rgba(0, 0, 0, 0.52);
+}
+
+body.DarkMode footer.page-footer > .container {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(255, 255, 255, 0.09) 100%),
+    rgba(48, 51, 57, 0.78);
+  border-color: rgba(255, 255, 255, 0.20);
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.26),
+    0 16px 42px rgba(0, 0, 0, 0.48);
+}
+
+body.DarkMode header.navbar-fixed #navContainer .nav-menu li.active {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+/* the cover headline has no panel in dark mode either */
+body.DarkMode .bg-cover .brand {
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+body.DarkMode .chip {
+  background-color: rgba(255, 255, 255, 0.10) !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #c9d1d9 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+body.DarkMode .chip .tag-length {
+  color: #8b949e !important;
+}
+
+body.DarkMode .chip-container .chip-active,
+body.DarkMode .chip-container .chip:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+body.DarkMode .toc-panel {
+  background: rgba(30, 32, 37, 0.78);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.30);
+}
+
+body.DarkMode .toc-panel summary {
+  color: #e6edf3;
+}
+
+body.DarkMode .toc-panel .toc-body {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+body.DarkMode .toc-panel #toc-content a,
+body.DarkMode .toc-panel #toc-content .toc-list-item {
+  color: #adbac7 !important;
+}
+
+body.DarkMode .toc-panel #toc-content a:hover {
+  color: #ffffff !important;
+}
+
+body.DarkMode #artDetail .twikoo-card {
+  background: #21262d !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+body.DarkMode .top-scroll .btn-floating,
+body.DarkMode .paging .btn-floating,
+body.DarkMode #floating-toc-btn .btn-floating {
+  background-image: linear-gradient(to bottom right, rgba(255, 94, 58, 0.45) 0%, rgba(255, 42, 104, 0.45) 100%) !important;
+  background-color: rgba(30, 32, 36, 0.42) !important;
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+/* -------------------------------------------------------------------------
+ *  17. Mobile drawer
+ * ---------------------------------------------------------------------- */
+header .side-nav {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* -------------------------------------------------------------------------
+ *  18. Reduced motion
+ * ---------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .lg-glass,
+  .lg-pill,
+  .btn-floating,
+  .cover-btns a,
+  article .card,
+  #artDetail .card,
+  #indexCard .card,
+  .chip-container .card {
+    transition: none;
+  }
+}

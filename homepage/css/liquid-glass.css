@@ -1,0 +1,306 @@
+/* ==========================================================================
+ *  Liquid Glass — 液态玻璃
+ *  Apple-style frosted glass for the Academia homepage.
+ *
+ *  Only the top bar, the left profile column and the reading column become
+ *  glass; the page keeps its original plain background.
+ *
+ *  The optical refraction is generated at runtime by liquid-glass.js and
+ *  referenced with `backdrop-filter: url(#lg-refract-*)`; engines that
+ *  cannot run SVG filters inside backdrop-filter keep the frosted look.
+ * ========================================================================== */
+
+/* -------------------------------------------------------------------------
+ *  1. Apple-ish typographic defaults
+ * ---------------------------------------------------------------------- */
+body,
+a,
+span,
+.btn,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+blockquote,
+code,
+pre {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Helvetica, Arial, sans-serif;
+}
+
+/* -------------------------------------------------------------------------
+ *  2. Surface primitives
+ * ---------------------------------------------------------------------- */
+.lg-glass {
+  --lg-blur: 13px;
+  --lg-sat: 205%;
+  --lg-tint: rgba(255, 255, 255, 0.74);
+  --lg-edge: rgba(255, 255, 255, 0.85);
+  --lg-spec: rgba(255, 255, 255, 0.98);
+  --lg-depth: 0 22px 52px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.10);
+
+  position: relative;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(255, 255, 255, 0.16) 100%),
+    var(--lg-tint);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) contrast(1.05);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) contrast(1.05);
+  border: 1px solid var(--lg-edge);
+  border-radius: 22px;
+  box-shadow:
+    inset 0 1.5px 1px 0 var(--lg-spec),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.30),
+    inset 1px 0 1px 0 rgba(255, 255, 255, 0.28),
+    var(--lg-depth);
+  transition: box-shadow 0.34s ease, border-color 0.34s ease, background-color 0.34s ease,
+              transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* rim — plain white, no colour cast */
+.lg-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.6px;
+  pointer-events: none;
+  background: linear-gradient(130deg,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0.50) 38%,
+      rgba(255, 255, 255, 0.78) 72%,
+      rgba(255, 255, 255, 0.92) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0.95;
+  z-index: 2;
+}
+
+/* Chromium refraction upgrade */
+html.lg-svg-refract .lg-glass {
+  backdrop-filter: url(#lg-refract-card) blur(3px) saturate(200%) contrast(1.05) !important;
+}
+
+html.lg-svg-refract #page_header .header_wrap {
+  backdrop-filter: url(#lg-refract-pill) blur(2px) saturate(200%) contrast(1.06) brightness(1.04) !important;
+}
+
+html.lg-svg-refract .page {
+  backdrop-filter: url(#lg-refract-wide) blur(3px) saturate(200%) contrast(1.05) !important;
+}
+
+html.lg-svg-refract .btn {
+  backdrop-filter: url(#lg-refract-drop) blur(1.5px) saturate(205%) brightness(1.06) !important;
+}
+
+/* hover feedback */
+.lg-glass:hover {
+  border-color: rgba(255, 255, 255, 0.80);
+  box-shadow:
+    inset 0 2px 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.32),
+    inset 1px 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 22px 52px rgba(15, 23, 42, 0.22), 0 3px 10px rgba(15, 23, 42, 0.10);
+}
+
+/* -------------------------------------------------------------------------
+ *  3. Top bar — floating glass pill
+ * ---------------------------------------------------------------------- */
+#page_header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 12px 16px;
+  border-bottom: none;
+  -webkit-animation: none;
+  animation: none;
+}
+
+#page_header .header_wrap {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.9rem 1.6rem;
+  border-radius: 999px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.05) 48%, rgba(255, 255, 255, 0.17) 100%),
+    rgba(244, 248, 255, 0.56);
+  -webkit-backdrop-filter: blur(13px) saturate(200%) contrast(1.05);
+  backdrop-filter: blur(13px) saturate(200%) contrast(1.05);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.40),
+    0 18px 46px rgba(15, 23, 42, 0.18),
+    0 3px 10px rgba(15, 23, 42, 0.09);
+}
+
+/* keep the mobile menu button centred inside the pill */
+.menus_icon {
+  top: 50%;
+  margin-top: 0;
+  transform: translateY(-50%);
+  background: rgba(244, 248, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 50%;
+  box-shadow: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 34em) {
+  #page_header {
+    padding: 10px 12px;
+  }
+
+  #page_header .header_wrap {
+    padding: 0.7rem 1rem;
+  }
+}
+
+/* mobile dropdown menu */
+@media (max-width: 34em) {
+  .menus_items {
+    background: rgba(244, 248, 255, 0.58) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(200%);
+    backdrop-filter: blur(14px) saturate(200%);
+    border-color: rgba(255, 255, 255, 0.62) !important;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18) !important;
+  }
+}
+
+/* -------------------------------------------------------------------------
+ *  4. Left profile column — glass panel
+ * ---------------------------------------------------------------------- */
+.side-card {
+  position: relative;
+  border-radius: 22px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(255, 255, 255, 0.16) 100%),
+    rgba(244, 248, 255, 0.60);
+  -webkit-backdrop-filter: blur(13px) saturate(200%) contrast(1.05);
+  backdrop-filter: blur(13px) saturate(200%) contrast(1.05);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.30),
+    0 18px 44px rgba(15, 23, 42, 0.18),
+    0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.side-card .card-wrap {
+  padding: 14px 12px 14px 12px;
+}
+
+/* The theme's `.sticky` helper clears every float, which pushed the reading
+   column below the profile card. The two columns belong side by side. */
+@media (min-width: 34em) {
+  .side-card.sticky {
+    clear: none;
+    position: sticky;
+    top: 104px;
+  }
+}
+
+.side-card .author-avatar img {
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  padding: 3px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+}
+
+/* -------------------------------------------------------------------------
+ *  5. Reading column — white glass panel
+ *
+ *  The body text sits on a soft white sheet of glass so it stays readable
+ *  over the page background.
+ * ---------------------------------------------------------------------- */
+.page {
+  position: relative;
+  border-radius: 24px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.16) 48%, rgba(255, 255, 255, 0.30) 100%),
+    rgba(255, 255, 255, 0.46);
+  -webkit-backdrop-filter: blur(16px) saturate(200%) contrast(1.04);
+  backdrop-filter: blur(16px) saturate(200%) contrast(1.04);
+  border: 1px solid rgba(255, 255, 255, 0.60);
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.30),
+    0 18px 44px rgba(15, 23, 42, 0.16),
+    0 2px 8px rgba(15, 23, 42, 0.07);
+  transition: box-shadow 0.34s ease, border-color 0.34s ease;
+}
+
+.page:hover {
+  border-color: rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 2px 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.32),
+    0 22px 52px rgba(15, 23, 42, 0.20), 0 3px 10px rgba(15, 23, 42, 0.09);
+}
+
+/* -------------------------------------------------------------------------
+ *  6. Buttons and social links
+ * ---------------------------------------------------------------------- */
+.btn {
+  border-radius: 12px !important;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.08) 48%, rgba(255, 255, 255, 0.22) 100%),
+    rgba(244, 248, 255, 0.54) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(200%);
+  backdrop-filter: blur(12px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.60) !important;
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.92),
+    0 8px 22px rgba(15, 23, 42, 0.16);
+  color: #5f6368 !important;
+}
+
+.btn:hover {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.50) 0%, rgba(255, 255, 255, 0.14) 48%, rgba(255, 255, 255, 0.26) 100%),
+    rgba(244, 248, 255, 0.66) !important;
+}
+
+.social-icons {
+  background: rgba(244, 248, 255, 0.56) !important;
+  -webkit-backdrop-filter: blur(13px) saturate(200%);
+  backdrop-filter: blur(13px) saturate(200%);
+  border-color: rgba(255, 255, 255, 0.62) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.90),
+    0 8px 22px rgba(15, 23, 42, 0.16) !important;
+}
+
+.cv-links {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: rgba(244, 248, 255, 0.52);
+  -webkit-backdrop-filter: blur(12px) saturate(200%);
+  backdrop-filter: blur(12px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.60);
+  box-shadow: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.9);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cv-links:hover {
+  background: rgba(244, 248, 255, 0.7);
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95),
+    0 8px 22px rgba(15, 23, 42, 0.16);
+}
+
+/* -------------------------------------------------------------------------
+ *  7. Reduced motion
+ * ---------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .lg-glass,
+  .page {
+    transition: none;
+  }
+}
