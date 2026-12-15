@@ -304,7 +304,7 @@
 
     
     
-<details id="toc-aside" class="toc-panel">
+<details id="toc-aside" class="toc-panel" open>
     <summary>
         <i class="far fa-list-alt" aria-hidden="true"></i>
         <span>目录</span>
@@ -327,12 +327,12 @@
                     
                     <div class="article-tag">
                         
-                            <a href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/">
-                                <span class="chip bg-color">机器学习</span>
-                            </a>
-                        
                             <a href="/tags/K-Means/">
                                 <span class="chip bg-color">K-Means</span>
+                            </a>
+                        
+                            <a href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/">
+                                <span class="chip bg-color">机器学习</span>
                             </a>
                         
                     </div>
@@ -695,12 +695,12 @@ trans_data <span class="token operator">=</span> np<span class="token punctuatio
                     
                         <div class="article-tag">
                             
-                                <a href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/">
-                                    <span class="chip bg-color">机器学习</span>
-                                </a>
-                            
                                 <a href="/tags/K-Means/">
                                     <span class="chip bg-color">K-Means</span>
+                                </a>
+                            
+                                <a href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/">
+                                    <span class="chip bg-color">机器学习</span>
                                 </a>
                             
                         </div>
@@ -919,12 +919,12 @@ trans_data <span class="token operator">=</span> np<span class="token punctuatio
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/tags/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92/">
-                        <span class="chip bg-color">逻辑回归</span>
-                    </a>
-                    
                     <a href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/">
                         <span class="chip bg-color">机器学习</span>
+                    </a>
+                    
+                    <a href="/tags/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92/">
+                        <span class="chip bg-color">逻辑回归</span>
                     </a>
                     
                 </div>
@@ -1034,6 +1034,14 @@ trans_data <span class="token operator">=</span> np<span class="token punctuatio
             collapseDepth: Number('0'),
             headingSelector: 'h2, h3, h4'
         });
+
+        // A post without usable h2/h3/h4 headings should not leave an empty TOC panel.
+        if (document.querySelectorAll('#toc-content a').length === 0) {
+            let tocPanel = document.getElementById('toc-aside');
+            let tocBtn = document.getElementById('floating-toc-btn');
+            if (tocPanel) tocPanel.style.display = 'none';
+            if (tocBtn) tocBtn.style.display = 'none';
+        }
 
         // Set scroll toc fixed.
         let tocHeight = parseInt($(window).height() * 0.4 - 64);
@@ -1332,10 +1340,19 @@ $(function () {
 <div class="stars-con">
     <div id="stars"></div>
     <div id="stars2"></div>
-    <div id="stars3"></div>  
+    <div id="stars3"></div>
 </div>
 
 <script>
+    function updateStarScale() {
+        // 星点 box-shadow 的坐标场固定为 2000×2000，随视口整体缩放以覆盖宽屏。
+        var scale = Math.max(window.innerWidth, window.innerHeight) / 2000;
+        document.documentElement.style.setProperty('--star-scale', Math.max(scale, 0.1).toFixed(4));
+    }
+
+    updateStarScale();
+    window.addEventListener('resize', updateStarScale);
+
     function switchNightMode() {
         const targetMode = $('body').hasClass('DarkMode') ? 'light' : 'dark';
         const hasGiscus = typeof window.syncGiscusTheme === 'function';

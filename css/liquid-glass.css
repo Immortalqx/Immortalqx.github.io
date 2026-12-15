@@ -89,7 +89,9 @@ article .card::after,
 .chip-container .card::after,
 .lg-pill::after,
 .btn-floating::after,
-.cover-btns a::after {
+.cover-btns a::after,
+#searchModal::after,
+.toc-panel::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -362,7 +364,7 @@ footer.page-footer > .container {
   border-radius: 24px;
   background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(255, 255, 255, 0.10) 100%),
-    linear-gradient(to right, rgba(255, 170, 186, 0.82) 25%, rgba(160, 235, 235, 0.82) 100%);
+    linear-gradient(to right, rgba(255, 170, 186, 0.55) 25%, rgba(160, 235, 235, 0.55) 100%);
   -webkit-backdrop-filter: blur(14px) saturate(200%) contrast(1.04);
   backdrop-filter: blur(14px) saturate(200%) contrast(1.04);
   border: 1px solid rgba(255, 255, 255, 0.58);
@@ -508,13 +510,29 @@ body.DarkMode p[style] .img-item {
 .toc-panel {
   position: relative;
   margin: 0;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.05);
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
-  backdrop-filter: blur(14px) saturate(180%);
+  border-radius: 18px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.06) 46%, rgba(255, 255, 255, 0.20) 100%),
+    rgba(255, 255, 255, 0.60);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.28),
+    0 20px 46px rgba(15, 23, 42, 0.16),
+    0 2px 8px rgba(15, 23, 42, 0.06);
+  -webkit-backdrop-filter: blur(18px) saturate(185%) contrast(1.02);
+  backdrop-filter: blur(18px) saturate(185%) contrast(1.02);
   overflow: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.toc-panel::-webkit-scrollbar {
+  display: none;
+}
+
+.toc-panel #toc-content {
+  overflow: visible;
 }
 
 .toc-panel summary {
@@ -587,8 +605,7 @@ body.DarkMode p[style] .img-item {
     top: 96px;
     left: max(20px, calc(50% - 625px - 280px));
     width: 260px;
-    max-height: calc(100vh - 130px);
-    overflow-y: auto;
+    overflow: visible;
     z-index: 940;
   }
 
@@ -604,8 +621,7 @@ body.DarkMode p[style] .img-item {
     top: 92px;
     left: 20px;
     width: 260px;
-    max-height: calc(100vh - 120px);
-    overflow-y: auto;
+    overflow: visible;
     z-index: 950;
     display: none;
   }
@@ -756,7 +772,7 @@ body.DarkMode header.navbar-fixed #navContainer.nav-wrapper {
 body.DarkMode footer.page-footer > .container {
   background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(255, 255, 255, 0.09) 100%),
-    rgba(48, 51, 57, 0.78);
+    rgba(48, 51, 57, 0.60);
   border-color: rgba(255, 255, 255, 0.20);
   box-shadow:
     inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.26),
@@ -794,9 +810,15 @@ body.DarkMode .chip-container .chip:hover {
 }
 
 body.DarkMode .toc-panel {
-  background: rgba(30, 32, 37, 0.78);
-  border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.30);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 46%, rgba(255, 255, 255, 0.05) 100%),
+    rgba(24, 26, 30, 0.72);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.20),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.06),
+    0 20px 46px rgba(0, 0, 0, 0.50),
+    0 2px 8px rgba(0, 0, 0, 0.30);
 }
 
 body.DarkMode .toc-panel summary {
@@ -839,7 +861,153 @@ header .side-nav {
 }
 
 /* -------------------------------------------------------------------------
- *  18. Reduced motion
+ *  18. Search modal — rounded liquid-glass sheet
+ * ---------------------------------------------------------------------- */
+#searchModal {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.04) 46%, rgba(255, 255, 255, 0.18) 100%),
+    rgba(255, 255, 255, 0.90) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(185%) contrast(1.02);
+  backdrop-filter: blur(24px) saturate(185%) contrast(1.02);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.34),
+    inset 1px 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset -1px 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 28px 70px rgba(15, 23, 42, 0.20),
+    0 3px 10px rgba(15, 23, 42, 0.08);
+}
+
+#searchModal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 34%);
+}
+
+#searchModal .modal-content {
+  position: relative;
+  z-index: 1;
+}
+
+#searchModal .search-header .title {
+  color: #1f2937;
+}
+
+#searchModal .search-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  margin: 10px 0 8px;
+  padding: 0 18px;
+  color: #1f2937;
+  background: rgba(255, 255, 255, 0.46);
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  border-radius: 999px;
+  outline: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.90), 0 2px 8px rgba(15, 23, 42, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#searchModal .search-input:focus {
+  border-color: rgba(66, 185, 131, 0.58) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.90), 0 0 0 3px rgba(66, 185, 131, 0.12);
+}
+
+#searchModal .search-input::placeholder {
+  color: rgba(15, 23, 42, 0.42);
+}
+
+#searchModal #searchResult .search-result-list {
+  color: #1f2937;
+}
+
+#searchModal .search-result-list li {
+  border-bottom-color: rgba(15, 23, 42, 0.12);
+}
+
+#searchModal .search-result-list .search-keyword {
+  background-color: rgba(255, 255, 255, 0.58);
+}
+
+.modal-overlay {
+  -webkit-backdrop-filter: blur(4px) saturate(140%);
+  backdrop-filter: blur(4px) saturate(140%);
+}
+
+body.DarkMode #searchModal {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 46%, rgba(255, 255, 255, 0.05) 100%),
+    rgba(20, 21, 24, 0.90) !important;
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.08),
+    0 28px 70px rgba(0, 0, 0, 0.55),
+    0 3px 10px rgba(0, 0, 0, 0.30);
+  color: rgba(255, 255, 255, 0.9);
+  filter: none !important;
+}
+
+body.DarkMode #searchModal::before {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 34%);
+}
+
+body.DarkMode #searchModal .search-header .title {
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+body.DarkMode #searchModal .search-input {
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12), 0 2px 8px rgba(0, 0, 0, 0.20);
+}
+
+body.DarkMode #searchModal .search-input:focus {
+  border-color: rgba(111, 215, 176, 0.58) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12), 0 0 0 3px rgba(111, 215, 176, 0.12);
+}
+
+body.DarkMode #searchModal .search-input::placeholder {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+body.DarkMode #searchModal #searchResult .search-result-list {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+body.DarkMode #searchModal .search-result-list li {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+body.DarkMode #searchModal .search-result-list .search-result-title {
+  color: #6fd7b0;
+}
+
+body.DarkMode #searchModal .search-result-list .search-keyword {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffd27d;
+}
+
+html.lg-svg-refract footer.page-footer > .container,
+html.lg-svg-refract #searchModal,
+html.lg-svg-refract .toc-panel {
+  backdrop-filter: url(#lg-refract-wide) blur(3px) saturate(200%) contrast(1.04) brightness(1.02) !important;
+  -webkit-backdrop-filter: url(#lg-refract-wide) blur(3px) saturate(200%) contrast(1.04) brightness(1.02) !important;
+}
+
+#searchModal::after {
+  padding: 2px;
+  opacity: 0.72;
+}
+
+/* -------------------------------------------------------------------------
+ *  19. Reduced motion
  * ---------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .lg-glass,
