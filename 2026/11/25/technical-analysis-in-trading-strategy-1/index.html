@@ -1,0 +1,1447 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="技术分析在交易策略中的使用（一）, 所念皆星河">
+    <meta name="description" content="技术分析在交易策略中的使用（一）
+系列文章（1/2）｜下一篇：技术分析在交易策略中的使用（二）
+
+本篇博客讨论的问题是：我们交易 QQQ 的末日期权。有一个量化交易算法会预测 QQQ 未来的波动幅度，并用它作为阈值。 对末日期权来说，衡量预">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>技术分析在交易策略中的使用（一） | 所念皆星河</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/liquid-glass.css">
+<script>
+    (function () {
+        var darkStyleLink = document.createElement('link');
+        darkStyleLink.rel = 'stylesheet';
+        darkStyleLink.type = 'text/css';
+        darkStyleLink.href = '/css/dark.css';
+
+        if (localStorage.getItem('isDark') === '1') {
+            darkStyleLink.media = 'all';
+        } else {
+            darkStyleLink.media = 'none';
+            darkStyleLink.onload = function () {
+                if (darkStyleLink.media !== 'all') {
+                    darkStyleLink.media = 'all';
+                }
+            };
+        }
+
+        document.head.appendChild(darkStyleLink);
+    })();
+</script>
+
+
+
+
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+    <link rel="stylesheet" href="/css/post.css">
+
+
+
+
+    
+        <link rel="stylesheet" type="text/css" href="/css/reward.css">
+    
+
+
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+    <!-- Liquid Glass: procedural refraction maps + glass interactions -->
+    <script defer src="/js/liquid-glass.js"></script>
+
+<meta name="generator" content="Hexo 5.4.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
+</head>
+
+
+<body>
+    <script>
+        if (localStorage.getItem('isDark') === '1') {
+            document.body.classList.add('DarkMode');
+        }
+    </script>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color">
+        <div id="navContainer" class="nav-wrapper container lg-pill">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo_color.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">所念皆星河</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/homepage" class="waves-effect waves-light">
+      
+      <i class="fas fa-award" style="zoom: 0.6;"></i>
+      
+      <span>Homepage</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+  <li>
+    <a href="javascript:;" class="waves-effect waves-light" onclick="switchNightMode()" title="深色/浅色模式" >
+      <i id="sum-moon-icon" class="fas fa-sun" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+        </div>
+
+        
+    </nav>
+
+    
+<div id="mobile-nav" class="side-nav sidenav">
+
+    <div class="mobile-head bg-color">
+        
+        <img src="/medias/logo_color.png" class="logo-img circle responsive-img">
+        
+        <div class="logo-name">所念皆星河</div>
+        <div class="logo-desc">
+            
+            其疾如风，侵掠如火，难知如阴
+            
+        </div>
+    </div>
+
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/categories" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-bookmark"></i>
+			
+			分类
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/homepage" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-award"></i>
+			
+			Homepage
+		</a>
+          
+        </li>
+        
+        
+    </ul>
+</div>
+
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/62.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">技术分析在交易策略中的使用（一）</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    
+<details id="toc-aside" class="toc-panel" open>
+    <summary>
+        <i class="far fa-list-alt" aria-hidden="true"></i>
+        <span>目录</span>
+        <i class="toc-arrow fas fa-chevron-down" aria-hidden="true"></i>
+    </summary>
+    <div class="toc-body">
+        <div id="toc-content"></div>
+    </div>
+</details>
+
+
+<div class="row">
+    <div id="main-content" class="col s12 m12 l12">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card lg-glass">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/Agent-Trading/">
+                                <span class="chip bg-color">Agent Trading</span>
+                            </a>
+                        
+                            <a href="/tags/%E7%AE%97%E6%B3%95%E4%BA%A4%E6%98%93/">
+                                <span class="chip bg-color">算法交易</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E9%87%8F%E5%8C%96%E4%BA%A4%E6%98%93/" class="post-category">
+                                量化交易
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-11-25
+                </div>
+                
+
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    3.6k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    12 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <h1 id="技术分析在交易策略中的使用（一）"><a href="#技术分析在交易策略中的使用（一）" class="headerlink" title="技术分析在交易策略中的使用（一）"></a>技术分析在交易策略中的使用（一）</h1><blockquote>
+<p>系列文章（1/2）｜下一篇：<a href="/2026/11/25/technical-analysis-in-trading-strategy-2/">技术分析在交易策略中的使用（二）</a></p>
+</blockquote>
+<p><strong>本篇博客讨论的问题是：</strong><br>我们交易 QQQ 的末日期权。有一个量化交易算法会预测 QQQ 未来的波动幅度，并用它作为阈值。 对末日期权来说，衡量预期波动时，用 QQQ 的百分比涨跌幅更合理，还是用对应的美元价格变动更合理？我直觉上，期权价格可能更受标的价格与合约行权价之间的距离影响，而非单看标的涨跌幅，但百分比波动似乎也可能是更有意义的尺度。请从期权定价和实际交易角度分析这两种衡量方式各自适用的情形。 注意，我们预测的就是QQQ未来的波动幅度，但我们的策略层面，根据目前的回测，其实用波动幅度作为阈值，结果反而更好，用价格作为阈值，反而更差。</p>
+<h2 id="结论"><a href="#结论" class="headerlink" title="结论"></a>结论</h2><p>对于 Invesco纳斯达克100指数ETF QQQ.US 的末日期权，预测层面通常更适合使用百分比收益率或对数收益率；合约选择与交易执行层面，则必须转换成美元价格变动，并与行权价距离、权利金和隐含波动率共同比较。</p>
+<p>因此，两种口径不是非此即彼：</p>
+<ol>
+<li>模型预测：预测未来百分比波动，更平稳、跨价格区间更可比；</li>
+<li>策略落地：将预测结果乘以当前标的价格，转换成预期美元波动；</li>
+<li>期权决策：比较“预期美元波动”与“行权价距离、盈亏平衡点距离、市场隐含波动”的关系。</li>
+</ol>
+<p>你们回测中“用波动幅度作阈值优于直接用价格阈值”，从期权定价和量化建模角度是合理的：固定价格阈值容易随标的价格水平和市场波动环境变化而失效，而百分比波动具有更好的尺度稳定性。</p>
+<h2 id="一、末日期权真正关心的是什么？"><a href="#一、末日期权真正关心的是什么？" class="headerlink" title="一、末日期权真正关心的是什么？"></a>一、末日期权真正关心的是什么？</h2><p>临近到期时，期权价值越来越接近到期收益：</p>
+<p>$$<br>C_T = \max(S_T - K, 0)<br>$$</p>
+<p>$$<br>P_T = \max(K - S_T, 0)<br>$$</p>
+<p>其中，$S_T$ 是到期标的价格，$K$ 是行权价。</p>
+<p>所以从单张合约最终是否变成实值来看，最直接的变量确实是：</p>
+<p>$$<br>D = |K - S_0|<br>$$</p>
+<p>也就是标的当前价格距离行权价还有多少美元。</p>
+<p>例如，同样预测标的上涨 1%：</p>
+<ul>
+<li>对距离现价 1 美元的虚值认购期权，可能足以让它进入实值；</li>
+<li>对距离现价 8 美元的虚值认购期权，即使方向预测正确，也可能到期归零。</li>
+</ul>
+<p>因此，你的直觉是对的：期权价格不能只看标的涨跌百分比，还必须看该波动能否覆盖行权价距离。</p>
+<p>但这并不意味着模型应直接预测固定美元波动。问题的关键在于，要把“预测变量”和“交易决策变量”分开。</p>
+<h2 id="二、百分比波动与美元变动的适用差异"><a href="#二、百分比波动与美元变动的适用差异" class="headerlink" title="二、百分比波动与美元变动的适用差异"></a>二、百分比波动与美元变动的适用差异</h2><table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>百分比涨跌幅/对数收益率</th>
+<th>美元价格变动</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>跨价格区间可比性</td>
+<td>强</td>
+<td>弱</td>
+</tr>
+<tr>
+<td>模型稳定性</td>
+<td>通常较好</td>
+<td>容易随标的价格漂移</td>
+</tr>
+<tr>
+<td>对行权价距离的直接解释</td>
+<td>较弱，需要换算</td>
+<td>强</td>
+</tr>
+<tr>
+<td>合约筛选</td>
+<td>需要转换</td>
+<td>更直观</td>
+</tr>
+<tr>
+<td>跨年度、跨行情回测</td>
+<td>更合理</td>
+<td>容易出现参数失效</td>
+</tr>
+<tr>
+<td>单次交易盈亏映射</td>
+<td>间接</td>
+<td>直接</td>
+</tr>
+<tr>
+<td>适合用途</td>
+<td>预测、状态识别、阈值标准化</td>
+<td>行权价选择、盈亏平衡分析、执行</td>
+</tr>
+</tbody></table>
+<h3 id="1-百分比波动更适合模型预测"><a href="#1-百分比波动更适合模型预测" class="headerlink" title="1. 百分比波动更适合模型预测"></a>1. 百分比波动更适合模型预测</h3><p>美元变动与价格水平天然相关：</p>
+<p>$$<br>\Delta S \approx S_0 r<br>$$</p>
+<p>其中，$r$ 是百分比收益率。</p>
+<p>假设标的价格从 300 美元上升到 600 美元，同样是 1% 的波动：</p>
+<ul>
+<li>300 美元时对应约 3 美元；</li>
+<li>600 美元时对应约 6 美元。</li>
+</ul>
+<p>如果策略始终使用“3 美元”为阈值，它在不同价格阶段代表的市场含义完全不同。这样容易造成：</p>
+<ul>
+<li>历史早期阈值过高；</li>
+<li>后期阈值过低；</li>
+<li>参数依赖回测区间；</li>
+<li>模型误把长期价格上涨当作波动结构变化。</li>
+</ul>
+<p>百分比收益率或对数收益率可以消除大部分价格尺度影响。常见定义为：</p>
+<p>$$<br>r = \frac{S_T - S_0}{S_0}<br>$$</p>
+<p>或者：</p>
+<p>$$<br>r_{\log} = \ln\left(\frac{S_T}{S_0}\right)<br>$$</p>
+<p>对于末日期权涉及的短周期，两者通常非常接近。</p>
+<h3 id="2-美元变动更适合把预测映射到具体合约"><a href="#2-美元变动更适合把预测映射到具体合约" class="headerlink" title="2. 美元变动更适合把预测映射到具体合约"></a>2. 美元变动更适合把预测映射到具体合约</h3><p>假设模型预测未来剩余时段的绝对收益幅度为 $\hat{m}$，那么对应的美元波动就是：</p>
+<p>$$<br>\widehat{\Delta S} = S_0\hat{m}<br>$$</p>
+<p>然后再和行权价距离比较：</p>
+<p>$$<br>R_K = \frac{S_0\hat{m}}{|K - S_0|}<br>$$</p>
+<p>其直观含义是：</p>
+<ul>
+<li>$R_K &lt; 1$：预测波动尚不足以覆盖当前行权价距离；</li>
+<li>$R_K \approx 1$：预测终点接近行权价；</li>
+<li>$R_K &gt; 1$：预测波动能够覆盖行权价距离。</li>
+</ul>
+<p>但要注意，这只是“幅度覆盖率”，不等于期权一定盈利。买方还必须覆盖权利金，卖方还要考虑尾部风险和盘中路径。</p>
+<h2 id="三、为什么你们用波动幅度作阈值，回测反而更好？"><a href="#三、为什么你们用波动幅度作阈值，回测反而更好？" class="headerlink" title="三、为什么你们用波动幅度作阈值，回测反而更好？"></a>三、为什么你们用波动幅度作阈值，回测反而更好？</h2><p>如果你所说的“波动幅度”是百分比波动，而“价格阈值”是固定美元价格变化，那么结果很可能来自以下几个原因。</p>
+<h3 id="1-百分比阈值具有更好的平稳性"><a href="#1-百分比阈值具有更好的平稳性" class="headerlink" title="1. 百分比阈值具有更好的平稳性"></a>1. 百分比阈值具有更好的平稳性</h3><p>量化模型最怕输入和阈值的统计含义随时间漂移。固定美元阈值实际上同时混合了：</p>
+<ul>
+<li>标的价格水平；</li>
+<li>当日波动率；</li>
+<li>剩余到期时间；</li>
+<li>市场状态。</li>
+</ul>
+<p>百分比阈值至少先消除了价格水平的影响，因此样本外表现往往更稳定。</p>
+<h3 id="2-固定美元阈值可能只是特定时期有效"><a href="#2-固定美元阈值可能只是特定时期有效" class="headerlink" title="2. 固定美元阈值可能只是特定时期有效"></a>2. 固定美元阈值可能只是特定时期有效</h3><p>例如，回测期间标的主要处于某个价格区间，那么“上涨 3 美元”可能表现很好。但当价格水平明显变化后，3 美元对应的收益率发生变化，原参数就会失去原来的经济含义。</p>
+<p>因此，美元阈值通常需要动态化：</p>
+<p>$$<br>\text{美元阈值}_t = S_t \times \text{百分比阈值}_t<br>$$</p>
+<p>而不应长期固定为同一个绝对金额。</p>
+<h3 id="3-末日期权价格具有强烈非线性"><a href="#3-末日期权价格具有强烈非线性" class="headerlink" title="3. 末日期权价格具有强烈非线性"></a>3. 末日期权价格具有强烈非线性</h3><p>末日期权的 Gamma 很高，尤其是平值附近。标的同样变化 1 美元，对不同合约的影响可能完全不同：</p>
+<ul>
+<li>深度虚值合约可能仍接近零；</li>
+<li>平值合约可能出现剧烈跳动；</li>
+<li>实值合约的价格变化更接近标的变化；</li>
+<li>临近收盘时，相同价格变化的影响也会更极端。</li>
+</ul>
+<p>因此，直接用标的“涨几美元”作为统一交易阈值，往往不能稳定解释不同执行价期权的收益。</p>
+<h3 id="4-百分比幅度可能更好地识别波动状态"><a href="#4-百分比幅度可能更好地识别波动状态" class="headerlink" title="4. 百分比幅度可能更好地识别波动状态"></a>4. 百分比幅度可能更好地识别波动状态</h3><p>如果模型预测的是“未来会不会出现足够大的运动”，本质上是在预测条件波动，而不是预测某个绝对价格点。百分比尺度通常更接近：</p>
+<ul>
+<li>实现波动率；</li>
+<li>条件方差；</li>
+<li>波动聚集；</li>
+<li>日内时段效应；</li>
+<li>事件冲击强度。</li>
+</ul>
+<p>这也是波动幅度阈值更容易获得稳定回测结果的原因之一。</p>
+<h2 id="四、但仅使用百分比波动仍然不够"><a href="#四、但仅使用百分比波动仍然不够" class="headerlink" title="四、但仅使用百分比波动仍然不够"></a>四、但仅使用百分比波动仍然不够</h2><p>即便百分比模型表现更好，也不宜直接用“预测波动超过某个百分比”决定末日期权交易。至少还要加入以下三层标准化。</p>
+<h3 id="1-相对于行权价距离标准化"><a href="#1-相对于行权价距离标准化" class="headerlink" title="1. 相对于行权价距离标准化"></a>1. 相对于行权价距离标准化</h3><p>更合理的距离不是单纯的美元距离，而是相对距离：</p>
+<p>$$<br>d_K = \left|\ln\left(\frac{K}{S_0}\right)\right|<br>$$</p>
+<p>相比 $|K - S_0|$，它不会因为标的价格水平变化而失真。</p>
+<p>可以把预测波动和行权价距离放在同一收益率尺度上：</p>
+<p>$$<br>R = \frac{\hat{m}}{d_K}<br>$$</p>
+<p>这样既保留百分比预测的稳定性，又体现具体合约距离。</p>
+<h3 id="2-相对于剩余时间和波动率标准化"><a href="#2-相对于剩余时间和波动率标准化" class="headerlink" title="2. 相对于剩余时间和波动率标准化"></a>2. 相对于剩余时间和波动率标准化</h3><p>距离收盘 5 小时与距离收盘 10 分钟，即使预测幅度相同，期权含义也完全不同。更专业的标准化方式是：</p>
+<p>$$<br>z_K = \frac{\ln(K/S_0)}{\hat{\sigma}\sqrt{\tau}}<br>$$</p>
+<p>其中：</p>
+<ul>
+<li>$\hat{\sigma}$ 是未来剩余时段的预测波动率；</li>
+<li>$\tau$ 是剩余到期时间；</li>
+<li>$z_K$ 表示行权价距离相当于多少个预测标准差。</li>
+</ul>
+<p>这个指标比单纯的“距离行权价几美元”更适合跨日期、跨时段和跨价格环境比较。</p>
+<h3 id="3-相对于市场隐含波动标准化"><a href="#3-相对于市场隐含波动标准化" class="headerlink" title="3. 相对于市场隐含波动标准化"></a>3. 相对于市场隐含波动标准化</h3><p>期权交易不是只判断标的会不会动，而是判断：</p>
+<blockquote>
+<p>实际可能发生的波动，是否高于期权价格已经计入的波动。</p>
+</blockquote>
+<p>可以同时计算：</p>
+<p>$$<br>\text{预测预期波动} = S_0\hat{m}<br>$$</p>
+<p>以及市场隐含的剩余时段波动。若预测波动很大，但期权权利金已经更贵，买方策略仍未必有优势；反之，预测波动不高，也不能仅据此判断卖方策略占优，因为尾部损失可能非常不对称。</p>
+<h2 id="五、不同策略应使用不同阈值"><a href="#五、不同策略应使用不同阈值" class="headerlink" title="五、不同策略应使用不同阈值"></a>五、不同策略应使用不同阈值</h2><h3 id="买入虚值单腿期权"><a href="#买入虚值单腿期权" class="headerlink" title="买入虚值单腿期权"></a>买入虚值单腿期权</h3><p>重点不是标的能否移动一定百分比，而是能否覆盖：</p>
+<p>$$<br>\text{盈亏平衡距离} = \text{行权价距离} + \text{权利金}<br>$$</p>
+<p>对于认购期权，到期盈亏平衡点为：</p>
+<p>$$<br>K + C<br>$$</p>
+<p>对于认沽期权，到期盈亏平衡点为：</p>
+<p>$$<br>K - P<br>$$</p>
+<p>所以，单纯预测“能否触及行权价”仍可能高估盈利概率。</p>
+<h3 id="买入平值跨式或宽跨式"><a href="#买入平值跨式或宽跨式" class="headerlink" title="买入平值跨式或宽跨式"></a>买入平值跨式或宽跨式</h3><p>这里百分比波动预测更加重要，因为策略主要交易实际波动与隐含波动之间的差异。不过仍然要比较预期美元波动是否足以覆盖双边权利金、点差和费用。</p>
+<h3 id="卖出末日期权"><a href="#卖出末日期权" class="headerlink" title="卖出末日期权"></a>卖出末日期权</h3><p>不能仅因为预测波动低于某个阈值就认为风险较低。末日期权卖方具有：</p>
+<ul>
+<li>负 Gamma；</li>
+<li>尾部风险集中；</li>
+<li>接近行权价时风险快速放大；</li>
+<li>止损执行价格可能明显偏离理论价格。</li>
+</ul>
+<p>因此，阈值应持续随标的价格、剩余时间和持仓 Gamma 更新，而不能开仓后固定不变。</p>
+<h3 id="盘中止盈止损策略"><a href="#盘中止盈止损策略" class="headerlink" title="盘中止盈止损策略"></a>盘中止盈止损策略</h3><p>如果策略不会持有到期，期权价格还会受到路径、隐含波动率变化、买卖价差和盘口流动性的影响。此时，预测“终点波动”可能不够，应区分：</p>
+<ul>
+<li>未来终点绝对收益；</li>
+<li>未来最大有利波动；</li>
+<li>未来最大不利波动；</li>
+<li>未来最高－最低区间。</li>
+</ul>
+<p>末日期权的盘中收益高度路径依赖，这几种标签不能混用。</p>
+<h2 id="六、较合理的实务框架"><a href="#六、较合理的实务框架" class="headerlink" title="六、较合理的实务框架"></a>六、较合理的实务框架</h2><p>我会把系统拆成以下三层，而不是在“百分比”与“美元”中只选一个。</p>
+<h3 id="第一层：预测无量纲波动"><a href="#第一层：预测无量纲波动" class="headerlink" title="第一层：预测无量纲波动"></a>第一层：预测无量纲波动</h3><p>预测未来剩余时段的绝对收益或对数收益：</p>
+<p>$$<br>\hat{m}_t = E_t\left[\left|\ln\left(\frac{S_T}{S_t}\right)\right|\right]<br>$$</p>
+<p>如果策略依赖盘中触及，则应预测最大波动，而非只预测收盘终点。</p>
+<h3 id="第二层：实时转换成美元预期波动"><a href="#第二层：实时转换成美元预期波动" class="headerlink" title="第二层：实时转换成美元预期波动"></a>第二层：实时转换成美元预期波动</h3><p>$$<br>\widehat{\Delta S}_t = S_t\hat{m}_t<br>$$</p>
+<p>这一步解决具体执行价之间的美元距离比较。</p>
+<h3 id="第三层：建立合约级评分"><a href="#第三层：建立合约级评分" class="headerlink" title="第三层：建立合约级评分"></a>第三层：建立合约级评分</h3><p>例如：</p>
+<p>$$<br>\text{行权价覆盖率} = \frac{S_t\hat{m}_t}{|K - S_t|}<br>$$</p>
+<p>进一步可使用：</p>
+<p>$$<br>\text{盈亏平衡覆盖率} = \frac{S_t\hat{m}_t}{\text{行权价距离} + \text{权利金影响}}<br>$$</p>
+<p>最后再加入：</p>
+<ul>
+<li>剩余到期时间；</li>
+<li>隐含波动率；</li>
+<li>Delta、Gamma 和 Theta；</li>
+<li>买卖价差；</li>
+<li>成交量与持仓量；</li>
+<li>滑点和交易费用。</li>
+</ul>
+<p>这种设计的核心是：模型预测百分比波动，执行引擎使用美元距离，合约评价使用标准化距离。</p>
+<h2 id="七、回测还需要重点排查的事项"><a href="#七、回测还需要重点排查的事项" class="headerlink" title="七、回测还需要重点排查的事项"></a>七、回测还需要重点排查的事项</h2><p>既然百分比波动阈值已经更优，可以进一步确认这个优势是否稳健：</p>
+<ol>
+<li>按标的价格区间分组：检查固定美元阈值是否只在某些价格阶段有效。</li>
+<li>按开仓时间分组：开盘、午间和收盘前的剩余波动分布差异很大。</li>
+<li>按隐含波动率环境分组：低波动和高波动日不应共享完全相同的固定阈值。</li>
+<li>区分终点波动与盘中最大波动：避免预测标签与实际退出逻辑不一致。</li>
+<li>使用真实买卖价回测：末日期权用中间价回测容易明显高估收益。</li>
+<li>加入滑点、费用和无法成交情形：尤其是低价虚值合约。</li>
+<li>防止时间重叠和信息泄漏：分钟级未来区间标签经常相互重叠。</li>
+<li>进行滚动样本外测试：不要只比较全样本最优阈值。</li>
+<li>按执行价距离分层：平值、轻度虚值和深度虚值不能混为一个样本。</li>
+<li>比较预测波动与隐含波动：单看预测值高低，无法判断期权是否定价划算。</li>
+</ol>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>你们目前的回测结果并不反常，反而符合量化建模的一般规律：</p>
+<ul>
+<li>百分比波动更适合作为预测目标和基础阈值，因为它更稳定、更容易跨价格环境泛化；</li>
+<li>美元变动更适合执行和合约映射，因为末日期权最终取决于标的是否跨越行权价及盈亏平衡点；</li>
+<li>最优做法不是二选一，而是：</li>
+</ul>
+<p>百分比预测 → 实时换算为美元波动 → 与行权价及盈亏平衡距离比较 → 再按隐含波动和剩余时间标准化</p>
+<p>换言之，保留你们表现更好的波动幅度模型，但不要直接把其输出当成最终交易阈值；应把它转化为合约级的“预测波动覆盖率”或“标准化行权价距离”。</p>
+<p>下一步可以把你们当前的阈值定义、预测周期、开仓时点和合约选择规则列出来，我可以据此整理成一套可回测的“百分比预测 + 行权价距离 + 隐含波动”动态阈值框架。</p>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">Immortalqx</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="http://Immortalqx.github.io/2026/11/25/technical-analysis-in-trading-strategy-1/">http://Immortalqx.github.io/2026/11/25/technical-analysis-in-trading-strategy-1/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">Immortalqx</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/Agent-Trading/">
+                                    <span class="chip bg-color">Agent Trading</span>
+                                </a>
+                            
+                                <a href="/tags/%E7%AE%97%E6%B3%95%E4%BA%A4%E6%98%93/">
+                                    <span class="chip bg-color">算法交易</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="qq,qzone,wechat,weibo,douban,google,linkedin,twitter,facebook" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/alipay.jpg" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wechat.png" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+        <style>
+    .giscus-card .card-content {
+        padding-top: 0;
+        display: grid;
+    }
+
+    .giscus,
+    .giscus-frame {
+        width: 100%;
+    }
+
+    .giscus-frame {
+        border: none;
+    }
+</style>
+
+<div class="card giscus-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div class="card-content">
+        <div class="giscus"></div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        const giscusThemeConfig = {
+            light: 'light',
+            dark: 'dark'
+        };
+
+        function getGiscusTheme(mode) {
+            if (mode === 'dark') {
+                return giscusThemeConfig.dark;
+            }
+
+            if (mode === 'light') {
+                return giscusThemeConfig.light;
+            }
+
+            const isDark = localStorage.getItem('isDark') === '1' || document.body.classList.contains('DarkMode');
+            return isDark ? giscusThemeConfig.dark : giscusThemeConfig.light;
+        }
+
+        function syncGiscusTheme(mode) {
+            const iframe = document.querySelector('iframe.giscus-frame');
+            if (!iframe) {
+                return;
+            }
+
+            iframe.contentWindow.postMessage(
+                {
+                    giscus: {
+                        setConfig: {
+                            theme: getGiscusTheme(mode)
+                        }
+                    }
+                },
+                'https://giscus.app'
+            );
+        }
+
+        function observeGiscusFrame() {
+            const container = document.querySelector('.giscus');
+            if (!container || typeof MutationObserver === 'undefined') {
+                return;
+            }
+
+            const observer = new MutationObserver(function () {
+                if (document.querySelector('iframe.giscus-frame')) {
+                    syncGiscusTheme();
+                    observer.disconnect();
+                }
+            });
+
+            observer.observe(container, {
+                childList: true,
+                subtree: true
+            });
+        }
+
+        function mountGiscus() {
+            if (document.querySelector('script[data-giscus="mounted"]')) {
+                return;
+            }
+
+            const script = document.createElement('script');
+            script.src = 'https://giscus.app/client.js';
+            script.async = true;
+            script.crossOrigin = 'anonymous';
+            script.setAttribute('data-giscus', 'mounted');
+            script.setAttribute('data-repo', 'Immortalqx/blog-comments');
+            script.setAttribute('data-repo-id', 'R_kgDOSLuCmA');
+            script.setAttribute('data-category', 'Announcements');
+            script.setAttribute('data-category-id', 'DIC_kwDOSLuCmM4C7njA');
+            script.setAttribute('data-mapping', 'pathname');
+            script.setAttribute('data-strict', '0');
+            script.setAttribute('data-reactions-enabled', '1');
+            script.setAttribute('data-emit-metadata', '0');
+            script.setAttribute('data-input-position', 'bottom');
+            script.setAttribute('data-theme', getGiscusTheme());
+            script.setAttribute('data-lang', 'zh-CN');
+            script.setAttribute('data-loading', 'lazy');
+            document.body.appendChild(script);
+        }
+
+        window.syncGiscusTheme = syncGiscusTheme;
+
+        observeGiscusFrame();
+        mountGiscus();
+    })();
+</script>
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/11/26/technical-analysis-in-trading-strategy-2/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/29.jpg" class="responsive-img" alt="技术分析在交易策略中的使用（二）">
+                        
+                        <span class="card-title">技术分析在交易策略中的使用（二）</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-11-26
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E9%87%8F%E5%8C%96%E4%BA%A4%E6%98%93/" class="post-category">
+                                    量化交易
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/Agent-Trading/">
+                        <span class="chip bg-color">Agent Trading</span>
+                    </a>
+                    
+                    <a href="/tags/%E7%AE%97%E6%B3%95%E4%BA%A4%E6%98%93/">
+                        <span class="chip bg-color">算法交易</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/11/20/nasdaq-constituent-rebalancing-rules/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/6.jpg" class="responsive-img" alt="纳斯达克成分股调仓规律">
+                        
+                        <span class="card-title">纳斯达克成分股调仓规律</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-11-20
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E9%87%8F%E5%8C%96%E4%BA%A4%E6%98%93/" class="post-category">
+                                    量化交易
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E7%BA%B3%E6%96%AF%E8%BE%BE%E5%85%8B100/">
+                        <span class="chip bg-color">纳斯达克100</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%8C%87%E6%95%B0%E8%B0%83%E4%BB%93/">
+                        <span class="chip bg-color">指数调仓</span>
+                    </a>
+                    
+                    <a href="/tags/QQQ/">
+                        <span class="chip bg-color">QQQ</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+
+  <!-- 是否加载使用自带的 prismjs. -->
+  <script type="text/javascript" src="/libs/prism/prism.min.js"></script>
+
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        // A post without usable h2/h3/h4 headings should not leave an empty TOC panel.
+        if (document.querySelectorAll('#toc-content a').length === 0) {
+            let tocPanel = document.getElementById('toc-aside');
+            let tocBtn = document.getElementById('floating-toc-btn');
+            if (tocPanel) tocPanel.style.display = 'none';
+            if (tocBtn) tocBtn.style.display = 'none';
+        }
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            var tocPanel = document.getElementById('toc-aside');
+            if (tocPanel) {
+                if (tocPanel.classList.contains('is-open')) {
+                    tocPanel.classList.remove('is-open');
+                    tocPanel.removeAttribute('open');
+                } else {
+                    tocPanel.classList.add('is-open');
+                    tocPanel.setAttribute('open', '');
+                }
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+<script src="https://cdn.bootcss.com/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script>
+    MathJax.Hub.Config({
+        tex2jax: {inlineMath: [['$', '$'], ['\\(', '\\)']]}
+    });
+</script>
+
+
+
+    <footer class="page-footer bg-color">
+    
+    <div class="container row center-align" style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2021-2026</span>
+            
+            <a href="/about" target="_blank">Immortalqx</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">361.1k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <span id="sitetime">载入运行时间...</span>
+            <script>
+                function siteTime() {
+                    var seconds = 1000;
+                    var minutes = seconds * 60;
+                    var hours = minutes * 60;
+                    var days = hours * 24;
+                    var years = days * 365;
+                    var today = new Date();
+                    var startYear = "2021";
+                    var startMonth = "2";
+                    var startDate = "1";
+                    var startHour = "0";
+                    var startMinute = "0";
+                    var startSecond = "0";
+                    var todayYear = today.getFullYear();
+                    var todayMonth = today.getMonth() + 1;
+                    var todayDate = today.getDate();
+                    var todayHour = today.getHours();
+                    var todayMinute = today.getMinutes();
+                    var todaySecond = today.getSeconds();
+                    var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                    var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                    var diff = t2 - t1;
+                    var diffYears = Math.floor(diff / years);
+                    var diffDays = Math.floor((diff / days) - diffYears * 365);
+                    var diffHours = Math.floor((diff - (diffYears * 365 + diffDays) * days) / hours);
+                    var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) /
+                        minutes);
+                    var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours -
+                        diffMinutes * minutes) / seconds);
+                    if (startYear == todayYear) {
+                        document.getElementById("year").innerHTML = todayYear;
+                        document.getElementById("sitetime").innerHTML = "本站已安全运行 " + diffDays + " 天 " + diffHours +
+                            " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+                    } else {
+                        document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                        document.getElementById("sitetime").innerHTML = "本站已安全运行 " + diffYears + " 年 " + diffDays +
+                            " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+                    }
+                }
+                setInterval(siteTime, 1000);
+            </script>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/Immortalqx" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:immortalqx@gmail.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=1727854434" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 1727854434" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 白天和黑夜主题 -->
+<div class="stars-con">
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+</div>
+
+<script>
+    function updateStarScale() {
+        // 星点 box-shadow 的坐标场固定为 2000×2000，随视口整体缩放以覆盖宽屏。
+        var scale = Math.max(window.innerWidth, window.innerHeight) / 2000;
+        document.documentElement.style.setProperty('--star-scale', Math.max(scale, 0.1).toFixed(4));
+    }
+
+    updateStarScale();
+    window.addEventListener('resize', updateStarScale);
+
+    function switchNightMode() {
+        const targetMode = $('body').hasClass('DarkMode') ? 'light' : 'dark';
+        const hasGiscus = typeof window.syncGiscusTheme === 'function';
+
+        if (hasGiscus) {
+            window.syncGiscusTheme(targetMode);
+        }
+
+        const applyNightMode = function () {
+            if (targetMode === 'dark') {
+                $('body').addClass('DarkMode');
+                localStorage.setItem('isDark', '1');
+                $('#sum-moon-icon').addClass('fa-sun').removeClass('fa-moon');
+            } else {
+                $('body').removeClass('DarkMode');
+                localStorage.setItem('isDark', '0');
+                $('#sum-moon-icon').removeClass('fa-sun').addClass('fa-moon');
+            }
+
+            if (hasGiscus) {
+                window.syncGiscusTheme(targetMode);
+            }
+        };
+
+        setTimeout(applyNightMode, hasGiscus ? 50 : 0);
+    }
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    
+
+    
+    
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+    <script src="/js/FunnyTitle.js"></script>
+    <!--script src="/live2d/autoload.js"></script-->
+</body>
+
+</html>
