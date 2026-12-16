@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="EN"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><title>Quanxiang's Homepage</title><meta name="author" content="Quanxiang Liu"><link rel="shortcut icon" href="/homepage/img/favicon.png"><link rel="stylesheet" href="/homepage/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all.min.css"><link rel="stylesheet" href="/homepage/css/liquid-glass.css"><script defer src="/homepage/js/liquid-glass.js"></script><meta name="generator" content="Hexo 5.4.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/homepage/atom.xml" title="Quanxiang's Homepage" type="application/atom+xml">
+</head><body><header id="page_header"><div class="header_wrap lg-glass"><div id="blog_name"><a class="blog_title" id="site-name" href="/homepage/">Quanxiang's Homepage</a></div><button class="menus_icon"><div class="navicon"></div></button><ul class="menus_items"><li class="menus_item"><a class="site-page" href="/homepage/"> About Me</a></li><li class="menus_item"><a class="site-page" href="/homepage/#News"> News</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Projects"> Projects</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Educations"> Educations</a></li><li class="menus_item"><a class="site-page" href="/"> Blog</a></li></ul></div></header><main id="page_main"><div class="side-card sticky lg-glass"><div class="card-wrap" itemscope itemtype="http://schema.org/Person"><div class="author-avatar"><img class="avatar-img" src="/homepage/img/avatar_.jpg" onerror="this.onerror=null;this.src='/homepage/img/profile.jpg'" alt="avatar"></div><div class="author-discrip"><h3>Quanxiang Liu</h3><p class="author-bio">PhD student at PolyU.</p></div><div class="author-links"><button class="btn m-social-links">Links</button><ul class="social-icons"><li><a class="social-icon" href="/homepage/img/qq_qrcode.jpg" target="_blank"><i class="fab fa-qq" aria-hidden="true"></i></a></li><li><a class="social-icon" href="/homepage/img/wechat_qrcode.jpg" target="_blank"><i class="fab fa-weixin" aria-hidden="true"></i></a></li><li><a class="social-icon" href="https://github.com/Immortalqx" target="_blank"><i class="fab fa-github" aria-hidden="true"></i></a></li><li><a class="social-icon" href="mailto:immortalqx@gmail.com" target="_blank"><i class="fas fa-envelope" aria-hidden="true"></i></a></li></ul></div><a class="cv-links" href="/homepage/attaches/CV.pdf" target="_blank"><i class="fas fa-file-pdf" aria-hidden="true"><span>CV</span></i></a></div></div><div class="page" itemscope itemtype="http://schema.org/CreativeWork"><h2 class="page-title">CS231A Lecture 7：Multi-view geometry (1)</h2><article><h1 id="CS231A-Lecture-7：Multi-view-geometry-1"><a href="#CS231A-Lecture-7：Multi-view-geometry-1" class="headerlink" title="CS231A Lecture 7：Multi-view geometry (1)"></a>CS231A Lecture 7：Multi-view geometry (1)</h1><blockquote>
+<p><strong>Reading:</strong> </p>
+<p>[HZ] Chapter 10 “3D reconstruction of cameras and structure”</p>
+<p>[HZ] Chapter 18 “N-view computational methods”</p>
+<p>[HZ] Chapter 19 “Auto-calibration”</p>
+<p>[FP] Chapter 13 “projective structure from motion”</p>
+<p>[Szelisky] Chapter 7 “Structure from motion”</p>
+</blockquote>
+<h2 id="The-SFM-problem"><a href="#The-SFM-problem" class="headerlink" title="The SFM problem"></a>The SFM problem</h2><img src="/images/cs231a-lecture7-1/image-20221105194801806.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture7-1/image-20221105194811248.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture7-1/image-20221105194828131.png" style="zoom:50%;">
+
+<h2 id="Affine-SFM"><a href="#Affine-SFM" class="headerlink" title="Affine SFM"></a>Affine SFM</h2><h3 id="Affine-structure-from-motion-simpler-problem"><a href="#Affine-structure-from-motion-simpler-problem" class="headerlink" title="Affine structure from motion(simpler problem)"></a>Affine structure from motion(simpler problem)</h3><img src="/images/cs231a-lecture7-1/image-20221105194851562.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture7-1/image-20221105194901691.png" style="zoom:50%;">
+
+<p><strong>Perspective vs Affine</strong></p>
+<p>复习：<a href="https://immortalqx.github.io/2022/10/28/cs231a-lecture4/#2D-transformations">2D transformations</a></p>
+<img src="/images/cs231a-lecture7-1/image-20221105194956531.png" style="zoom: 50%;">
+
+<p><strong>Affine cameras</strong></p>
+<img src="/images/cs231a-lecture7-1/image-20221105195029644.png" style="zoom:50%;">
+
+<p><strong>The Affine Structure-from-Motion Problem</strong></p>
+<img src="/images/cs231a-lecture7-1/image-20221120121639627.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture7-1/image-20221105195107859.png" style="zoom:50%;">
+
+<p><strong>思考：</strong></p>
+<p>这里乍一看是只知道$x_{ij}$，要求等式右边的三个未知量，看起来解不出来。</p>
+<p>不过把这里的对应关系理清楚就可以理解了，$x_{ij}$是$X_j$在第$i$张图上的投影，而$A_i$和$b_i$是构成对应第$i$张图的投影矩阵$M_i$。</p>
+<p>并且，这里每一个$x_{ij}$能提供2个等式，即$\begin{cases} &amp;m_1X_j = x_{ij}[0] \\ &amp;m_2X_j=x_{ij}[1] \end{cases}$，总共可以有$2m\times n$个等式；</p>
+<p>而$M_i$有8个未知量，而$X_j$有3个未知量，总共要求解的未知量数目为$8m+3n-8$个。</p>
+<p>因此，这个等式在一定情况下是可以求解的。</p>
+<p><strong>疑问</strong></p>
+<p><strong>Q：为什么未知量的数目是$8m+3n-8$呢？这个$-8$是如何来的？</strong></p>
+<p><strong>A：</strong>我认为这里应该是有一帧图像的投影矩阵是已知的，比如假定第一帧图象是在世界坐标系原点拍摄的，或者假定已知世界坐标系与相机坐标系在某一帧下的关系，就可以得到这帧的投影矩阵；不然的话，可能找不出一个合适的初始值来求解这个方程组，或者可能这个方程组有无穷个解，而我们需要的只是一个有现实意义（比如指定了世界坐标系）的解。</p>
+<h3 id="A-factorization-method-–Tomasi-amp-Kanade-algorithm"><a href="#A-factorization-method-–Tomasi-amp-Kanade-algorithm" class="headerlink" title="A factorization method –Tomasi &amp; Kanade algorithm"></a>A factorization method –Tomasi &amp; Kanade algorithm</h3><blockquote>
+<p>C. Tomasi and T. KanadeShape and motion from image streams under orthography: A factorization </p>
+<p>method. <em>IJCV</em>, 9(2):137-154, November 1992. </p>
+</blockquote>
+<h4 id="Data-centering"><a href="#Data-centering" class="headerlink" title="Data centering"></a>Data centering</h4><p><strong>Centering:</strong> subtract the centroid of the image points</p>
+<img src="/images/cs231a-lecture7-1/image-20221105203438027.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture7-1/image-20221105203500148.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture7-1/image-20221105203515533.png" style="zoom:50%;">
+
+<p>Thus, after centering, each <strong>normalize</strong>d observed point is related to the 3D point by</p>
+<img src="/images/cs231a-lecture7-1/image-20221106145308078.png" style="zoom:50%;">
+
+<p>If the centroid of points in 3D = center of the world reference system</p>
+<img src="/images/cs231a-lecture7-1/image-20221106145352145.png" style="zoom:50%;">
+
+<p><strong>思考：</strong></p>
+<p>这里的几何意义应该是，本来这一组$X_j$投影到图像$i$中，还需要平移$b_i$才能够与图中的$x_{ij}$对应上；而normalize之后，平移量$b_i$就被抵消了。</p>
+<h4 id="Factorization"><a href="#Factorization" class="headerlink" title="Factorization"></a>Factorization</h4><blockquote>
+<p>复习：线性代数</p>
+</blockquote>
+<img src="/images/cs231a-lecture7-1/image-20221120163624398.png" style="zoom:50%;">
+
+<p><strong>Factorizing the Measurement Matrix</strong></p>
+<img src="/images/cs231a-lecture7-1/image-20221106150020351.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture7-1/image-20221106150042818.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture7-1/image-20221106151035346.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture7-1/image-20221106151141903.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture7-1/image-20221106151234386.png" style="zoom:50%;">
+
+<p><strong>疑问</strong></p>
+<p><strong>Q：什么是奇异值分解？</strong></p>
+<p><strong>A：</strong>见<a target="_blank" rel="noopener" href="https://zh.m.wikipedia.org/zh-hans/%E5%A5%87%E5%BC%82%E5%80%BC%E5%88%86%E8%A7%A3">奇异值分解-维基百科</a>和<a target="_blank" rel="noopener" href="https://www.cnblogs.com/pinard/p/6251584.html">奇异值分解(SVD)原理与在降维中的应用</a>。</p>
+<p><strong>Q：这里的$W_3$指的是$W$中前3个奇异值吗？$W$中的奇异值是按照大小排序的吗？</strong></p>
+<p><strong>A：</strong>从网上查到的结果是<strong>可以随意排列，奇异值与奇异向量对应上就行</strong>；不过<strong>常见的做法是将奇异值由大而小排列，如此$W$便能由$D$唯一确定了</strong>（但是$U$和$V$仍然不能确定）。这里$W$的奇异值应该是按大小排序的，$W_3$就是前3个奇异值，也是最大的3个奇异值（上面也说了$D$的秩为3，只应该存在3个非零奇异值，更小的奇异值可能就是噪声了，近似的效果也不好）。</p>
+<p><strong>Q：关于SVD分解的唯一性讨论</strong></p>
+<p><strong>A：</strong>该部分参考网址：<a target="_blank" rel="noopener" href="http://amsword.is-programmer.com/posts/35966.html">对SVD唯一性的理解</a></p>
+<p><strong>回顾SVD分解的定义：</strong></p>
+<p>对于任何一个$m \times n$的矩阵$A$，都存在这样一个分解<br>$$<br>A=U\Sigma V^T<br>$$<br>其中$U$是$m \times m$的酉矩阵，也就是$UU^* = I$；$V$是一个$n \times n$的酉矩阵；$\Sigma$是一个$m \times n$的矩阵，非对角上的元素都是0，对角线上的元素都是非负的实数，不管$A$是实数矩阵，还是酉空间中的矩阵，或者说有虚数元素。</p>
+<p><strong>先讨论$\Sigma$的唯一性：</strong></p>
+<p>假设有一个置换矩阵$J$（左乘它是做行交换，右乘它是做列交换，而且$JJ^T=I$，$J_m$表示矩阵大小为$m \times m$），那么仍然有下面的式子成立：<br>$$<br>A=(UJ_m)(J_m\Sigma J_n)(VJ_n)^T<br>$$<br>这说明，<strong>SVD分解是不唯一的</strong>。但是注意到$\Sigma$是对角矩阵，对角线上的元素（奇异值）是由矩阵$A$唯一确定的，上面的变换仅仅是将它对角线上的元素进行了一个重新的排列，我们可以<strong>固定$\Sigma$中元素的排列（比如从大到小排序），这样就可以唯一确定$\Sigma$矩阵。</strong></p>
+<p><strong>再讨论$\Sigma$确定时，$U$与$V$的唯一性：</strong></p>
+<p>假设有一个对角方阵$K$（对角线上元素具有$e^{i\phi}$的形式，且$\phi$互不相同，$KK^*=I$，$K_m$表示矩阵大小为$m \times m$），那么仍然有下面的式子成立：<br>$$<br>A = U K_m K_m^* \Sigma K_n (  V K_n^* )^T<br>$$<br>当$K_m$对角线上第$i$个元素和$K_n$对角线上第$i$个元素相同时，有$K_m^*\Sigma K_n = \Sigma$</p>
+<p>这说明，<strong>在$\Sigma$确定时，SVD分解得到的$U$与$V$也不是唯一的。</strong></p>
+<h3 id="Affine-Ambiguity"><a href="#Affine-Ambiguity" class="headerlink" title="Affine Ambiguity"></a>Affine Ambiguity</h3><p>我们在上面把Affine SFM问题描述成$D=MS$，其中$D$是$2m \times n$个二维点$x_{ij}$构成的矩阵，$M$是$m$张图像的$A_i$矩阵构成的矩阵，而$S$则是$n$个三维点$X_j$构成的矩阵。</p>
+<p>通过对矩阵$D$做SVD分解，我们可以得到$\begin{cases} &amp;M &amp;\approx U_3 \\ &amp;S &amp;\approx W_3V_3^T \end{cases}$</p>
+<img src="/images/cs231a-lecture7-1/image-20221106151611906.png" style="zoom:50%;">
+
+<p>但分解的结果不是唯一的，如下所示。</p>
+<img src="/images/cs231a-lecture7-1/image-20221106151623116.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture7-1/image-20221106151712582.png" style="zoom:50%;">
+
+<p><strong>疑问</strong></p>
+<p><strong>Q：这部分说的“分解的结果不唯一”指的是SVD分解结果不唯一，还是指对$M$与$S$进行一些变换可以得到同样的结果？</strong></p>
+<p><strong>A：</strong>我觉得是后一种，指的是可能SVD分解的结果和实际的情况差了一个仿射变换。</p>
+<h3 id="Similarity-Ambiguity"><a href="#Similarity-Ambiguity" class="headerlink" title="Similarity Ambiguity"></a>Similarity Ambiguity</h3><img src="/images/cs231a-lecture7-1/image-20221106153553521.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture7-1/image-20221106153640184.png" style="zoom:50%;">
+
+</article></div></main><script src="/homepage/js/layout-init.js"></script><div class="nav-wrap"><div class="nav"><button class="site-nav"><div class="navicon"></div></button><ul class="nav_items"><li class="nav_item"><a class="nav-page" href="/homepage/"> About Me</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#News"> News</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Projects"> Projects</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Educations"> Educations</a></li><li class="nav_item"><a class="nav-page" href="/"> Blog</a></li></ul></div><div class="cd-top"><i class="fa fa-arrow-up" aria-hidden="true"></i></div></div><script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jquery-pjax@latest/jquery.pjax.min.js"></script><script src="/homepage/js/main.js"></script></body></html>

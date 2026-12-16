@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="EN"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><title>Quanxiang's Homepage</title><meta name="author" content="Quanxiang Liu"><link rel="shortcut icon" href="/homepage/img/favicon.png"><link rel="stylesheet" href="/homepage/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all.min.css"><link rel="stylesheet" href="/homepage/css/liquid-glass.css"><script defer src="/homepage/js/liquid-glass.js"></script><meta name="generator" content="Hexo 5.4.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/homepage/atom.xml" title="Quanxiang's Homepage" type="application/atom+xml">
+</head><body><header id="page_header"><div class="header_wrap lg-glass"><div id="blog_name"><a class="blog_title" id="site-name" href="/homepage/">Quanxiang's Homepage</a></div><button class="menus_icon"><div class="navicon"></div></button><ul class="menus_items"><li class="menus_item"><a class="site-page" href="/homepage/"> About Me</a></li><li class="menus_item"><a class="site-page" href="/homepage/#News"> News</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Projects"> Projects</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Educations"> Educations</a></li><li class="menus_item"><a class="site-page" href="/"> Blog</a></li></ul></div></header><main id="page_main"><div class="side-card sticky lg-glass"><div class="card-wrap" itemscope itemtype="http://schema.org/Person"><div class="author-avatar"><img class="avatar-img" src="/homepage/img/avatar_.jpg" onerror="this.onerror=null;this.src='/homepage/img/profile.jpg'" alt="avatar"></div><div class="author-discrip"><h3>Quanxiang Liu</h3><p class="author-bio">PhD student at PolyU.</p></div><div class="author-links"><button class="btn m-social-links">Links</button><ul class="social-icons"><li><a class="social-icon" href="/homepage/img/qq_qrcode.jpg" target="_blank"><i class="fab fa-qq" aria-hidden="true"></i></a></li><li><a class="social-icon" href="/homepage/img/wechat_qrcode.jpg" target="_blank"><i class="fab fa-weixin" aria-hidden="true"></i></a></li><li><a class="social-icon" href="https://github.com/Immortalqx" target="_blank"><i class="fab fa-github" aria-hidden="true"></i></a></li><li><a class="social-icon" href="mailto:immortalqx@gmail.com" target="_blank"><i class="fas fa-envelope" aria-hidden="true"></i></a></li></ul></div><a class="cv-links" href="/homepage/attaches/CV.pdf" target="_blank"><i class="fas fa-file-pdf" aria-hidden="true"><span>CV</span></i></a></div></div><div class="page" itemscope itemtype="http://schema.org/CreativeWork"><h2 class="page-title">论文阅读《GaussReg：Fast 3D Registration with Gaussian Splatting》</h2><article><h1 id="论文阅读《GaussReg-Fast-3D-Registration-with-Gaussian-Splatting》"><a href="#论文阅读《GaussReg-Fast-3D-Registration-with-Gaussian-Splatting》" class="headerlink" title="论文阅读《GaussReg: Fast 3D Registration with Gaussian Splatting》"></a>论文阅读《GaussReg: Fast 3D Registration with Gaussian Splatting》</h1><blockquote>
+<p>ECCV 2024，第一篇做3DGS配准的工作</p>
+</blockquote>
+<h2 id="Abstract-amp-Introduction"><a href="#Abstract-amp-Introduction" class="headerlink" title="Abstract &amp; Introduction"></a>Abstract &amp; Introduction</h2><p><strong>论文提到NeRF在大规模场景重建时的问题：</strong></p>
+<ul>
+<li><p>在考虑基于NeRF的大规模场景重建时，主要面临两个挑战:</p>
+<ul>
+<li>1)由于现实场景中存在复杂的遮挡，通常需要捕获大量图像或视频进行大规模重建，导致数据收集过程耗时。</li>
+<li>2)使用大量图像优化NeRF是计算密集型的。</li>
+</ul>
+<p>一种直接的方法是将一个大尺度的场景分成几个较小的场景，分别重建，然后用配准将这些小场景组合在一起。</p>
+</li>
+<li><p>而考虑两个重叠的场景，每个场景都有自己的NeRF模型，根据目前已有的工作，可以分成两种方法：</p>
+<ul>
+<li><p>NeRFuser，渲染图象，再重新跑SfM。这种方法的问题是，耗时过高。</p>
+<blockquote>
+<p>好直白的思路，这也能发paper？</p>
+</blockquote>
+</li>
+<li><p>Dreg-NeRF，转成显示的体素，提取特征进行匹配。这种方法的问题有两个：</p>
+<p>a)难以将无界场景的NeRF转换为有界体素;</p>
+<p>b)体素网格的分辨率限制使得该方法不适合较大的场景。</p>
+</li>
+</ul>
+</li>
+</ul>
+<p><strong>论文提到了一个有趣的问题：</strong>As GS provides a point-like representation, can we conduct GS registration resorting to point-cloud registration methods? 既然GS提供了点云表示，那么我们是否可以借助点云配准方法进行GS配准?</p>
+<blockquote>
+<p>鄙人也很早就考虑到了，这是一个非常有趣的问题，但是很棘手，不好解决。</p>
+</blockquote>
+<p><img src="/images/paper-reading-GaussianReg/image-20240815191810175.png"></p>
+<p><strong>论文对3DGS点云的评价：</strong></p>
+<ul>
+<li><p>Compared with traditionally collected point cloud data, point clouds from GS only capture rough geometric structure and are usually noisy.</p>
+<blockquote>
+<p>是的是的！与传统采集的点云数据相比，3DGS采集的点云只捕获了粗糙的几何结构，而且通常存在噪声。</p>
+<p>除此之外，3DGS采集的点云太过稠密了，存在冗余，但是又从图像渲染的结果来看，其实还存在密度不足的情况。</p>
+<p>因此，如果想用简单一些的点云配准方法来配准3DGS，可以做的事情有：</p>
+<ul>
+<li>让3DGS捕获更好的几何结构；</li>
+<li>让3DGS在充分表示场景的情况下减少数量（即去除冗余，并且保证局部的密度是合理的）；</li>
+</ul>
+</blockquote>
+</li>
+</ul>
+<p><strong>论文对3DGS配准的设计：</strong></p>
+<ul>
+<li><p>粗配准：从3DGS中提取点云，用基于点云配准的方法进行粗配准，在已有点云配准的基础上考虑了3DGS的额外属性，比如不透明度。</p>
+<blockquote>
+<p>因为3DGS的点云只捕获了粗糙的几何结构，通常还存在噪声，因此粗配准没办法获得足够精确的结果，还需要进行精配准。</p>
+</blockquote>
+</li>
+<li><p>精配准：图像引导的精配准pipeline，借助3DGS来渲染少量的图像，Then, the fine registration pipeline projects images into 3D volumetric features for final matching and transformation estimation.</p>
+<blockquote>
+<p>论文称主要想法来自于观察，GS不仅包含几何信息，还包含固有的详细图像信息，这些信息可以支持更精确的对准。</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>论文的贡献：</strong></p>
+<ul>
+<li>第一个研究在3DGS上进行配准的；</li>
+<li>精心设计了一个从粗到细的pipeline，充分考虑了3DGS的特点；</li>
+<li>提出了一种图像引导的精细配准方法；</li>
+<li>为他们提出的新任务创建了一个benchmark。</li>
+</ul>
+<h2 id="Method"><a href="#Method" class="headerlink" title="Method"></a>Method</h2><h3 id="Overview"><a href="#Overview" class="headerlink" title="Overview"></a>Overview</h3><p><img src="/images/paper-reading-GaussianReg/image-20240815191752212.png"></p>
+<p>论文在这里对整个过程做了一个简单的介绍。</p>
+<p>假设：两个存在overlap的场景A和B，每个场景都有自己的3DGS模型，即$Gaussian_A$和$Gaussian_B$，对应导出的点云为$Points_A$和$Points_B$，并且保留所有训练图像的camera pose，即${C_i^A = (R_i^A,T_i^A)}_{i=0}^N$和${C_j^B = (R_j^B,T_j^B)}_{j=0}^N$。</p>
+<blockquote>
+<p>看起来保留camera pose，是为了根据粗配准，找到能够观察到overlap区域的camera pose，然后渲染图象进行配准。</p>
+<blockquote>
+<p>如果是这样的话，看起来非常的不优雅。理论上不需要保留camera pose，可以自己计算一些overlap区域的视角。</p>
+<p>而且既然保留了camera pose，为什么不直接保留图像来进行配准呢？</p>
+</blockquote>
+</blockquote>
+<p>目标：找出让场景B能和A对齐的刚性变换${s,R,T}$，其中$s$是比例因子，$R$是旋转矩阵，$T$是平移向量。</p>
+<p>粗配准阶段：输入$Points_A$和$Points_B$，输出粗变换${s_c,R_c,T_c}$。</p>
+<p>精配准阶段：根据粗配准结果找到highly overlapping region，在这个区域周围选择合适的camera pose渲染图象。之后根据Image-Guided 3D(I3D) Feature Extraction来提取volumetric features，用于后续的local matching，最终输出粗变换${s_f,R_f,T_f}$。</p>
+<h3 id="Coarse-Registration"><a href="#Coarse-Registration" class="headerlink" title="Coarse Registration"></a>Coarse Registration</h3><p>选择不透明度$\alpha$大于0.7（经验参数）的高斯点，根据位置和球谐，得到彩色点云$(x,y,z,r,g,b)$。</p>
+<blockquote>
+<p>！！！之前我设计3DGS配准的时候，不透明度用不上，现在看来其实是可以用来做一个简单的过滤，只用不透明度高的来配准。</p>
+</blockquote>
+<p>粗配准这边遵循了GeoTransformer的流程。</p>
+<blockquote>
+<p>==TODO：这部分目前不感兴趣，先略过了。这部分看起来应该就是直接用的GeoTransformer==</p>
+</blockquote>
+<h3 id="Image-Guided-Fine-Registration"><a href="#Image-Guided-Fine-Registration" class="headerlink" title="Image-Guided Fine Registration"></a>Image-Guided Fine Registration</h3><p>论文在这里提到因为3DGS训练过程中没有添加特定的几何约束，因此产生的点云可能会出现一定程度的失真。</p>
+<blockquote>
+<p>这里个人认为，在RGBD SLAM里面，尽管有深度的输入，但是本质上和sfm输入还是差不多的，仍然存在一定程度的失真。</p>
+<p>这还是因为，训练过程中没有添加几何约束，3DGS甚至可能会为了渲染的更好把某些正确位置的点云往不正确的位置移动。</p>
+</blockquote>
+<p>核心思路如下所示，分为两个步骤：<strong>Overlap Image Selection</strong>和<strong>Image-Guided 3D Feature Extraction</strong>。</p>
+<blockquote>
+<p>结合论文和这张图就可以把这部分看得很明白了，全是干货，都不用写笔记。</p>
+<p>不过这个过程看起来还是比较僵硬，似乎可以总结成：</p>
+<ul>
+<li>确定重叠的视角</li>
+<li>渲染图象</li>
+<li>生成深度图</li>
+<li>选择合适的点，得到点云</li>
+<li>按照粗配准的步骤，点云和点云之前配准</li>
+</ul>
+<p>并且这个fine registration network还需要训练。。。（因为，类似单目深度估计？）</p>
+</blockquote>
+<p><img src="/images/paper-reading-GaussianReg/image-20240815193728803.png"></p>
+<h3 id="Gaussian-Splatting-Fusion-and-Filtering"><a href="#Gaussian-Splatting-Fusion-and-Filtering" class="headerlink" title="Gaussian Splatting Fusion and Filtering"></a>Gaussian Splatting Fusion and Filtering</h3><blockquote>
+<p>这确实是两个场景的3DGS配准之后需要做的事情，不过我不太关注这部分，略过了。</p>
+<p>不过这里提到了球谐函数的旋转，以后有需求可以回来看一眼。</p>
+<p>emmm，简单看了一遍，这里写的很少，看起来仅仅是旋转了一下gaussian，，，这个代码我也写过，，，球谐的旋转确实要注意。回头检查一下自己旋转的Gaussian，把球谐部分的旋转考虑上！（不过有其他方法可以避免旋转高斯，旋转高斯太慢了，不如旋转点云再处理，，，）</p>
+</blockquote>
+<h2 id="Discussion"><a href="#Discussion" class="headerlink" title="Discussion"></a>Discussion</h2><p>论文提到了，他们融合gaussian的策略是简单的。</p>
+<blockquote>
+<p>深表认同，我也会，不过球谐我没考虑，这里回头注意一下。</p>
+</blockquote>
+<h2 id="其他"><a href="#其他" class="headerlink" title="其他"></a>其他</h2><p><strong>论文提到的一些工作：</strong></p>
+<ul>
+<li><p>NeRFuser</p>
+<p>NeRFuser[10]中提出的方法，我们可以为每个场景渲染大量的图像，然后从SfM (structure-from-motion)中恢复所有这些图像的姿态。然而，这种方法非常耗时;</p>
+</li>
+<li><p>Dreg-NeRF</p>
+<p>与DReg-NeRF方法[6]一样，我们可以从两个场景的NeRF中查询体素网格，将隐式亮度场转换为显式体素，提取特征，建立匹配关系进行配准。但该方法面临两个问题:a)难以将无界场景的NeRF转换为有界体素;B)体素网格的分辨率限制使得该方法不适合较大的场景。</p>
+</li>
+<li><p>GeoTransformer</p>
+<blockquote>
+<p>徐凯组的工作，也是这篇论文粗配准的pipeline</p>
+<p>这里面应该是用了Transformer，看来很多东西我想躲的躲不掉了，都得看。。。</p>
+</blockquote>
+</li>
+<li><p>NeRF2NeRF</p>
+<blockquote>
+<p>利用人工注释的关键点获得初始转换，并使用从预训练的NeRF中提取的表面场对其进行细化。</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>个人评价：</strong></p>
+<ul>
+<li><p><strong>做的非常有意思，和我想解决的问题一样，但是走了完全不一样道路。</strong></p>
+<p>我认为3DGS还存在太多的问题，因此需要逐步解决这些问题，然后用传统的点云配准方法进行配准；</p>
+<p>而论文认为3DGS固然有很多的问题，但是可以精心设计一些解决方法，用传统的点云配准方法进行粗配准，再用基于图像引导的方法进行精配准。</p>
+</li>
+<li><p><strong>因为3DGS的表示目前还不完美，因此论文其实做了一些妥协。</strong></p>
+<p>渲染图象再根据图像进行配准，其实<strong>放到SLAM里面来说，非常的合适，后面可以考虑一下。</strong></p>
+<p>但是为什么要渲染图象呢？其实还是因为3DGS的表示目前还有很多小问题，只能进行妥协。但是渲染图象本质上还是在把3DGS当成隐式的表示方法，最后做出来个人觉得不是直接基于3DGS的配准。</p>
+</li>
+</ul>
+</article></div></main><script src="/homepage/js/layout-init.js"></script><div class="nav-wrap"><div class="nav"><button class="site-nav"><div class="navicon"></div></button><ul class="nav_items"><li class="nav_item"><a class="nav-page" href="/homepage/"> About Me</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#News"> News</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Projects"> Projects</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Educations"> Educations</a></li><li class="nav_item"><a class="nav-page" href="/"> Blog</a></li></ul></div><div class="cd-top"><i class="fa fa-arrow-up" aria-hidden="true"></i></div></div><script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jquery-pjax@latest/jquery.pjax.min.js"></script><script src="/homepage/js/main.js"></script></body></html>

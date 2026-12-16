@@ -139,36 +139,37 @@ html.lg-svg-refract .btn {
     0 3px 10px rgba(15, 23, 42, 0.09);
 }
 
+/* Only used by the compact layout: a real child layer carries the pill's
+   glass so that it and the dropdown below can both reach the page backdrop. */
+.header-glass-bg {
+  display: none;
+}
+
 /* keep the mobile menu button centred inside the pill */
 .menus_icon {
   top: 50%;
   margin-top: 0;
   transform: translateY(-50%);
-  background: rgba(244, 248, 255, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.62);
+  background: rgba(226, 232, 240, 0.82);
+  border: 1px solid rgba(203, 213, 225, 0.9);
   border-radius: 50%;
-  box-shadow: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 6px rgba(15, 23, 42, 0.08);
 }
 
-@media (max-width: 34em) {
-  #page_header {
-    padding: 10px 12px;
-  }
-
-  #page_header .header_wrap {
-    padding: 0.7rem 1rem;
-  }
+.menus_icon:hover {
+  background: rgba(226, 232, 240, 0.96);
 }
 
-/* mobile dropdown menu */
-@media (max-width: 34em) {
-  .menus_items {
-    background: rgba(244, 248, 255, 0.58) !important;
-    -webkit-backdrop-filter: blur(14px) saturate(200%);
-    backdrop-filter: blur(14px) saturate(200%);
-    border-color: rgba(255, 255, 255, 0.62) !important;
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18) !important;
-  }
+.menus_icon .navicon,
+.menus_icon .navicon::before,
+.menus_icon .navicon::after {
+  background: #64748b;
+}
+
+.menus-open .menus_icon .navicon {
+  background: transparent;
 }
 
 /* -------------------------------------------------------------------------
@@ -309,6 +310,287 @@ html.lg-svg-refract .btn {
   box-shadow:
     inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95),
     0 8px 22px rgba(15, 23, 42, 0.16);
+}
+
+/* -------------------------------------------------------------------------
+ *  8. Responsive layout — desktop / compact (tablet & phone)
+ *
+ *  The desktop layout is kept only while the top menu still fits without
+ *  wrapping inside an item (the bar itself may wrap to a second row) AND the
+ *  two columns still sit side by side.  Once either stops fitting, JS puts
+ *  `layout-compact` on <html>.  Tablet and phone share this same compact
+ *  layout: a full-width profile card, a single reading column and the folded
+ *  menu.  This also avoids the old white gap where the .page float dropped
+ *  below the .side-card (its min-width + 82.5% no longer add up below ~1105px).
+ * ---------------------------------------------------------------------- */
+
+html.layout-compact #page_header {
+  padding: 10px 12px;
+}
+
+html.layout-compact #page_header .header_wrap {
+  padding: 0.7rem 1rem;
+}
+
+html.layout-compact .menus_icon {
+  display: inline-block;
+}
+
+/* the folded menu is the same floating liquid-glass sheet as the blog's
+   mobile drawer: one rounded panel, one row per item, no dividers */
+html.layout-compact .menus_items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 10px;
+  width: min(260px, calc(100vw - 24px));
+  max-height: calc(100vh - 110px);
+  margin: 0;
+  padding: 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  list-style: none;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 22px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.05) 48%, rgba(255, 255, 255, 0.17) 100%),
+    rgba(244, 248, 255, 0.56);
+  -webkit-backdrop-filter: blur(13px) saturate(200%) contrast(1.05);
+  backdrop-filter: blur(13px) saturate(200%) contrast(1.05);
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.40),
+    0 18px 46px rgba(15, 23, 42, 0.18),
+    0 3px 10px rgba(15, 23, 42, 0.09);
+  transition: opacity 0.18s ease, visibility 0.18s ease;
+  z-index: 5;
+}
+
+html.layout-compact .menus-open .menus_items {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* An element with backdrop-filter becomes the backdrop root for its children,
+   so while the pill uses its own backdrop-filter the dropdown below cannot
+   see the page. In compact mode the pill's glass lives on a real child layer
+   (a sibling of the menu) and the wrapper itself carries no filter: both
+   glass surfaces can then refract the page at the same time. */
+html.layout-compact #page_header .header_wrap {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html.layout-compact #page_header .header_wrap > .header-glass-bg {
+  display: block;
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.05) 48%, rgba(255, 255, 255, 0.17) 100%),
+    rgba(244, 248, 255, 0.56);
+  -webkit-backdrop-filter: blur(13px) saturate(200%) contrast(1.05);
+  backdrop-filter: blur(13px) saturate(200%) contrast(1.05);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.40),
+    0 18px 46px rgba(15, 23, 42, 0.18),
+    0 3px 10px rgba(15, 23, 42, 0.09);
+}
+
+html.lg-svg-refract.layout-compact #page_header .header_wrap > .header-glass-bg {
+  -webkit-backdrop-filter: url(#lg-refract-pill) blur(2px) saturate(200%) contrast(1.06) brightness(1.04);
+  backdrop-filter: url(#lg-refract-pill) blur(2px) saturate(200%) contrast(1.06) brightness(1.04);
+}
+
+html.layout-compact #page_header .header_wrap > #blog_name {
+  position: relative;
+  z-index: 1;
+}
+
+html.layout-compact #page_header .header_wrap > .menus_icon {
+  z-index: 3;
+}
+
+html.lg-svg-refract.layout-compact .menus_items {
+  -webkit-backdrop-filter: url(#lg-refract-pill) blur(2px) saturate(200%) contrast(1.06) brightness(1.04) !important;
+  backdrop-filter: url(#lg-refract-pill) blur(2px) saturate(200%) contrast(1.06) brightness(1.04) !important;
+}
+
+/* the same prismatic rim as the other liquid-glass surfaces */
+html.layout-compact .menus_items::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.6px;
+  pointer-events: none;
+  background: linear-gradient(130deg,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0.50) 38%,
+      rgba(255, 255, 255, 0.78) 72%,
+      rgba(255, 255, 255, 0.92) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0.95;
+  z-index: 2;
+}
+
+html.layout-compact .menus_items::before {
+  content: none;
+}
+
+html.layout-compact .menus_items li {
+  display: block;
+  border-bottom: 0;
+}
+
+html.layout-compact .menus_items li a {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  line-height: normal;
+  margin: 0;
+  padding: 0 14px;
+  border-radius: 14px;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #1f2937;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html.layout-compact .menus_items li a::before {
+  content: none;
+}
+
+html.layout-compact .menus_items li a:hover,
+html.layout-compact .menus_items li a:focus-visible {
+  background: rgba(15, 23, 42, 0.07);
+  color: #1f2937;
+}
+
+/* compact = the old phone layout: reading column below a horizontal profile
+   card, and the social links folded into the Links button again */
+html.layout-compact .page {
+  width: auto;
+  float: none;
+  margin-right: 0;
+}
+
+html.layout-compact .page .page-title {
+  padding: 0 1.2rem;
+}
+
+html.layout-compact .page article {
+  padding: 0 1.2rem;
+}
+
+html.layout-compact .side-card {
+  width: auto;
+  min-width: 0;
+  float: none;
+  margin-right: 0;
+  opacity: 1;
+}
+
+html.layout-compact .side-card .card-wrap {
+  padding: 14px 12px;
+  text-align: start;
+}
+
+html.layout-compact .side-card.sticky {
+  clear: both;
+  position: static;
+  top: auto;
+}
+
+html.layout-compact .author-avatar {
+  display: table-cell;
+  width: 40px;
+  height: 40px;
+  text-align: start;
+  vertical-align: top;
+}
+
+html.layout-compact .author-avatar img {
+  max-width: 110px;
+  min-width: 0;
+}
+
+html.layout-compact .author-discrip {
+  display: table-cell;
+  width: auto;
+  padding-left: 15px;
+  padding-right: 15px;
+  color: #494e52;
+}
+
+html.layout-compact .author-discrip .author-bio {
+  font-size: 1.2rem;
+  margin: 0.3rem 0;
+}
+
+html.layout-compact .author-links {
+  display: table-cell;
+}
+
+html.layout-compact .m-social-links {
+  display: inline-block;
+}
+
+html.layout-compact .social-links {
+  display: none;
+}
+
+html.layout-compact .social-icons {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  width: 115px;
+  margin: 15px 0 18px;
+  padding: 8px 0 0 10px;
+}
+
+html.layout-compact .social-icons::before {
+  content: none;
+}
+
+html.layout-compact .cv-links {
+  margin-left: 5.5rem;
+}
+
+html.layout-compact .footer_wrap {
+  padding: 0 0 0 2.5em;
+}
+
+/* while the layout mode is being measured/switched, never animate the menu:
+   a desktop bar turning into the phone layout must not momentarily look
+   like an opened dropdown */
+html.layout-switching .menus_items,
+html.layout-switching .menus_items * {
+  transition: none !important;
+}
+
+html.layout-switching .menus_items {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 /* -------------------------------------------------------------------------

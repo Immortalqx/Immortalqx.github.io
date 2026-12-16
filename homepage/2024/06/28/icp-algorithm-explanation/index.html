@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="EN"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><title>Quanxiang's Homepage</title><meta name="author" content="Quanxiang Liu"><link rel="shortcut icon" href="/homepage/img/favicon.png"><link rel="stylesheet" href="/homepage/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all.min.css"><link rel="stylesheet" href="/homepage/css/liquid-glass.css"><script defer src="/homepage/js/liquid-glass.js"></script><meta name="generator" content="Hexo 5.4.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/homepage/atom.xml" title="Quanxiang's Homepage" type="application/atom+xml">
+</head><body><header id="page_header"><div class="header_wrap lg-glass"><div id="blog_name"><a class="blog_title" id="site-name" href="/homepage/">Quanxiang's Homepage</a></div><button class="menus_icon"><div class="navicon"></div></button><ul class="menus_items"><li class="menus_item"><a class="site-page" href="/homepage/"> About Me</a></li><li class="menus_item"><a class="site-page" href="/homepage/#News"> News</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Projects"> Projects</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Educations"> Educations</a></li><li class="menus_item"><a class="site-page" href="/"> Blog</a></li></ul></div></header><main id="page_main"><div class="side-card sticky lg-glass"><div class="card-wrap" itemscope itemtype="http://schema.org/Person"><div class="author-avatar"><img class="avatar-img" src="/homepage/img/avatar_.jpg" onerror="this.onerror=null;this.src='/homepage/img/profile.jpg'" alt="avatar"></div><div class="author-discrip"><h3>Quanxiang Liu</h3><p class="author-bio">PhD student at PolyU.</p></div><div class="author-links"><button class="btn m-social-links">Links</button><ul class="social-icons"><li><a class="social-icon" href="/homepage/img/qq_qrcode.jpg" target="_blank"><i class="fab fa-qq" aria-hidden="true"></i></a></li><li><a class="social-icon" href="/homepage/img/wechat_qrcode.jpg" target="_blank"><i class="fab fa-weixin" aria-hidden="true"></i></a></li><li><a class="social-icon" href="https://github.com/Immortalqx" target="_blank"><i class="fab fa-github" aria-hidden="true"></i></a></li><li><a class="social-icon" href="mailto:immortalqx@gmail.com" target="_blank"><i class="fas fa-envelope" aria-hidden="true"></i></a></li></ul></div><a class="cv-links" href="/homepage/attaches/CV.pdf" target="_blank"><i class="fas fa-file-pdf" aria-hidden="true"><span>CV</span></i></a></div></div><div class="page" itemscope itemtype="http://schema.org/CreativeWork"><h2 class="page-title">ICP算法详解</h2><article><h1 id="ICP算法详解"><a href="#ICP算法详解" class="headerlink" title="ICP算法详解"></a>ICP算法详解</h1><h2 id="原论文浅析-amp-补充：A-Method-for-Registration-of-3-D-Shapes"><a href="#原论文浅析-amp-补充：A-Method-for-Registration-of-3-D-Shapes" class="headerlink" title="原论文浅析&amp;补充：A Method for Registration of 3-D Shapes"></a>原论文浅析&amp;补充：A Method for Registration of 3-D Shapes</h2><p>ICP算法最早于1992年由论文《A Method for Registration of 3-D Shapes》提出，论文提到ICP算法可以用于以下的几种情况：</p>
+<ol>
+<li>点集</li>
+<li>线段集（折线）</li>
+<li>隐式曲线（用数学公式表示曲线）</li>
+<li>参数曲线（用参数映射表示曲线）</li>
+<li>三角面片（应该就是现在的mesh）</li>
+<li>隐式表面（用数学公式表示的表面）</li>
+<li>参数表面（用参数映射表示的表面）</li>
+</ol>
+<img src="/images/icp-algorithm-explanation/image-20240628165635002-1729843722025-22.png" style="zoom:67%;">
+
+<blockquote>
+<p>关于3、4、6、7点有疑惑的，可以看<a href="https://immortalqx.github.io/2022/08/17/geometry-notes-1/">几何的隐式表示与显示表示</a>，或者看<a target="_blank" rel="noopener" href="https://sites.cs.ucsb.edu/~lingqi/teaching/games101.html">GAMES101: 现代计算机图形学入门</a>第5周、第6周的课件。</p>
+</blockquote>
+<p>由于我们主要关注<strong>点集之间的配准</strong>，因此<strong>下面主要讲论文的IV. THE ITERATIVE CLOSEST POINT ALGORITHM部分，其他部分可以看原论文。</strong></p>
+<h3 id="ICP算法的定义"><a href="#ICP算法的定义" class="headerlink" title="ICP算法的定义"></a>ICP算法的定义</h3><p>从下面可以看出，ICP算法最核心的问题就两个，<strong>一个是如何计算最近点（最近邻问题），一个是如何求解旋转和平移（非线性最小二乘问题）</strong>。</p>
+<img src="/images/icp-algorithm-explanation/image-20240628164637072-1729843722025-23.png" style="zoom:67%;">
+
+<p>对于有$N_p$个点${p_i}$的点集$P$，和有$N_x$个点、线段或三角面片的目标形状$X$，ICP算法可以定义为：</p>
+<ul>
+<li><p>$P_k$表示第$k$次迭代更新之后的点集，$q_k$表示第$k$次迭代中计算得到的旋转和平移，其中$P_0=P$，$q_0=[1,0,0,0,0,0,0]^t$，$q_0[0:3]$是单位四元数，表示旋转，$q_0[4:6]$是平移向量，表示平移。</p>
+</li>
+<li><p>算法的流程为：</p>
+<ul>
+<li><p>计算本次迭代的最近点集，$Y_k = C(P_k,X)$，平均复杂度是$O(N_p logN_x)$，最坏的情况下复杂度是$O(N_pN_x)$。需要注意，$Y_k$是目标形状$X$上的点。</p>
+<blockquote>
+<p>计算最近点集的问题也叫做最近邻问题，后面会详细展开讲。这里ICP认为距离最近的点就是对应点，根据对应点能计算旋转和平移。</p>
+<blockquote>
+<p>这部分和快速排序的时间复杂度一样</p>
+</blockquote>
+</blockquote>
+</li>
+<li><p>计算本次迭代的旋转和平移，$(q_k,d_k)=Q(P_0,Y_k)$，时间复杂度是$O(N_p)$</p>
+<blockquote>
+<p>这部分在论文III. MATHEMATICAL PRELIMINARIES部分有介绍，下面也会详细展开</p>
+</blockquote>
+</li>
+<li><p>应用本次计算的旋转和平移，更新点集，$P_{k+1} = q_k(P_0)$，时间复杂度是$O(N_p)$</p>
+</li>
+<li><p>当均方误差的变化低于预设的阈值时，终止迭代。这个阈值指定了配准过程的期望精确度。</p>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="ICP核心问题一：最近邻问题"><a href="#ICP核心问题一：最近邻问题" class="headerlink" title="ICP核心问题一：最近邻问题"></a>ICP核心问题一：最近邻问题</h3><p> <strong>这里给一个高翔新书《自动驾驶与机器人中的SLAM技术-从理论到实践》中的部分介绍。</strong></p>
+<p><img src="/images/icp-algorithm-explanation/image-20240628205017258-1729843722025-24.png"></p>
+<p><img src="/images/icp-algorithm-explanation/image-20240628205543494-1729843722025-25.png"></p>
+<h3 id="ICP核心问题二：非线性最小二乘问题"><a href="#ICP核心问题二：非线性最小二乘问题" class="headerlink" title="ICP核心问题二：非线性最小二乘问题"></a>ICP核心问题二：非线性最小二乘问题</h3><h4 id="原论文方法一"><a href="#原论文方法一" class="headerlink" title="原论文方法一"></a>原论文方法一</h4><blockquote>
+<p>对应论文中III. MATHEMATICAL PRELIMINARIES部分的C. Corresponding Point Set Registration</p>
+<p>对应上述方法的第二步，即“计算本次迭代的旋转和平移，$(q_k,d_k)=Q(P_0,Y_k)$，时间复杂度是$O(N_p)$”。</p>
+<blockquote>
+<p>下面的方法应该就是SVD分解的方法。</p>
+</blockquote>
+</blockquote>
+<p><strong>下面是论文中提到的求解方法，比较类似SVD分解。</strong></p>
+<img src="/images/icp-algorithm-explanation/image-20240628180438242-1729843722025-26.png" style="zoom:67%;">
+
+<img src="/images/icp-algorithm-explanation/image-20240628180455989-1729843722025-27.png" style="zoom:67%;">
+
+<p><img src="/images/icp-algorithm-explanation/image-20240628180516684-1729843722025-28.png"></p>
+<h4 id="原论文方法二"><a href="#原论文方法二" class="headerlink" title="原论文方法二"></a>原论文方法二</h4><blockquote>
+<p>对应论文中IV. THE ITERATIVE CLOSEST POINT ALGORITHM部分的C. An Accelerated ICP Algorithm</p>
+<p>对应上述方法的第二步，但是替换掉了旋转和平移的求解方法。</p>
+<blockquote>
+<p>下面的方法应该是梯度下降法。</p>
+</blockquote>
+</blockquote>
+<p><strong>下面是原论文中提到的方法，比较类似梯度下降法，和求解最小二乘问题</strong></p>
+<img src="/images/icp-algorithm-explanation/image-20240628180625669-1729843722025-29.png" style="zoom:67%;">
+
+<img src="/images/icp-algorithm-explanation/image-20240628180749297-1729843722025-30.png" style="zoom:67%;">
+
+<img src="/images/icp-algorithm-explanation/image-20240628180829200-1729843722025-31.png" style="zoom:67%;">
+
+<img src="/images/icp-algorithm-explanation/image-20240628180848197-1729843722025-32.png" style="zoom:67%;">
+
+<h4 id="常用方法一：SVD分解"><a href="#常用方法一：SVD分解" class="headerlink" title="常用方法一：SVD分解"></a>常用方法一：SVD分解</h4><p><img src="/images/icp-algorithm-explanation/image-20240628211432440-1729843722025-33.png"></p>
+<p><img src="/images/icp-algorithm-explanation/image-20240628211445544-1729843722025-34.png"></p>
+<p><img src="/images/icp-algorithm-explanation/image-20240628211509415-1729843722025-35.png"></p>
+<h4 id="常用方法二：梯度下降法"><a href="#常用方法二：梯度下降法" class="headerlink" title="常用方法二：梯度下降法"></a>常用方法二：梯度下降法</h4><p><img src="/images/icp-algorithm-explanation/image-20240628211545626-1729843722025-36.png"></p>
+<h2 id="经典ICP算法框架"><a href="#经典ICP算法框架" class="headerlink" title="经典ICP算法框架"></a>经典ICP算法框架</h2><p> <strong>在高翔新书《自动驾驶与机器人中的SLAM技术-从理论到实践》中，对3D点对点ICP算法的描述如下所示。</strong></p>
+<p><img src="/images/icp-algorithm-explanation/image-20240628204739360-1729843722025-37.png"></p>
+<p><img src="/images/icp-algorithm-explanation/image-20240628204751728-1729843722025-38.png"></p>
+<p><strong>G-ICP论文中给出了标准ICP算法框架，如下所示。</strong></p>
+<p><img src="/images/icp-algorithm-explanation/image-20240628203747549-1729843722025-39.png"></p>
+<h2 id="拓展：Gaussian-Splatting中的最近邻问题"><a href="#拓展：Gaussian-Splatting中的最近邻问题" class="headerlink" title="拓展：Gaussian Splatting中的最近邻问题"></a>拓展：Gaussian Splatting中的最近邻问题</h2><p>在gaussian splatting中，包括了<a target="_blank" rel="noopener" href="https://gitlab.inria.fr/bkerbl/simple-knn">submodules/simple-knn</a>，<strong>这个simple-knn并不是聚类算法，而是一个K近邻算法</strong>。</p>
+<h3 id="代码对应部分"><a href="#代码对应部分" class="headerlink" title="代码对应部分"></a>代码对应部分</h3><p>Gaussian Splatting中使用K近邻算法的目的是为了实现初始化，每个初始化高斯点的尺度是其到最近的k个点的平均距离。</p>
+<p><img src="/images/icp-algorithm-explanation/image-20240628212740328-1729843722025-40.png"></p>
+<p><img src="/images/icp-algorithm-explanation/image-20240628212726640-1729843722025-41.png"></p>
+<h3 id="simple-knn代码实现"><a href="#simple-knn代码实现" class="headerlink" title="simple-knn代码实现"></a>simple-knn代码实现</h3><p>Gaussian Splatting中直接调用的函数如下：</p>
+<pre class="line-numbers language-c++" data-language="c++"><code class="language-c++">// 定义一个函数 distCUDA2，参数是一个常量引用 torch::Tensor 类型的 points，返回值类型是 torch::Tensor
+torch::Tensor
+distCUDA2(const torch::Tensor&amp; points)
+{
+  // 获取 points 张量的第一个维度的大小，即点的数量 P
+  const int P = points.size(0);
+
+  // 创建一个选项对象 float_opts，类型与 points 的数据类型相同，但数据类型设置为 torch::kFloat32
+  auto float_opts = points.options().dtype(torch::kFloat32);
+  
+  // 使用 float_opts 选项创建一个大小为 P 的张量 means，初始值为 0.0，数据类型为 float32
+  torch::Tensor means = torch::full({P}, 0.0, float_opts);
+  
+  // 调用 SimpleKNN::knn 函数，传入 P（点的数量）、points 的连续内存数据（转换为 float3 指针）、means 的连续内存数据
+  // 代码中默认的K=3，这里means得到的就是每个点到最近的三个点的平均距离的平方
+  SimpleKNN::knn(P, (float3*)points.contiguous().data&lt;float&gt;(), means.contiguous().data&lt;float&gt;());
+
+  // 返回 means 张量
+  return means;
+}
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>其中，SimpleKNN::knn是一个“基于 Morton 编码的 K 近邻（KNN）查找算法”，这里用GPT根据submodules/simple-knn的代码生成了如下伪代码，方便理解：</p>
+<pre class="line-numbers language-c++" data-language="c++"><code class="language-c++">// Step 1: Normalize points and compute Morton codes
+// 计算xyz坐标的最小值和最大值，并且进行归一化&amp;计算morton编码
+minn = min(points)
+maxx = max(points)
+for each point in points:
+    morton_code = compute_morton_code(point, minn, maxx)
+
+// Step 2: Sort Morton codes and indices
+// 对morton编码进行排序和索引
+sort(morton_codes, indices)
+
+// Step 3: Divide points into blocks and compute bounding boxes
+// 分块，并且计算每个块的最小值最大值
+blocks = divide_into_blocks(points, block_size)
+for each block in blocks:
+    compute_min_max(block)
+
+// Step 4: KNN search
+// K近邻搜索
+for each point in points:
+	// 首先从该点所属的block中找最近点
+    nearest_neighbors = find_nearest_neighbors_in_block(point, block)
+    for each block in blocks:
+		// 之后再从其他的block中找最近点并且进行更新
+        if distance_to_block(point, block) &lt; furthest_distance(nearest_neighbors):
+            update_nearest_neighbors(point, block, nearest_neighbors)
+    // 计算与最近K个点的平均距离的平方
+    mean_distance = compute_mean_distance(nearest_neighbors)<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<h3 id="Morton编码"><a href="#Morton编码" class="headerlink" title="Morton编码"></a>Morton编码</h3><p>Morton 编码（Morton Code），也称为 Z-order 曲线（Z-order Curve），是一种将多维数据映射到一维的空间填充曲线。在这种映射中，<strong>具有相邻多维坐标的点在映射到一维后也保持相邻的概率较高。</strong></p>
+<p><strong>Morton 编码的原理</strong></p>
+<p>Morton 编码通过<strong>交替取每个维度的比特位来实现。</strong>例如，对于三维坐标 (x, y, z)，它将每个坐标的二进制表示交替组合，形成一个新的整数。具体步骤如下：</p>
+<ol>
+<li><strong>将每个坐标归一化到 [0, 1] 范围内</strong>： 这通过将坐标减去最小值并除以最大值减去最小值来实现。这样可以确保所有坐标都在相同的范围内，有助于后续的比特操作。</li>
+<li><strong>将归一化后的坐标映射到一个固定范围内的整数</strong>： 例如，将归一化后的 [0, 1] 范围内的坐标映射到 [0, 1023] 范围内（即 10 位二进制数）。</li>
+<li><strong>将每个维度的比特交替合并</strong>： 将每个坐标的二进制表示交替取出，并组合成一个新的整数。这个过程叫做“bit interleaving”。</li>
+</ol>
+<p><img src="/images/icp-algorithm-explanation/13a8e3028c3b429caa827be151fe2585-1729843722025-21.png"></p>
+</article></div></main><script src="/homepage/js/layout-init.js"></script><div class="nav-wrap"><div class="nav"><button class="site-nav"><div class="navicon"></div></button><ul class="nav_items"><li class="nav_item"><a class="nav-page" href="/homepage/"> About Me</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#News"> News</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Projects"> Projects</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Educations"> Educations</a></li><li class="nav_item"><a class="nav-page" href="/"> Blog</a></li></ul></div><div class="cd-top"><i class="fa fa-arrow-up" aria-hidden="true"></i></div></div><script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jquery-pjax@latest/jquery.pjax.min.js"></script><script src="/homepage/js/main.js"></script></body></html>

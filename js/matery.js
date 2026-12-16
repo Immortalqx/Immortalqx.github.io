@@ -14,6 +14,73 @@ $(function () {
 
     /*菜单切换*/
     $('.sidenav').sidenav();
+    let sidenavInstance = M.Sidenav.getInstance(document.querySelector('.sidenav'));
+    let applySidenavHiddenState = function () {
+        if (!sidenavInstance || sidenavInstance.isOpen) return;
+        /* 平板端菜单与顶栏右侧对齐（留 5vw 边距），关闭时要多移这 5vw 才能完全出屏 */
+        sidenavInstance.el.style.transform = sidenavInstance.options.edge === 'right'
+            ? 'translateX(calc(105% + 5vw + 2px))'
+            : 'translateX(-105%)';
+        if (sidenavInstance._overlay) {
+            sidenavInstance._overlay.style.display = 'none';
+        }
+    };
+    let syncSidenavEdge = function () {
+        if (!sidenavInstance) return;
+        /* 平板端按钮在右边，抽屉也从右侧进出；手机端仍从左侧 */
+        let edge = window.matchMedia('(min-width: 601px) and (max-width: 992.99px)').matches ? 'right' : 'left';
+        if (sidenavInstance.options.edge !== edge) {
+            if (sidenavInstance._removeClasses) sidenavInstance._removeClasses();
+            sidenavInstance.options.edge = edge;
+            if (sidenavInstance._setupClasses) sidenavInstance._setupClasses();
+        }
+        if (!sidenavInstance.isOpen) applySidenavHiddenState();
+    };
+    syncSidenavEdge();
+    let originalSidenavOnCloseEnd = sidenavInstance.options.onCloseEnd;
+    sidenavInstance.options.onCloseEnd = function () {
+        if (typeof originalSidenavOnCloseEnd === 'function') originalSidenavOnCloseEnd.call(this);
+        applySidenavHiddenState();
+    };
+
+    /* 抽屉完全展开后再套用与顶栏相同的 SVG 折射滤镜。若从 transform
+       动画开始前就开启，过重的滤镜会让打开动画卡在途中。 */
+    let wakeSidenavGlass = function () {
+        if (!document.documentElement.classList.contains('lg-svg-refract')) return;
+        let el = sidenavInstance.el;
+        el.classList.add('lg-menu-glass');
+        el.style.setProperty('backdrop-filter', 'none', 'important');
+        void el.offsetWidth;
+        el.style.setProperty('backdrop-filter', 'blur(20px) saturate(200%)', 'important');
+        void el.offsetWidth;
+        el.style.setProperty('backdrop-filter', 'url(#lg-refract-pill) blur(2px) saturate(200%) contrast(1.06) brightness(1.04)', 'important');
+        void el.offsetWidth;
+    };
+    let originalSidenavOnOpenEnd = sidenavInstance.options.onOpenEnd;
+    sidenavInstance.options.onOpenEnd = function () {
+        if (typeof originalSidenavOnOpenEnd === 'function') originalSidenavOnOpenEnd.call(this);
+        wakeSidenavGlass();
+    };
+    let originalSidenavOnCloseStart = sidenavInstance.options.onCloseStart;
+    sidenavInstance.options.onCloseStart = function () {
+        if (typeof originalSidenavOnCloseStart === 'function') originalSidenavOnCloseStart.call(this);
+        sidenavInstance.el.classList.remove('lg-menu-glass');
+        sidenavInstance.el.style.removeProperty('-webkit-backdrop-filter');
+        sidenavInstance.el.style.removeProperty('backdrop-filter');
+    };
+    let resetSidenavOnResize = function () {
+        if (!sidenavInstance) return;
+        if (sidenavInstance.isOpen) {
+            sidenavInstance.close();
+        }
+        if (M.anime && M.anime.remove) {
+            M.anime.remove(sidenavInstance.el);
+            if (sidenavInstance._overlay) M.anime.remove(sidenavInstance._overlay);
+        }
+        /* resize 会连续触发并跨过多个断点；把抽屉放回当前方向的屏幕外，
+           避免上一方向遗留的 translateX 在断点切换后落回屏幕中间 */
+        applySidenavHiddenState();
+    };
 
     /* 修复文章卡片 div 的宽度. */
     let fixPostCardWidth = function (srcId, targetId) {
@@ -55,6 +122,9 @@ $(function () {
     /*调整屏幕宽度时重新设置文章列的宽度，修复小间距问题*/
     $(window).resize(function () {
         fixStyles();
+        /* 缩放/旋转窗口后同步抽屉方向并自动收起（与 Homepage 的菜单一致） */
+        syncSidenavEdge();
+        resetSidenavOnResize();
     });
 
     /*初始化瀑布流布局*/
@@ -179,8 +249,8 @@ setTimeout(function () {
     }
 }, 2200);
 
-//黑夜模式判断（未设置时默认黑夜模式）
-if (localStorage.getItem('isDark') !== '0') {
+//黑夜模式判断
+if (localStorage.getItem('isDark') === '1') {
     document.body.classList.add('DarkMode');
     $('#sum-moon-icon').addClass("fa-sun").removeClass('fa-moon')
 } else {

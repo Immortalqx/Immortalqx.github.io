@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="EN"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><title>Quanxiang's Homepage</title><meta name="author" content="Quanxiang Liu"><link rel="shortcut icon" href="/homepage/img/favicon.png"><link rel="stylesheet" href="/homepage/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all.min.css"><link rel="stylesheet" href="/homepage/css/liquid-glass.css"><script defer src="/homepage/js/liquid-glass.js"></script><meta name="generator" content="Hexo 5.4.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/homepage/atom.xml" title="Quanxiang's Homepage" type="application/atom+xml">
+</head><body><header id="page_header"><div class="header_wrap lg-glass"><div id="blog_name"><a class="blog_title" id="site-name" href="/homepage/">Quanxiang's Homepage</a></div><button class="menus_icon"><div class="navicon"></div></button><ul class="menus_items"><li class="menus_item"><a class="site-page" href="/homepage/"> About Me</a></li><li class="menus_item"><a class="site-page" href="/homepage/#News"> News</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Projects"> Projects</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Educations"> Educations</a></li><li class="menus_item"><a class="site-page" href="/"> Blog</a></li></ul></div></header><main id="page_main"><div class="side-card sticky lg-glass"><div class="card-wrap" itemscope itemtype="http://schema.org/Person"><div class="author-avatar"><img class="avatar-img" src="/homepage/img/avatar_.jpg" onerror="this.onerror=null;this.src='/homepage/img/profile.jpg'" alt="avatar"></div><div class="author-discrip"><h3>Quanxiang Liu</h3><p class="author-bio">PhD student at PolyU.</p></div><div class="author-links"><button class="btn m-social-links">Links</button><ul class="social-icons"><li><a class="social-icon" href="/homepage/img/qq_qrcode.jpg" target="_blank"><i class="fab fa-qq" aria-hidden="true"></i></a></li><li><a class="social-icon" href="/homepage/img/wechat_qrcode.jpg" target="_blank"><i class="fab fa-weixin" aria-hidden="true"></i></a></li><li><a class="social-icon" href="https://github.com/Immortalqx" target="_blank"><i class="fab fa-github" aria-hidden="true"></i></a></li><li><a class="social-icon" href="mailto:immortalqx@gmail.com" target="_blank"><i class="fas fa-envelope" aria-hidden="true"></i></a></li></ul></div><a class="cv-links" href="/homepage/attaches/CV.pdf" target="_blank"><i class="fas fa-file-pdf" aria-hidden="true"><span>CV</span></i></a></div></div><div class="page" itemscope itemtype="http://schema.org/CreativeWork"><h2 class="page-title">论文阅读《ESLAM Efficient Dense SLAM System Based on Hybrid Representation of Signed Distance Fields》</h2><article><h1 id="论文阅读《ESLAM-Efficient-Dense-SLAM-System-Based-on-Hybrid-Representation-of-Signed-Distance-Fields》"><a href="#论文阅读《ESLAM-Efficient-Dense-SLAM-System-Based-on-Hybrid-Representation-of-Signed-Distance-Fields》" class="headerlink" title="论文阅读《ESLAM: Efficient Dense SLAM System Based on Hybrid Representation of Signed Distance Fields》"></a>论文阅读《ESLAM: Efficient Dense SLAM System Based on Hybrid Representation of Signed Distance Fields》</h1><p>和co-slam同时期的工作，他们都使用了TSDF来表示场景。</p>
+<blockquote>
+<p>似乎E-SLAM不知道有co-slam，但是co-slam知道E-SLAM。</p>
+</blockquote>
+<p>宣称：</p>
+<ul>
+<li>比iMAP和NICE-SLAM准确度高了50%</li>
+<li>比他们快了10倍</li>
+</ul>
+<h3 id="System-Overview"><a href="#System-Overview" class="headerlink" title="System Overview"></a>System Overview</h3><img src="/images/paper-reading-eslam/image-20240303163742495.png" style="zoom:67%;">
+
+<h4 id="Axis-Aligned-Feature-Planes"><a href="#Axis-Aligned-Feature-Planes" class="headerlink" title="Axis-Aligned Feature Planes"></a>Axis-Aligned Feature Planes</h4><p>上图左边是他们的<strong>Axis-Aligned Feature Planes</strong>，他们宣称基于体素网格的NeRF能快速收敛，但是对于更大的场景表示还是有困难的，内存消耗会越来越大。而他们这种三平面结构可以环节这样的问题。他们在垂直轴对齐的平面上存储和优化特征。</p>
+<p><strong>feature plane的细节：</strong></p>
+<ul>
+<li><p>coarse to fine</p>
+</li>
+<li><p>单独的feature plane表示几何和外观。考虑到外观（颜色）是经常变化的，而几何体比较稳定，所以把它们分开表示了。</p>
+<blockquote>
+<p>这样的话，又回到了iMAP的问题了，容易遗忘。</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>如何进行采样：</strong></p>
+<ul>
+<li><p>对于空间中某一个点，通过双线性插值获取每个特征平面上的特征</p>
+</li>
+<li><p>对于几何和颜色特征平面，都是：</p>
+<p>coarse平面的三个特征向量求和，fine平面的三个特征向量求和</p>
+<p>最后，coarse和fine求和的特征向量拼接到一起。</p>
+<blockquote>
+<p>求和是不是太简单了？</p>
+</blockquote>
+</li>
+<li><p>通过两层的MLP进行解码，拿到TSDF和颜色</p>
+</li>
+</ul>
+<blockquote>
+<p>根据上面的说法，我猜测特征平面的初始化会比较重要，也比较难处理，容易导致错误的重建。</p>
+<p>在看E-SLAM运行的过程中，发现他对于相机后没有观测到的的部分，会给重建成相机前观察到的部分，比如展示在replica数据集中重建结果时：</p>
+<img src="/images/paper-reading-eslam/image-20240303165343425.png" style="zoom:67%;">
+</blockquote>
+<h4 id="SDF-Based-Volume-Rendering"><a href="#SDF-Based-Volume-Rendering" class="headerlink" title="SDF-Based Volume Rendering"></a>SDF-Based Volume Rendering</h4><p>与NICE-SLAM几乎一致的流程，不过考虑到了某些像素点不一定有深度信息的情况：</p>
+<ul>
+<li>采样N_start点</li>
+<li>对于有深度信息的，深度前后截断距离T内，采样N_imp个</li>
+<li>对于没有深度信息的，类似iMAP用N_start计算一个权重再采样N_imp个</li>
+</ul>
+<p>对于TSDF值，E-SLAM是将其处理成了体密度，再根据体密度去计算权重等等，其他部分和NICE-SLAM没有区别。</p>
+<blockquote>
+<p>在看了co-slam之后再来看E-SLAM，发现E-SLAM在处理TSDF的时候还是太过于保守了。</p>
+<p>在E-SLAM中，是先将TSDF值转换成体密度，再根据体渲染的公式去计算权重，这样还是太麻烦了；</p>
+<p>而co-slam中，是直接通过sigmoid(tsdf)*sigmoid(-tsdf)拿到权重了。</p>
+<p>个人认为，毕竟我们是在做一个隐式神经表示的SLAM，过程都是可学习的，在权重这个部分，保证越接近表面的点权重越大的趋势就行了，其他的都是可以学习到的。</p>
+</blockquote>
+<h4 id="Loss-Functions"><a href="#Loss-Functions" class="headerlink" title="Loss Functions"></a>Loss Functions</h4><p>除了和NICE-SLAM相似的颜色、深度损失外，由于使用了TSDF，可以考虑采样点的损失：</p>
+<p><strong>free space loss</strong>    鼓励TSDF在free space中具有1的数值，在这个公式中，看起来是鼓励相机中心到物体表面之间被采样的点应当TSDF=1</p>
+<img src="/images/paper-reading-eslam/image-20240303172754222.png" style="zoom: 67%;">
+
+<p><strong>signed distance objective</strong>    看起来是希望靠近物体表面的那些被采样的点，能够拥有正确的SDF值。</p>
+<img src="/images/paper-reading-eslam/image-20240303173330015.png" style="zoom:67%;">
+
+<blockquote>
+<p>最中心的公式含义为：</p>
+<p>采样点沿射线的深度 + tsdf * 截断距离 - 深度真值</p>
+</blockquote>
+<p>根据距离物体表面的远近，E-SLAM把接近物体表面的点分成了两批去计算损失（方便用不同的权重）</p>
+<img src="/images/paper-reading-eslam/image-20240303173527906.png" style="zoom:67%;">
+
+<h4 id="Mapping-and-Tracking"><a href="#Mapping-and-Tracking" class="headerlink" title="Mapping and Tracking"></a>Mapping and Tracking</h4><p>Mapping和NICE-SLAM差不多，特征平面和MLP都是随机初始化的。</p>
+<p>Tracking看起来也没有什么特殊的地方。</p>
+<h4 id="Experiments"><a href="#Experiments" class="headerlink" title="Experiments"></a>Experiments</h4><p>与NICE-SLAM和iMAP比较，效果确实好一些</p>
+<h4 id="Conclusion"><a href="#Conclusion" class="headerlink" title="Conclusion"></a>Conclusion</h4><p>这部分提到了<strong>E-SLAM接受并处理遗忘问题，以此来换取更小的内存开销</strong>。E-SLAM像iMAP一样，更新特征会影响之前重建的几何形状，因此还需要不断地学习之前的关键帧。如果能够更有效地处理遗忘问题，可以进一步加快运行速度。</p>
+<h4 id="Supplementary-Materials"><a href="#Supplementary-Materials" class="headerlink" title="Supplementary Materials"></a>Supplementary Materials</h4><p>这里提到E-SLAM使用marching cubes算法获取mesh，并且没有进行任何的后处理。</p>
+</article></div></main><script src="/homepage/js/layout-init.js"></script><div class="nav-wrap"><div class="nav"><button class="site-nav"><div class="navicon"></div></button><ul class="nav_items"><li class="nav_item"><a class="nav-page" href="/homepage/"> About Me</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#News"> News</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Projects"> Projects</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Educations"> Educations</a></li><li class="nav_item"><a class="nav-page" href="/"> Blog</a></li></ul></div><div class="cd-top"><i class="fa fa-arrow-up" aria-hidden="true"></i></div></div><script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jquery-pjax@latest/jquery.pjax.min.js"></script><script src="/homepage/js/main.js"></script></body></html>

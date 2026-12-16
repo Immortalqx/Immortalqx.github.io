@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="EN"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><title>Quanxiang's Homepage</title><meta name="author" content="Quanxiang Liu"><link rel="shortcut icon" href="/homepage/img/favicon.png"><link rel="stylesheet" href="/homepage/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all.min.css"><link rel="stylesheet" href="/homepage/css/liquid-glass.css"><script defer src="/homepage/js/liquid-glass.js"></script><meta name="generator" content="Hexo 5.4.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/homepage/atom.xml" title="Quanxiang's Homepage" type="application/atom+xml">
+</head><body><header id="page_header"><div class="header_wrap lg-glass"><div id="blog_name"><a class="blog_title" id="site-name" href="/homepage/">Quanxiang's Homepage</a></div><button class="menus_icon"><div class="navicon"></div></button><ul class="menus_items"><li class="menus_item"><a class="site-page" href="/homepage/"> About Me</a></li><li class="menus_item"><a class="site-page" href="/homepage/#News"> News</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Projects"> Projects</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Educations"> Educations</a></li><li class="menus_item"><a class="site-page" href="/"> Blog</a></li></ul></div></header><main id="page_main"><div class="side-card sticky lg-glass"><div class="card-wrap" itemscope itemtype="http://schema.org/Person"><div class="author-avatar"><img class="avatar-img" src="/homepage/img/avatar_.jpg" onerror="this.onerror=null;this.src='/homepage/img/profile.jpg'" alt="avatar"></div><div class="author-discrip"><h3>Quanxiang Liu</h3><p class="author-bio">PhD student at PolyU.</p></div><div class="author-links"><button class="btn m-social-links">Links</button><ul class="social-icons"><li><a class="social-icon" href="/homepage/img/qq_qrcode.jpg" target="_blank"><i class="fab fa-qq" aria-hidden="true"></i></a></li><li><a class="social-icon" href="/homepage/img/wechat_qrcode.jpg" target="_blank"><i class="fab fa-weixin" aria-hidden="true"></i></a></li><li><a class="social-icon" href="https://github.com/Immortalqx" target="_blank"><i class="fab fa-github" aria-hidden="true"></i></a></li><li><a class="social-icon" href="mailto:immortalqx@gmail.com" target="_blank"><i class="fas fa-envelope" aria-hidden="true"></i></a></li></ul></div><a class="cv-links" href="/homepage/attaches/CV.pdf" target="_blank"><i class="fas fa-file-pdf" aria-hidden="true"><span>CV</span></i></a></div></div><div class="page" itemscope itemtype="http://schema.org/CreativeWork"><h2 class="page-title">论文阅读《Mini-Splatting：Representing Scenes with a Constrained Number of Gaussians》</h2><article><h1 id="论文阅读《Mini-Splatting-Representing-Scenes-with-a-Constrained-Number-of-Gaussians》"><a href="#论文阅读《Mini-Splatting-Representing-Scenes-with-a-Constrained-Number-of-Gaussians》" class="headerlink" title="论文阅读《Mini-Splatting: Representing Scenes with a Constrained Number of Gaussians》"></a>论文阅读《Mini-Splatting: Representing Scenes with a Constrained Number of Gaussians》</h1><h2 id="Method"><a href="#Method" class="headerlink" title="Method"></a>Method</h2><h3 id="Densification"><a href="#Densification" class="headerlink" title="Densification"></a>Densification</h3><h4 id="Blur-Split"><a href="#Blur-Split" class="headerlink" title="Blur Split"></a>Blur Split</h4><p>这个策略的目的是：解决高斯伪影。</p>
+<p>论文提到了，基于梯度的分割和克隆策略可能会在颜色过渡平滑的区域中失败，这会导致相应的过大尺寸的高斯会在优化过程中保留。不过3DGS也会根据投影的2D高斯分布，对屏幕空间中尺寸过大的高斯进行剪枝，但是这种方法也解决不了重建不足的问题。</p>
+<blockquote>
+<p>论文在这里说废话，这不是解决overlapping的问题才这么做的？</p>
+<p>3DGS看起来只是没有着重去解决under-reconstruction的问题，就像论文分析的，基于梯度的分割和克隆策略在弱纹理的区域效果不好，没有分裂或克隆足够的高斯点，就导致了under-reconstruction的问题。</p>
+</blockquote>
+<p>论文说他们记录了每个像素权重最大的高斯函数的索引$i_{max}(x)$，以及对这个像素实际影响最大的高斯函数的索引$i(x)$，并且观察到高斯伪影与$i_{max}(x)$更相关，这说明具有较大的”最大贡献面积“的高斯函数会导致under-reconstruction。</p>
+<blockquote>
+<p>我也觉得，因为既然已经造成了影响，说明这个高斯的权重会比较大。</p>
+<p>而伪影通常看起来不透明度都不是那么高（因为看着很模糊），有可能他们的不透明度很低，只是在深度排序里面比较靠前，导致alpha-blending中的权重就比较大了。</p>
+</blockquote>
+<p>因此，基于这个观察，论文根据公式（2）识别导致模糊的高斯函数，并且在优化过程中对其进行分割，这样可以增强图像清晰度。</p>
+<p><img src="/images/paper-reading-mini-splatting/image-20240721171315625.png"></p>
+<p>这部分的实验如下所示：</p>
+<p><img src="/images/paper-reading-mini-splatting/image-20240721163151587.png"></p>
+<h4 id="Depth-Reinitialization"><a href="#Depth-Reinitialization" class="headerlink" title="Depth Reinitialization"></a>Depth Reinitialization</h4><blockquote>
+<p>这部分做的没有意思，个人感觉比较牵强了。</p>
+<p>大家渲染深度基本都是用高斯中心的深度来进行渲染的，但是论文作者认为这个会产生误导，导致深度点云存在伪影。因此他们计算了相机射线与头球的交点，以交点的中点作为高斯的深度。</p>
+<blockquote>
+<p>好好看看3D高斯往2D高斯的投影，就会感觉，大家用的方法也没有问题。。。</p>
+<p>不过只是感觉。</p>
+</blockquote>
+<p>这里论文提到其实用高斯中心的深度页有相似的渲染质量。</p>
+<blockquote>
+<p>所以其实论文效果好只是单纯的只用权重最大的高斯深度作为相似的深度了，他这个计算交点中点的方法，个人感觉没必要。。。</p>
+</blockquote>
+</blockquote>
+<h3 id="Simplification"><a href="#Simplification" class="headerlink" title="Simplification"></a>Simplification</h3><p>这里没感觉到论文做了什么很突出的贡献，记录几个论文提到的观点：</p>
+<ul>
+<li>通过给每个高斯分布分配一个预定义的重要性值，我们可以简单地修剪低重要性的高斯分布。虽然这种策略对于去除有限数量的高斯函数是有效的，但当剪枝比相对较大时，它可能导致渲染质量的崩溃。主要问题在于<strong>高斯重要性只反映了简化前的重要性。直接剪枝很容易破坏局部几何</strong>，这反过来又降低了进一步优化后的最终渲染质量。</li>
+<li><strong>与确定性剪枝相比，随机采样策略可以更好地保持整体几何形状</strong>。我们将高斯重要性纳入每个高斯的抽样概率，这种重要性加权采样策略具有更强的保持几何质量的能力，从而增强了最终的渲染结果</li>
+</ul>
+<p>总结就是：根据重要性来剪枝不好，容易破坏局部的几何结构。最好的办法是结合高斯的权重进行随机采样剪枝。</p>
+<blockquote>
+<p>放到SLAM里面那就是learnable-mask * weight</p>
+<p>又是一个很方便实现而且比较有效的小技巧</p>
+<p>learnable-mask太棒了！</p>
+</blockquote>
+<h2 id="Experiment"><a href="#Experiment" class="headerlink" title="Experiment"></a>Experiment</h2><p>这篇论文做了很多有意思的实验，这里记录一下</p>
+<h3 id="剪枝和采样策略"><a href="#剪枝和采样策略" class="headerlink" title="剪枝和采样策略"></a>剪枝和采样策略</h3><p>论文提到减少高斯数最直接的方法是进行剪枝和采样，这里他们尝试了四种方法：(b) 计算每个高斯的重要性，重要性低的剪枝；(c) 随机采样；(d) 网格采样；(e) 密度保持采样。这些结果表明，在保持渲染质量的同时，解决高斯分布的低效和实现最小高斯表示需要进一步的努力。</p>
+<p><img src="/images/paper-reading-mini-splatting/image-20240721154422922.png"></p>
+<p>论文也提到了，修剪策略可以将高斯数量大幅减少，比如(b)方法可以从610w降低到60w，但是PSNR会降低，而且仍然会存在overlapping和under-reconstruction的问题。</p>
+<blockquote>
+<p>很显然啊，因为只是进行了修剪，而不是进行了更合理的density control。不管数量多寡，只要density是不合理的，就一定会存在overlapping和under-reconstruction。</p>
+<p>从这个实验和作者的分析可以进一步的出一个结论：</p>
+<ul>
+<li><p>首先，高斯的数量是可以通过简单的修剪或采样数量显著减少的，对PSNR等指标影响不大；</p>
+</li>
+<li><p>另外，重建的结果好坏，受高斯数量多寡的影响小，受density是否合理的影响大；</p>
+</li>
+<li><p>不影响其他指标的同时减少高斯的数量值得研究，而在这个基础上实现更合理的density分布更值得研究，减少高斯点数和更合理的density control是相辅相成的。</p>
+<blockquote>
+<p>论文也是同时研究了Densification和Simplification</p>
+</blockquote>
+</li>
+</ul>
+</blockquote>
+<h2 id="个人评价"><a href="#个人评价" class="headerlink" title="个人评价"></a>个人评价</h2><p>论文做了很多实验，讲了自己观察到的很多问题，并且针对性的研究了Densification和Simplification策略。</p>
+<p>不过其中个人觉得最创新的还是Densification中的Blur Split，而Depth Reinitialization就有点牵强了。另外，Simplification这里也提到了观察到的一个重要现象，即<strong>随机采样策略可以更好地保持整体几何形状</strong>，这个在Compact 3DGS一系列的工作中得到了验证。</p>
+<p>后续的话可以借鉴这篇论文的思路，围绕：</p>
+<ul>
+<li><p>更全面的Densification，而不是仅仅关注产生伪影的部分高斯；</p>
+<blockquote>
+<p>这个目前还是没有看到做的比较好的工作出现。</p>
+</blockquote>
+</li>
+<li><p>结合高斯权重和learnable-mask的Simplification策略。</p>
+<blockquote>
+<p>这个应该已经不创新了，但是效果很好。</p>
+</blockquote>
+</li>
+</ul>
+</article></div></main><script src="/homepage/js/layout-init.js"></script><div class="nav-wrap"><div class="nav"><button class="site-nav"><div class="navicon"></div></button><ul class="nav_items"><li class="nav_item"><a class="nav-page" href="/homepage/"> About Me</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#News"> News</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Projects"> Projects</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Educations"> Educations</a></li><li class="nav_item"><a class="nav-page" href="/"> Blog</a></li></ul></div><div class="cd-top"><i class="fa fa-arrow-up" aria-hidden="true"></i></div></div><script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jquery-pjax@latest/jquery.pjax.min.js"></script><script src="/homepage/js/main.js"></script></body></html>

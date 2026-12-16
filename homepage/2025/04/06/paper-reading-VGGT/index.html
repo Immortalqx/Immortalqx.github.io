@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="EN"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><title>Quanxiang's Homepage</title><meta name="author" content="Quanxiang Liu"><link rel="shortcut icon" href="/homepage/img/favicon.png"><link rel="stylesheet" href="/homepage/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all.min.css"><link rel="stylesheet" href="/homepage/css/liquid-glass.css"><script defer src="/homepage/js/liquid-glass.js"></script><meta name="generator" content="Hexo 5.4.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/homepage/atom.xml" title="Quanxiang's Homepage" type="application/atom+xml">
+</head><body><header id="page_header"><div class="header_wrap lg-glass"><div id="blog_name"><a class="blog_title" id="site-name" href="/homepage/">Quanxiang's Homepage</a></div><button class="menus_icon"><div class="navicon"></div></button><ul class="menus_items"><li class="menus_item"><a class="site-page" href="/homepage/"> About Me</a></li><li class="menus_item"><a class="site-page" href="/homepage/#News"> News</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Projects"> Projects</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Educations"> Educations</a></li><li class="menus_item"><a class="site-page" href="/"> Blog</a></li></ul></div></header><main id="page_main"><div class="side-card sticky lg-glass"><div class="card-wrap" itemscope itemtype="http://schema.org/Person"><div class="author-avatar"><img class="avatar-img" src="/homepage/img/avatar_.jpg" onerror="this.onerror=null;this.src='/homepage/img/profile.jpg'" alt="avatar"></div><div class="author-discrip"><h3>Quanxiang Liu</h3><p class="author-bio">PhD student at PolyU.</p></div><div class="author-links"><button class="btn m-social-links">Links</button><ul class="social-icons"><li><a class="social-icon" href="/homepage/img/qq_qrcode.jpg" target="_blank"><i class="fab fa-qq" aria-hidden="true"></i></a></li><li><a class="social-icon" href="/homepage/img/wechat_qrcode.jpg" target="_blank"><i class="fab fa-weixin" aria-hidden="true"></i></a></li><li><a class="social-icon" href="https://github.com/Immortalqx" target="_blank"><i class="fab fa-github" aria-hidden="true"></i></a></li><li><a class="social-icon" href="mailto:immortalqx@gmail.com" target="_blank"><i class="fas fa-envelope" aria-hidden="true"></i></a></li></ul></div><a class="cv-links" href="/homepage/attaches/CV.pdf" target="_blank"><i class="fas fa-file-pdf" aria-hidden="true"><span>CV</span></i></a></div></div><div class="page" itemscope itemtype="http://schema.org/CreativeWork"><h2 class="page-title">VGGT：Visual Geometry Grounded Transformer</h2><article><h1 id="VGGT-Visual-Geometry-Grounded-Transformer"><a href="#VGGT-Visual-Geometry-Grounded-Transformer" class="headerlink" title="VGGT: Visual Geometry Grounded Transformer"></a>VGGT: Visual Geometry Grounded Transformer</h1><h2 id="Motivation-amp-Contributions"><a href="#Motivation-amp-Contributions" class="headerlink" title="Motivation &amp; Contributions"></a>Motivation &amp; Contributions</h2><p><strong>Motivation</strong>：3D视觉研究中，模型通常被限制用于处理单个任务，但这样很多时候还需要使用visual geometry optimization的方法来得到可以用的效果。VGGT希望在此做出改变，从一组场景的图像，直接预测这组图像的3D属性。</p>
+<p><strong>Contributions</strong>：To summarize, we make the following contributions: </p>
+<ul>
+<li>We introduce VGGT, a large feed-forward transformer that, given one, a few, or even hundreds of images of a scene, can predict all its key 3D attributes, including camera intrinsics and extrinsics, point maps, depth maps, and 3D point tracks, in seconds. </li>
+<li>We demonstrate that VGGT’s predictions are directly usable, being highly competitive and usually better than those of state-of-the-art methods that use slow post-processing optimization techniques. </li>
+<li>We also show that, when further combined with BA post-processing, VGGT achieves state-of-the-art results across the board, even when compared to methods that specialize in a subset of 3D tasks, often improving quality substantially.</li>
+</ul>
+<blockquote>
+<p><strong>我对第三点非常好奇，与BA后处理相结合，是怎么做的，似乎没有开源的代码。这个我必须去github提issue，询问一下！</strong></p>
+</blockquote>
+<h2 id="Method"><a href="#Method" class="headerlink" title="Method"></a>Method</h2><p>简单明了的Architecture Overview👍</p>
+<p><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250405212205455.png"></p>
+<h3 id="Problem-definition-and-notation"><a href="#Problem-definition-and-notation" class="headerlink" title="Problem definition and notation"></a>Problem definition and notation</h3><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250405213528961.png" style="zoom:67%;">
+
+<p>一个可能比较关键的信息，网络架构被设计为，除了第一帧之外，所有帧不管怎么排序都是等价的。这是否说明，第一帧（参考帧）的选取，比较关键？</p>
+<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250405215039601.png" style="zoom:67%;">
+
+<h3 id="Feature-Backbone"><a href="#Feature-Backbone" class="headerlink" title="Feature Backbone"></a>Feature Backbone</h3><p>略，论文里面有非常详细的介绍，直观易懂</p>
+<h3 id="Prediction-heads"><a href="#Prediction-heads" class="headerlink" title="Prediction heads"></a>Prediction heads</h3><p>略，论文里面有非常详细的介绍，直观易懂</p>
+<h3 id="Training"><a href="#Training" class="headerlink" title="Training"></a>Training</h3><h4 id="Training-Loss"><a href="#Training-Loss" class="headerlink" title="Training Loss"></a>Training Loss</h4><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250406152134514.png" style="zoom:67%;">
+
+<h4 id="Ground-Truth-Coordinate-Normalization"><a href="#Ground-Truth-Coordinate-Normalization" class="headerlink" title="Ground Truth Coordinate Normalization"></a>Ground Truth Coordinate Normalization</h4><p>这部分提了一个比较有意思的点:Importantly, unlike DUSt3R, we do not apply such normalization to the predictions output by the transformer; instead, we force it to learn the normalization we choose from the training data.</p>
+<blockquote>
+<p>作者强迫VGGT去学习作者从训练数据选择的normalization，而不是像DUSt3R一样把归一化应用到网络的输出上。这是否说明，对于同一组数据，VGGT每次预测的输出，基本是一样的呢？</p>
+</blockquote>
+<h4 id="Implementation-Details"><a href="#Implementation-Details" class="headerlink" title="Implementation Details"></a>Implementation Details</h4><p>训练的输入是随机的2-24帧；</p>
+<p>训练使用了64张A100，花了9天时间。</p>
+<h4 id="Training-Data"><a href="#Training-Data" class="headerlink" title="Training Data"></a>Training Data</h4><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250406153423825.png" style="zoom:50%;">
+
+<h2 id="Experiments"><a href="#Experiments" class="headerlink" title="Experiments"></a>Experiments</h2><p>VGGT+BA的效果是最好的，不过花费额的时间可能会稍微长一点。</p>
+<blockquote>
+<p>得去找找BA的代码才行！！！</p>
+</blockquote>
+<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250406153526905.png" style="zoom:67%;">
+
+<p>此外，从下面这个实验来看，预测local geometry + pose的结果比预测global geometry要好。</p>
+<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250406153609477.png" style="zoom:67%;">
+
+<p>从消融实验来看，就像建元汇报说的那样，如果没有track，指标会下降。</p>
+<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250406153820020.png" style="zoom:67%;">
+
+<p>其他的实验看论文吧~</p>
+<h2 id="Discussions"><a href="#Discussions" class="headerlink" title="Discussions"></a>Discussions</h2><p>这部分作者写了很多，非常值得看一看。</p>
+<h3 id="Limitations"><a href="#Limitations" class="headerlink" title="Limitations"></a>Limitations</h3><ul>
+<li>不支持鱼眼、全景图像</li>
+<li>极端的旋转会导致重建性能下降</li>
+<li>大量的非刚性形变会在导致重建失败</li>
+</ul>
+<p>不过作者说微调可以解决这些问题。</p>
+<h3 id="Runtime-and-Memory"><a href="#Runtime-and-Memory" class="headerlink" title="Runtime and Memory"></a>Runtime and Memory</h3><p><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250406154805976.png"></p>
+<p>这里提到一些比较值得关注的信息：</p>
+<ul>
+<li><p>VGGT可以自由选择不同的branch，其中camera head是lightweight，只占用5%的运行时间和2%的GPU memory</p>
+<blockquote>
+<p>作者之前提到过：</p>
+<p>VGGT模型训练好之后，加了一个类似于Lora的层，做一些简单的fine tune</p>
+<p>把gt camera作为input，通过简单的MLP层inject进去，这样的information injection，最后的accuracy可以提高的非常高。</p>
+<p>这个实验可以证明，这个模型是可以有up bound的。</p>
+</blockquote>
+</li>
+<li><p>DPT heads可以逐帧预测，这样可以节省GPU内存占用</p>
+</li>
+</ul>
+<h3 id="Patchifying"><a href="#Patchifying" class="headerlink" title="Patchifying"></a>Patchifying</h3><p>DINOv2 model</p>
+<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250406155610010.png" style="zoom:67%;">
+
+<h3 id="Differentiable-BA"><a href="#Differentiable-BA" class="headerlink" title="Differentiable BA"></a>Differentiable BA</h3><p>看起来，VGGT的BA和VGGSfM的BA是差不多的？</p>
+<p>不过作者提到尽管Differentiable BA表现了良好的性能，但是会导致每个training step慢4倍。</p>
+<p>作者提到尽管他们选择在VGGT中不包含Differentiable BA，但是这也是大规模无监督训练的一个有前途的方向，可以在缺乏明确3D注释的场景中作为有效的监督信号！</p>
+<h3 id="Single-view-Reconstruction"><a href="#Single-view-Reconstruction" class="headerlink" title="Single-view Reconstruction"></a>Single-view Reconstruction</h3><p>与DUSt3R和MASt3R不同的是，VGGT不需要duplicate single image。</p>
+<h3 id="Normalizing-Prediction"><a href="#Normalizing-Prediction" class="headerlink" title="Normalizing Prediction"></a>Normalizing Prediction</h3><p>作者对training data做了normalization，作者的观点是：像DUSt3R这样把归一化用在网络预测的工作，不是收敛所必需的，也不利于最终的模型性能，可能会在训练阶段引入额外的不稳定性。</p>
+<h2 id="个人总结"><a href="#个人总结" class="headerlink" title="个人总结"></a>个人总结</h2><p>论文写的挺好的。这篇工作非常有挖掘的潜力，简单的网络结构，简单的loss function，大道至简。</p>
+<p>整理一下作者演讲时提到的内容：</p>
+<ul>
+<li><p>Pairwise Design这种方法在深度学习时代有一个问题，很难全局训练整个场景，有一种路线是训练的时候per pair，测试的时候把多个pair的结果fusion起来，这样效果很好，但模型本身是见不到这个场景的；另一个路线是训练的时候对每一个pair进行fusion，但是作者之前做过一些尝试，这样的尝试对GPU Memory的负担太大了，作者认为不是一个可行的方案。</p>
+</li>
+<li><p><strong>整个框架中，最特质化的是Alternating-Attention</strong></p>
+<p><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250403210459889.png"></p>
+<p>为什么用global attention呢，因为多帧输入，我们希望多帧输出也很简单。</p>
+<p>为什么需要frame attention呢，有两个原因：</p>
+<ul>
+<li><p>直觉上，大量的global self attention层会让模型confused，tokens的信息会在场景的层面上被平均。</p>
+</li>
+<li><p>另外一个更重要的原因是，不希望用frame index做position embedding，这涉及到permutation equivariant的问题。</p>
+<p>当输入多张图片重建整个场景的时候，重建的顺序不应该随着图片输入的顺序而改变的，这是一个很重要的性质。</p>
+<p>如果给transformer用frame index embedding，这样的性质无法保证。</p>
+<p>所以得用Frame Attention，让模型自发的学习每一帧特征聚类。</p>
+</li>
+</ul>
+</li>
+<li><p>这种完全tokenize化的设计，以及Frame Attention保证了训练的时候可以<strong>用随机的帧数</strong>进行训练。测试的时候模型展现了很好的泛化能力。</p>
+<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250403210723658.png" style="zoom:33%;">
+</li>
+<li><p>即使从来没有训练过VGGT学习single view task，但是VGGT的表现和领域内的SOTA基本相当。</p>
+<p><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250403212448594.png"></p>
+<p>作者的理解：由于Alternating-Attention的设计，当输入的图片为1的时候，不需要duplicate这张图片，global attention会自然的退化为frame wised attention，保证了VGGT的泛化性。</p>
+<p>和浙大彭思达交流这个问题，彭的意见是：很可能是因为多帧训练消除了monocular supervision的ambiguity，所以模型反而学得更好。这个可能会对monocular depth领域有一些新的启发。</p>
+</li>
+</ul>
+</article></div></main><script src="/homepage/js/layout-init.js"></script><div class="nav-wrap"><div class="nav"><button class="site-nav"><div class="navicon"></div></button><ul class="nav_items"><li class="nav_item"><a class="nav-page" href="/homepage/"> About Me</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#News"> News</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Projects"> Projects</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Educations"> Educations</a></li><li class="nav_item"><a class="nav-page" href="/"> Blog</a></li></ul></div><div class="cd-top"><i class="fa fa-arrow-up" aria-hidden="true"></i></div></div><script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jquery-pjax@latest/jquery.pjax.min.js"></script><script src="/homepage/js/main.js"></script></body></html>

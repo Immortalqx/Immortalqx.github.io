@@ -1,0 +1,463 @@
+<!DOCTYPE html><html lang="EN"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><title>Quanxiang's Homepage</title><meta name="author" content="Quanxiang Liu"><link rel="shortcut icon" href="/homepage/img/favicon.png"><link rel="stylesheet" href="/homepage/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all.min.css"><link rel="stylesheet" href="/homepage/css/liquid-glass.css"><script defer src="/homepage/js/liquid-glass.js"></script><meta name="generator" content="Hexo 5.4.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/homepage/atom.xml" title="Quanxiang's Homepage" type="application/atom+xml">
+</head><body><header id="page_header"><div class="header_wrap lg-glass"><div id="blog_name"><a class="blog_title" id="site-name" href="/homepage/">Quanxiang's Homepage</a></div><button class="menus_icon"><div class="navicon"></div></button><ul class="menus_items"><li class="menus_item"><a class="site-page" href="/homepage/"> About Me</a></li><li class="menus_item"><a class="site-page" href="/homepage/#News"> News</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Projects"> Projects</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Educations"> Educations</a></li><li class="menus_item"><a class="site-page" href="/"> Blog</a></li></ul></div></header><main id="page_main"><div class="side-card sticky lg-glass"><div class="card-wrap" itemscope itemtype="http://schema.org/Person"><div class="author-avatar"><img class="avatar-img" src="/homepage/img/avatar_.jpg" onerror="this.onerror=null;this.src='/homepage/img/profile.jpg'" alt="avatar"></div><div class="author-discrip"><h3>Quanxiang Liu</h3><p class="author-bio">PhD student at PolyU.</p></div><div class="author-links"><button class="btn m-social-links">Links</button><ul class="social-icons"><li><a class="social-icon" href="/homepage/img/qq_qrcode.jpg" target="_blank"><i class="fab fa-qq" aria-hidden="true"></i></a></li><li><a class="social-icon" href="/homepage/img/wechat_qrcode.jpg" target="_blank"><i class="fab fa-weixin" aria-hidden="true"></i></a></li><li><a class="social-icon" href="https://github.com/Immortalqx" target="_blank"><i class="fab fa-github" aria-hidden="true"></i></a></li><li><a class="social-icon" href="mailto:immortalqx@gmail.com" target="_blank"><i class="fas fa-envelope" aria-hidden="true"></i></a></li></ul></div><a class="cv-links" href="/homepage/attaches/CV.pdf" target="_blank"><i class="fas fa-file-pdf" aria-hidden="true"><span>CV</span></i></a></div></div><div class="page" itemscope itemtype="http://schema.org/CreativeWork"><h2 class="page-title">技术分析在交易策略中的使用（二）</h2><article><h1 id="技术分析在交易策略中的使用（二）"><a href="#技术分析在交易策略中的使用（二）" class="headerlink" title="技术分析在交易策略中的使用（二）"></a>技术分析在交易策略中的使用（二）</h1><blockquote>
+<p>系列文章（2/2）｜上一篇：<a href="/2026/11/25/technical-analysis-in-trading-strategy-1/">技术分析在交易策略中的使用（一）</a></p>
+</blockquote>
+<p><strong>本篇博客讨论的问题是：</strong></p>
+<p>继续从原理层面分析 QQQ 末日期权交易中的入场与出场。假设策略已有对 QQQ 短期方向和波动幅度的预测，技术分析应如何帮助判断趋势是否延续、回撤是否只是短暂噪声、何时可能反转或趋势衰竭？哪些指标或价格结构适合观察这些现象，它们各自有什么局限，哪些信号容易滞后或重复？</p>
+<p>请特别讨论 0DTE 期权的时间损耗和 Gamma 如何影响入场、持有与退出判断，以及如何用 QQQ 的走势做归因，再用持有合约的价格变化核验结果。策略按单腿交易考虑。请指出你认为还需要补足哪些关键原理或技术分析知识，并说明为什么。</p>
+<hr>
+<h2 id="核心结论"><a href="#核心结论" class="headerlink" title="核心结论"></a>核心结论</h2><p>对 Invesco纳斯达克100指数ETF QQQ.US 0DTE 单腿期权，技术分析最适合承担的不是“再次预测方向”，而是解决四个更具体的问题：</p>
+<ol>
+<li>预测方向是否已被价格结构确认；</li>
+<li>当前逆向波动是正常回撤，还是趋势结构已破坏；</li>
+<li>预测幅度还有多少尚未兑现，剩余空间能否覆盖 Theta、权利金和交易成本；</li>
+<li>当标的判断正确但期权没有按预期上涨时，损耗来自时间、隐含波动率，还是执行价选择。</li>
+</ol>
+<p>最重要的原则是：</p>
+<blockquote>
+<p>以 QQQ 走势定义入场、失效和趋势状态，以期权合约价格检验变现效率；不要反过来单靠期权涨跌判断 QQQ 趋势。</p>
+</blockquote>
+<p>因为0DTE合约的价格同时受 Delta、Gamma、Theta、隐含波动率和买卖价差影响。同一个 QQQ 走势，在不同时间、不同执行价上的期权回报可能完全不同。临近到期时，Delta 和 Gamma 对标的的价格变化更敏感，而时间价值衰减也更快。</p>
+<h2 id="一、先把“预测”和“技术分析”分工"><a href="#一、先把“预测”和“技术分析”分工" class="headerlink" title="一、先把“预测”和“技术分析”分工"></a>一、先把“预测”和“技术分析”分工</h2><p>假设量化模型已经给出：</p>
+<ul>
+<li>方向预测：$\hat{d}_t \in {-1, +1}$；</li>
+<li>未来预测幅度：$\hat{m}_t$；</li>
+<li>预测期限：$H$。</li>
+</ul>
+<p>那么技术分析不宜再堆叠大量方向指标，而应转化为三个状态变量：</p>
+<p>$$<br>\text{交易状态} = \text{趋势结构} + \text{位置} + \text{参与度}<br>$$</p>
+<ul>
+<li>趋势结构：高点、低点是否按预测方向推进；</li>
+<li>位置：价格相对VWAP、开盘区间、前高前低及关键成交区处于哪里；</li>
+<li>参与度：成交量、市场宽度、相关指数或权重股是否确认。</li>
+</ul>
+<p>模型回答“理论上会往哪里、可能走多远”；技术分析回答“现在是否已经开始、结构是否仍有效、是否还有时间兑现”。</p>
+<h2 id="二、判断趋势延续：优先看价格结构，而不是单一指标"><a href="#二、判断趋势延续：优先看价格结构，而不是单一指标" class="headerlink" title="二、判断趋势延续：优先看价格结构，而不是单一指标"></a>二、判断趋势延续：优先看价格结构，而不是单一指标</h2><h3 id="1-高低点结构"><a href="#1-高低点结构" class="headerlink" title="1. 高低点结构"></a>1. 高低点结构</h3><p>上涨趋势最基本的结构是：</p>
+<p>$$<br>HH + HL<br>$$</p>
+<p>即更高高点与更高低点；下跌趋势则是：</p>
+<p>$$<br>LL + LH<br>$$</p>
+<p>即更低低点与更低高点。</p>
+<p>对0DTE而言，不能只在一个时间周期观察：</p>
+<ul>
+<li>较高周期，例如15分钟图，用于确认日内主结构；</li>
+<li>较低周期，例如1分钟或3分钟图，用于寻找入场和失效点。</li>
+</ul>
+<p>较低周期噪声很大。如果1分钟图跌破一个局部低点，但5分钟或15分钟结构仍保持更高低点，这往往只是微观回撤；反之，如果高周期关键摆动低点失守，趋势继续成立的概率会明显下降。</p>
+<h4 id="局限"><a href="#局限" class="headerlink" title="局限"></a>局限</h4><p>摆动高低点只能事后确认。定义越严格，越滞后；定义越敏感，假突破越多。因此应预先统一摆动点算法，例如固定左右窗口、分形结构或基于 ATR 的最小反转幅度，避免回测和实盘主观解释不一致。</p>
+<h3 id="2-VWAP与均价位置"><a href="#2-VWAP与均价位置" class="headerlink" title="2. VWAP与均价位置"></a>2. VWAP与均价位置</h3><p>日内 VWAP 很适合回答“市场平均持仓成本是否支持当前方向”：</p>
+<ul>
+<li>上涨预测下，价格保持在上升的 VWAP 上方，回撤后迅速收回，通常支持趋势延续；</li>
+<li>价格反复穿越平坦 VWAP，通常代表均衡或震荡；</li>
+<li>上涨过程中跌破 VWAP，反抽又无法站回，可能意味着趋势降级。</li>
+</ul>
+<p>还可以观察：</p>
+<ul>
+<li>开盘锚定 VWAP；</li>
+<li>当日显著低点或突破点的锚定 VWAP；</li>
+<li>事件公布时点的锚定 VWAP。</li>
+</ul>
+<h4 id="局限-1"><a href="#局限-1" class="headerlink" title="局限"></a>局限</h4><p>VWAP是当日成交价格的加权平均，本质仍是滞后变量。震荡日频繁穿越会产生大量假信号；强趋势日如果等待价格回踩 VWAP，可能一直没有入场机会。</p>
+<p>因此，VWAP更适合做位置过滤器和失效参考，不适合单独作为买入信号。</p>
+<h3 id="3-开盘区间、前高前低与突破回踩"><a href="#3-开盘区间、前高前低与突破回踩" class="headerlink" title="3. 开盘区间、前高前低与突破回踩"></a>3. 开盘区间、前高前低与突破回踩</h3><p>以下位置通常比任意均线参数更有结构意义：</p>
+<ul>
+<li>开盘后固定时间形成的区间高低点；</li>
+<li>前一交易日高点、低点和收盘价；</li>
+<li>当日盘前高低点；</li>
+<li>缺口边缘；</li>
+<li>当日已形成的显著摆动高低点；</li>
+<li>高成交量密集区和低成交量穿越区。</li>
+</ul>
+<p>有效突破通常具有三个特征：</p>
+<ol>
+<li>收盘而非瞬间影线越过关键位置；</li>
+<li>突破后没有立即回到原区间；</li>
+<li>回踩时成交或下跌动能收缩，随后重新扩张。</li>
+</ol>
+<h4 id="局限-2"><a href="#局限-2" class="headerlink" title="局限"></a>局限</h4><p>这些位置容易被大量参与者观察，因此也容易出现流动性扫单和假突破。第一次触及、第二次测试和多次反复测试的意义不同；测试次数增加后，支撑阻力可能逐渐弱化。</p>
+<h3 id="4-成交量与市场参与度"><a href="#4-成交量与市场参与度" class="headerlink" title="4. 成交量与市场参与度"></a>4. 成交量与市场参与度</h3><p>价格创新高时，如果成交量、上涨家数或核心权重股同步改善，趋势延续的可信度通常高于“QQQ单独创新高”。</p>
+<p>可观察：</p>
+<ul>
+<li>突破时成交量是否高于近期同时间段基准；</li>
+<li>上涨回撤是否缩量、恢复上涨是否放量；</li>
+<li>纳斯达克市场上涨家数与下跌家数；</li>
+<li>半导体、软件等主要板块是否同步；</li>
+<li>QQQ核心权重股是否共同贡献，而非仅由一两只股票拉动。</li>
+</ul>
+<p>成交量应按同一日内时段标准化，因为开盘和收盘天然比午间活跃。</p>
+<h4 id="局限-3"><a href="#局限-3" class="headerlink" title="局限"></a>局限</h4><p>成交量本身没有方向。高成交量可能是趋势确认，也可能是换手、止损或高潮反转。必须结合价格位置与收盘结构解释。</p>
+<h2 id="三、如何区分短暂回撤与真正反转"><a href="#三、如何区分短暂回撤与真正反转" class="headerlink" title="三、如何区分短暂回撤与真正反转"></a>三、如何区分短暂回撤与真正反转</h2><p>更可靠的方法不是问“跌了多少”，而是同时观察深度、持续时间、结构和参与度。</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>更像正常回撤</th>
+<th>更像趋势反转</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>结构</td>
+<td>未破坏关键高低点</td>
+<td>跌破关键摆动点并形成反向结构</td>
+</tr>
+<tr>
+<td>深度</td>
+<td>回吐前一推动段的一小部分</td>
+<td>回吐幅度过深，突破基本被完全收回</td>
+</tr>
+<tr>
+<td>时间</td>
+<td>快速回撤、快速修复</td>
+<td>长时间无法恢复，反向停留增加</td>
+</tr>
+<tr>
+<td>成交量</td>
+<td>回撤缩量、恢复放量</td>
+<td>逆向运动放量，反弹缩量</td>
+</tr>
+<tr>
+<td>VWAP</td>
+<td>短暂跌破后收回</td>
+<td>跌破后反抽失败</td>
+</tr>
+<tr>
+<td>市场宽度</td>
+<td>大体保持</td>
+<td>与QQQ同步恶化</td>
+</tr>
+<tr>
+<td>动量</td>
+<td>降温但未转为持续反向</td>
+<td>反向动量连续扩张</td>
+</tr>
+</tbody></table>
+<p>可以给回撤建立一个无量纲深度：</p>
+<p>$$<br>q_t = \frac{\text{当前回撤幅度}}{\text{此前趋势推动幅度}}<br>$$</p>
+<p>也可以用波动率标准化：</p>
+<p>$$<br>z_{\text{pullback}} = \frac{|\Delta S_{\text{pullback}}|}{\text{ATR}_{\text{intraday}}}<br>$$</p>
+<p>但不存在适用于所有时段的固定临界值。午间一个相同美元幅度的回撤，和开盘前30分钟的含义可能完全不同。</p>
+<h3 id="更严格的反转确认"><a href="#更严格的反转确认" class="headerlink" title="更严格的反转确认"></a>更严格的反转确认</h3><p>单根大阴线、大阳线、RSI超买超卖或背离，都不足以独立确认反转。更可靠的顺序是：</p>
+<p>$$<br>\text{趋势减速} \rightarrow \text{关键结构破坏} \rightarrow \text{反抽/回踩失败} \rightarrow \text{反向扩张}<br>$$</p>
+<p>其中，“反抽失败”尤其重要。它说明原趋势参与者不再能重新夺回关键价位，比第一次跌破更有信息量。</p>
+<p>但0DTE有一个现实矛盾：等待完整反转确认可以减少假信号，却可能导致期权已经因 Gamma 重定价。因而应区分：</p>
+<ul>
+<li>预警信号：用于减仓、收紧失效位或停止加仓；</li>
+<li>确认信号：用于完全退出或反向策略重新评估。</li>
+</ul>
+<h2 id="四、趋势衰竭应看什么"><a href="#四、趋势衰竭应看什么" class="headerlink" title="四、趋势衰竭应看什么"></a>四、趋势衰竭应看什么</h2><p>趋势衰竭不是“已经反转”，而是继续持有的边际收益开始下降。</p>
+<h3 id="常见衰竭现象"><a href="#常见衰竭现象" class="headerlink" title="常见衰竭现象"></a>常见衰竭现象</h3><ol>
+<li>价格继续创新高，但每一段推动幅度缩小；</li>
+<li>突破新高后无法停留，频繁留下长影线；</li>
+<li>价格创新高，成交量或市场宽度未确认；</li>
+<li>价格距离 VWAP 过远，但新增推动不足；</li>
+<li>多次测试同一高点，突破后迅速回落；</li>
+<li>RSI、MACD柱或价格变化率出现背离；</li>
+<li>模型预测的幅度已经大部分兑现。</li>
+</ol>
+<p>可以定义预测兑现率：</p>
+<p>$$<br>R_t = \frac{\text{自信号后有利方向实际变动}}{S_0\hat{m}_t}<br>$$</p>
+<p>如果 $R_t$ 已接近或超过1，而价格动能开始衰减，那么即使趋势尚未正式反转，继续持有的收益风险比也可能明显恶化。</p>
+<h3 id="背离的正确用法"><a href="#背离的正确用法" class="headerlink" title="背离的正确用法"></a>背离的正确用法</h3><p>动量背离只说明“推动效率降低”，不等于价格马上反转。强趋势中，RSI可以长期超买，价格也可以在多次背离后继续上涨。</p>
+<p>因此：</p>
+<blockquote>
+<p>背离适合作为持仓管理信号，不适合单独作为反向入场信号。</p>
+</blockquote>
+<h2 id="五、哪些指标容易滞后或重复"><a href="#五、哪些指标容易滞后或重复" class="headerlink" title="五、哪些指标容易滞后或重复"></a>五、哪些指标容易滞后或重复</h2><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>主要用途</th>
+<th>典型局限</th>
+<th>与哪些信号容易重复</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>高低点结构</td>
+<td>判断趋势与失效</td>
+<td>结构确认后价格已移动</td>
+<td>均线斜率、趋势指标</td>
+</tr>
+<tr>
+<td>VWAP</td>
+<td>判断成本位置和日内偏向</td>
+<td>震荡时反复穿越</td>
+<td>短周期均线</td>
+</tr>
+<tr>
+<td>EMA/SMA</td>
+<td>平滑趋势</td>
+<td>必然滞后，参数敏感</td>
+<td>MACD、均线交叉</td>
+</tr>
+<tr>
+<td>MACD</td>
+<td>趋势动量变化</td>
+<td>快速行情确认过晚</td>
+<td>EMA、价格变化率</td>
+</tr>
+<tr>
+<td>RSI/随机指标</td>
+<td>动量、超买超卖</td>
+<td>强趋势中长期钝化</td>
+<td>ROC、MACD柱</td>
+</tr>
+<tr>
+<td>ATR</td>
+<td>波动尺度、止损标准化</td>
+<td>不提供方向</td>
+<td>布林带宽、实现波动率</td>
+</tr>
+<tr>
+<td>布林带</td>
+<td>波动收缩与扩张</td>
+<td>触及外轨不代表反转</td>
+<td>ATR、标准差</td>
+</tr>
+<tr>
+<td>成交量</td>
+<td>判断参与度</td>
+<td>没有独立方向含义</td>
+<td>OBV、成交量均线</td>
+</tr>
+<tr>
+<td>市场宽度</td>
+<td>验证指数走势</td>
+<td>权重指数可能与等权宽度背离</td>
+<td>板块同步性</td>
+</tr>
+</tbody></table>
+<p>最常见的问题是，把多个相同来源的指标当成多重确认。例如：</p>
+<ul>
+<li>价格站上 EMA；</li>
+<li>EMA金叉；</li>
+<li>MACD翻正；</li>
+<li>RSI升破50。</li>
+</ul>
+<p>这四个信号很可能只是同一段价格上涨的不同数学表达，并非四份独立证据。</p>
+<p>更合理的组合应来自不同信息维度：</p>
+<p>$$<br>\text{价格结构} + \text{位置} + \text{成交参与} + \text{时间/波动状态}<br>$$</p>
+<h2 id="六、0DTE的Gamma和Theta如何改变入场逻辑"><a href="#六、0DTE的Gamma和Theta如何改变入场逻辑" class="headerlink" title="六、0DTE的Gamma和Theta如何改变入场逻辑"></a>六、0DTE的Gamma和Theta如何改变入场逻辑</h2><p>期权价格的局部变化可以近似分解为：</p>
+<p>$$<br>dV \approx \Delta,dS + \frac{1}{2}\Gamma,(dS)^2 + \Theta,dt + \nu,d\sigma<br>$$</p>
+<p>其中：</p>
+<ul>
+<li>$\Delta$：标的变动的一阶影响；</li>
+<li>$\Gamma$：Delta随标的变化的速度；</li>
+<li>$\Theta$：时间流逝造成的价值变化；</li>
+<li>$\nu$：Vega；</li>
+<li>$d\sigma$：隐含波动率变化。</li>
+</ul>
+<p>实际0DTE还会受到 Charm、Vanna和波动率曲面变化影响，但上式足以建立主要归因框架。专业期权分析通常需要结合实际 Greeks、波动率曲面及情景损益，而不能只观察期权最新价。</p>
+<h3 id="1-对入场的影响：方向正确还必须“足够快”"><a href="#1-对入场的影响：方向正确还必须“足够快”" class="headerlink" title="1. 对入场的影响：方向正确还必须“足够快”"></a>1. 对入场的影响：方向正确还必须“足够快”</h3><p>单腿买入认购或认沽通常是：</p>
+<ul>
+<li>正 Gamma；</li>
+<li>负 Theta；</li>
+<li>多数情况下正 Vega。</li>
+</ul>
+<p>因此买方需要的不只是方向正确，而是标的在足够短时间内发生足够大的有利运动：</p>
+<p>$$<br>\Delta,dS + \frac{1}{2}\Gamma,(dS)^2 + \nu,d\sigma &gt; |\Theta|,dt + \text{点差及费用}<br>$$</p>
+<p>这意味着：</p>
+<ul>
+<li>过早入场：预测最终正确，但等待期间先被Theta消耗；</li>
+<li>过晚入场：技术确认更强，但期权可能已被Gamma快速重定价；</li>
+<li>追逐远离执行价的期权上涨：可能买在标的短期扩张末端；</li>
+<li>在横盘阶段入场：即使方向没有错，也可能因时间损耗而亏损。</li>
+</ul>
+<p>0DTE的Gamma和Theta会在到期日变得极端；平值附近Gamma最集中，时间价值则必须在收盘前归零，而且Theta并非线性衰减。</p>
+<p>因此更理想的入场不是“指标全部确认”，而是：</p>
+<blockquote>
+<p>结构刚开始确认、失效位清晰、预测幅度尚未充分兑现，同时剩余时间足以让方向实现。</p>
+</blockquote>
+<h3 id="2-执行价会改变技术信号的变现效率"><a href="#2-执行价会改变技术信号的变现效率" class="headerlink" title="2. 执行价会改变技术信号的变现效率"></a>2. 执行价会改变技术信号的变现效率</h3><h4 id="平值附近"><a href="#平值附近" class="headerlink" title="平值附近"></a>平值附近</h4><ul>
+<li>Gamma较高；</li>
+<li>Delta变化快；</li>
+<li>对突破真假极其敏感；</li>
+<li>方向正确时收益放大快，失败时价值也可能快速消失。</li>
+</ul>
+<h4 id="深度虚值"><a href="#深度虚值" class="headerlink" title="深度虚值"></a>深度虚值</h4><ul>
+<li>初始Delta低；</li>
+<li>必须迅速接近执行价才能显著重估；</li>
+<li>“QQQ方向正确但幅度不够”时，合约仍可能亏损；</li>
+<li>买卖价差占权利金比例可能较高。</li>
+</ul>
+<h4 id="实值"><a href="#实值" class="headerlink" title="实值"></a>实值</h4><ul>
+<li>Delta更高，价格变化更接近标的；</li>
+<li>相对较少依赖临近执行价的Gamma跃迁；</li>
+<li>权利金投入更高，仍存在时间价值和执行风险。</li>
+</ul>
+<p>期权买方从虚值转向实值执行价，通常会支付更高权利金，但到期所需的盈亏平衡移动会降低；买卖价差也应按权利金的百分比而非仅看绝对金额衡量。</p>
+<h2 id="七、Gamma和Theta如何影响持有与退出"><a href="#七、Gamma和Theta如何影响持有与退出" class="headerlink" title="七、Gamma和Theta如何影响持有与退出"></a>七、Gamma和Theta如何影响持有与退出</h2><h3 id="1-时间不是中性变量"><a href="#1-时间不是中性变量" class="headerlink" title="1. 时间不是中性变量"></a>1. 时间不是中性变量</h3><p>对于0DTE多头，等待本身就是成本。即使QQQ没有触发结构止损，也不代表继续持有合理。</p>
+<p>需要设置两类失效条件：</p>
+<h4 id="价格失效"><a href="#价格失效" class="headerlink" title="价格失效"></a>价格失效</h4><p>例如：</p>
+<ul>
+<li>关键摆动点被破坏；</li>
+<li>突破重新跌回原区间；</li>
+<li>VWAP失守后反抽失败；</li>
+<li>原趋势变成相反的高低点结构。</li>
+</ul>
+<h4 id="时间失效"><a href="#时间失效" class="headerlink" title="时间失效"></a>时间失效</h4><p>例如：</p>
+<ul>
+<li>突破后若干分钟仍没有扩张；</li>
+<li>模型预测期限即将结束；</li>
+<li>剩余时间缩短，但预测尚未兑现；</li>
+<li>期权Theta成本开始超过预期方向收益。</li>
+</ul>
+<p>对0DTE而言，“方向没错但太慢”本身就是一种错误。</p>
+<h3 id="2-Gamma并不意味着越接近收盘越值得持有"><a href="#2-Gamma并不意味着越接近收盘越值得持有" class="headerlink" title="2. Gamma并不意味着越接近收盘越值得持有"></a>2. Gamma并不意味着越接近收盘越值得持有</h3><p>临近收盘，平值附近的Gamma可能非常高，但这不是免费优势：</p>
+<ul>
+<li>如果标的朝有利方向快速移动，Delta会迅速增大；</li>
+<li>如果标的反向移动，Delta也会快速衰减；</li>
+<li>虚值期权可能从“仍有机会”迅速变成接近零；</li>
+<li>标的在执行价附近来回震荡时，期权报价和持仓损益会非常不稳定。</li>
+</ul>
+<p>因此，“Gamma很高”只说明对标的变化更敏感，不说明预期收益更高。高Gamma必须和清晰方向、足够预期幅度及剩余时间结合解释。</p>
+<h3 id="3-退出不能只用固定期权止盈止损"><a href="#3-退出不能只用固定期权止盈止损" class="headerlink" title="3. 退出不能只用固定期权止盈止损"></a>3. 退出不能只用固定期权止盈止损</h3><p>固定“期权上涨30%止盈、下跌20%止损”容易混淆三类情况：</p>
+<ol>
+<li>QQQ趋势判断失效；</li>
+<li>QQQ判断仍成立，但Theta或IV拖累期权；</li>
+<li>期权买卖价差短暂扩大。</li>
+</ol>
+<p>更稳健的是分层退出：</p>
+<ul>
+<li>一级：标的结构失效——主要退出依据；</li>
+<li>二级：时间失效——行情未按计划及时兑现；</li>
+<li>三级：幅度兑现——实际走势接近模型目标；</li>
+<li>四级：合约变现异常——QQQ有利运动，但期权反应明显弱于情景估值；</li>
+<li>五级：流动性恶化——点差扩大、报价跳跃或可成交性下降。</li>
+</ul>
+<h2 id="八、先用QQQ归因，再用期权价格核验"><a href="#八、先用QQQ归因，再用期权价格核验" class="headerlink" title="八、先用QQQ归因，再用期权价格核验"></a>八、先用QQQ归因，再用期权价格核验</h2><p>建议把每笔交易拆成两层账本。</p>
+<h3 id="第一层：标的判断是否正确"><a href="#第一层：标的判断是否正确" class="headerlink" title="第一层：标的判断是否正确"></a>第一层：标的判断是否正确</h3><p>记录：</p>
+<ul>
+<li>入场后 QQQ 最大有利变动 MFE；</li>
+<li>最大不利变动 MAE；</li>
+<li>达到预测方向所需时间；</li>
+<li>是否触及预测幅度；</li>
+<li>是否破坏关键结构；</li>
+<li>退出时预测兑现率。</li>
+</ul>
+<p>这一层回答：</p>
+<blockquote>
+<p>方向模型和技术过滤器是否有效？</p>
+</blockquote>
+<h3 id="第二层：期权是否有效表达了该判断"><a href="#第二层：期权是否有效表达了该判断" class="headerlink" title="第二层：期权是否有效表达了该判断"></a>第二层：期权是否有效表达了该判断</h3><p>记录：</p>
+<ul>
+<li>入场Delta、Gamma、Theta、IV；</li>
+<li>执行价与QQQ的相对距离；</li>
+<li>入场及退出买卖价差；</li>
+<li>合约实际收益；</li>
+<li>基于QQQ、时间和IV变化计算的理论收益；</li>
+<li>实际价格相对理论价格的偏差。</li>
+</ul>
+<p>可做近似归因：</p>
+<p>$$<br>\text{期权损益} \approx \text{Delta损益} + \text{Gamma损益} + \text{Theta损益} + \text{IV损益} + \text{执行偏差}<br>$$</p>
+<table>
+<thead>
+<tr>
+<th>QQQ结果</th>
+<th>期权结果</th>
+<th>主要解释方向</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>方向和幅度都正确</td>
+<td>期权盈利</td>
+<td>信号与合约表达基本匹配</td>
+</tr>
+<tr>
+<td>方向正确但幅度不足</td>
+<td>期权亏损</td>
+<td>执行价过远、Theta或点差占优</td>
+</tr>
+<tr>
+<td>QQQ快速有利移动</td>
+<td>期权反应偏弱</td>
+<td>IV下降、Delta过低、报价或流动性问题</td>
+</tr>
+<tr>
+<td>QQQ缓慢有利移动</td>
+<td>期权亏损</td>
+<td>Theta超过Delta收益</td>
+</tr>
+<tr>
+<td>QQQ判断错误</td>
+<td>期权亏损</td>
+<td>主要是方向或技术过滤失效</td>
+</tr>
+<tr>
+<td>QQQ判断错误但期权短暂盈利</td>
+<td>期权盈利不稳定</td>
+<td>可能来自IV上升或报价变化，不应误判为方向有效</td>
+</tr>
+</tbody></table>
+<p>这种拆分能防止两个常见错误：</p>
+<ul>
+<li>因为某个期权亏损，就认定QQQ预测模型无效；</li>
+<li>因为某个期权盈利，就认定技术入场正确。</li>
+</ul>
+<h2 id="九、还需要补足的关键知识"><a href="#九、还需要补足的关键知识" class="headerlink" title="九、还需要补足的关键知识"></a>九、还需要补足的关键知识</h2><h3 id="1-预测标签与实际退出路径的一致性"><a href="#1-预测标签与实际退出路径的一致性" class="headerlink" title="1. 预测标签与实际退出路径的一致性"></a>1. 预测标签与实际退出路径的一致性</h3><p>如果模型预测的是“未来30分钟收盘点变化”，但策略根据盘中触及目标止盈，那么模型目标和交易目标不一致。</p>
+<p>需要明确预测的是：</p>
+<ul>
+<li>终点收益；</li>
+<li>最大有利波动；</li>
+<li>最大不利波动；</li>
+<li>高低区间；</li>
+<li>首次触及目标的时间。</li>
+</ul>
+<p>0DTE高度依赖路径，这通常比增加一个技术指标更重要。</p>
+<h3 id="2-隐含波动率曲面与盘中IV变化"><a href="#2-隐含波动率曲面与盘中IV变化" class="headerlink" title="2. 隐含波动率曲面与盘中IV变化"></a>2. 隐含波动率曲面与盘中IV变化</h3><p>只看QQQ方向无法解释全部期权收益。需要理解：</p>
+<ul>
+<li>不同执行价的波动率偏斜；</li>
+<li>事件前后的IV变化；</li>
+<li>标的下跌时IV往往如何反应；</li>
+<li>同样QQQ变动在不同IV环境下的期权价格差异。</li>
+</ul>
+<p>期权多头即使方向正确，也可能因隐含波动率回落而表现低于预期；OIC也特别强调，买方需要有利价格运动或IV上升来抵消权利金和时间损耗。</p>
+<h3 id="3-Greeks的动态变化"><a href="#3-Greeks的动态变化" class="headerlink" title="3. Greeks的动态变化"></a>3. Greeks的动态变化</h3><p>不能把入场时Delta、Gamma、Theta视为整笔交易固定不变。0DTE中它们会随以下变量剧烈变化：</p>
+<p>$$<br>S,\ K,\ \sigma,\ \tau<br>$$</p>
+<p>尤其需要掌握：</p>
+<ul>
+<li>Gamma如何改变Delta；</li>
+<li>Charm如何让Delta随时间变化；</li>
+<li>Vanna如何连接标的价格与IV变化；</li>
+<li>Theta为何不是匀速损耗。</li>
+</ul>
+<h3 id="4-日内时段效应"><a href="#4-日内时段效应" class="headerlink" title="4. 日内时段效应"></a>4. 日内时段效应</h3><p>开盘、午间和收盘前的波动、成交量、点差与Gamma环境不同。同一个技术形态不能使用完全相同的阈值。</p>
+<p>应按开仓时段分别统计：</p>
+<ul>
+<li>突破成功率；</li>
+<li>达到目标所需时间；</li>
+<li>MFE/MAE；</li>
+<li>Theta成本；</li>
+<li>滑点和点差。</li>
+</ul>
+<h3 id="5-相对独立的信息源"><a href="#5-相对独立的信息源" class="headerlink" title="5. 相对独立的信息源"></a>5. 相对独立的信息源</h3><p>与其再增加多个价格衍生指标，不如补充不同维度的数据：</p>
+<ul>
+<li>市场宽度；</li>
+<li>QQQ核心权重股同步性；</li>
+<li>成交量与流动性；</li>
+<li>隐含波动和期权偏斜；</li>
+<li>事件时间表；</li>
+<li>相关指数或期货的同步程度。</li>
+</ul>
+<h3 id="6-流动性和真实成交建模"><a href="#6-流动性和真实成交建模" class="headerlink" title="6. 流动性和真实成交建模"></a>6. 流动性和真实成交建模</h3><p>0DTE回测若使用中间价，很容易高估收益。至少要纳入：</p>
+<ul>
+<li>买入按卖价、卖出按买价的保守情景；</li>
+<li>点差随时间和波动扩大的变化；</li>
+<li>延迟成交；</li>
+<li>低价合约的最小跳动单位影响；</li>
+<li>部分成交和无法成交。</li>
+</ul>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>QQQ 0DTE 单腿策略可以形成如下决策链：</p>
+<p>方向与幅度预测 → 价格结构确认 → 位置与参与度过滤 → 选择合约 → 价格失效+时间失效管理 → 标的归因 → 期权变现核验</p>
+<p>其中：</p>
+<ul>
+<li>趋势延续主要看高低点结构、VWAP位置、突破后的停留以及量价同步；</li>
+<li>短暂回撤主要看关键结构是否保留、回撤是否缩量及能否快速收复；</li>
+<li>反转应由结构破坏、反抽失败和反向扩张共同确认；</li>
+<li>趋势衰竭主要看推动幅度递减、参与度背离及预测幅度是否已经兑现；</li>
+<li>0DTE入场必须兼顾方向、速度和剩余时间；</li>
+<li>退出既要有价格失效，也要有时间失效；</li>
+<li>QQQ负责判断交易逻辑是否正确，期权负责检验这种判断是否被高效表达。</li>
+</ul>
+<p>下一步可以把你们的预测期限、典型开仓时段、执行价选择和退出规则列出来，我可以进一步整理成一套可回测的“趋势延续—回撤—反转—时间失效”状态机，并给出每笔交易的 Greeks 归因字段。</p>
+</article></div></main><script src="/homepage/js/layout-init.js"></script><div class="nav-wrap"><div class="nav"><button class="site-nav"><div class="navicon"></div></button><ul class="nav_items"><li class="nav_item"><a class="nav-page" href="/homepage/"> About Me</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#News"> News</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Projects"> Projects</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Educations"> Educations</a></li><li class="nav_item"><a class="nav-page" href="/"> Blog</a></li></ul></div><div class="cd-top"><i class="fa fa-arrow-up" aria-hidden="true"></i></div></div><script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jquery-pjax@latest/jquery.pjax.min.js"></script><script src="/homepage/js/main.js"></script></body></html>

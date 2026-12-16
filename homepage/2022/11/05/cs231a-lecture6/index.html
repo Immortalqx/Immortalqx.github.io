@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="EN"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><title>Quanxiang's Homepage</title><meta name="author" content="Quanxiang Liu"><link rel="shortcut icon" href="/homepage/img/favicon.png"><link rel="stylesheet" href="/homepage/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all.min.css"><link rel="stylesheet" href="/homepage/css/liquid-glass.css"><script defer src="/homepage/js/liquid-glass.js"></script><meta name="generator" content="Hexo 5.4.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/homepage/atom.xml" title="Quanxiang's Homepage" type="application/atom+xml">
+</head><body><header id="page_header"><div class="header_wrap lg-glass"><div id="blog_name"><a class="blog_title" id="site-name" href="/homepage/">Quanxiang's Homepage</a></div><button class="menus_icon"><div class="navicon"></div></button><ul class="menus_items"><li class="menus_item"><a class="site-page" href="/homepage/"> About Me</a></li><li class="menus_item"><a class="site-page" href="/homepage/#News"> News</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Projects"> Projects</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Educations"> Educations</a></li><li class="menus_item"><a class="site-page" href="/"> Blog</a></li></ul></div></header><main id="page_main"><div class="side-card sticky lg-glass"><div class="card-wrap" itemscope itemtype="http://schema.org/Person"><div class="author-avatar"><img class="avatar-img" src="/homepage/img/avatar_.jpg" onerror="this.onerror=null;this.src='/homepage/img/profile.jpg'" alt="avatar"></div><div class="author-discrip"><h3>Quanxiang Liu</h3><p class="author-bio">PhD student at PolyU.</p></div><div class="author-links"><button class="btn m-social-links">Links</button><ul class="social-icons"><li><a class="social-icon" href="/homepage/img/qq_qrcode.jpg" target="_blank"><i class="fab fa-qq" aria-hidden="true"></i></a></li><li><a class="social-icon" href="/homepage/img/wechat_qrcode.jpg" target="_blank"><i class="fab fa-weixin" aria-hidden="true"></i></a></li><li><a class="social-icon" href="https://github.com/Immortalqx" target="_blank"><i class="fab fa-github" aria-hidden="true"></i></a></li><li><a class="social-icon" href="mailto:immortalqx@gmail.com" target="_blank"><i class="fas fa-envelope" aria-hidden="true"></i></a></li></ul></div><a class="cv-links" href="/homepage/attaches/CV.pdf" target="_blank"><i class="fas fa-file-pdf" aria-hidden="true"><span>CV</span></i></a></div></div><div class="page" itemscope itemtype="http://schema.org/CreativeWork"><h2 class="page-title">CS231A Lecture 6：Stereo Systems</h2><article><h1 id="CS231A-Lecture-6：Stereo-Systems"><a href="#CS231A-Lecture-6：Stereo-Systems" class="headerlink" title="CS231A Lecture 6：Stereo Systems"></a>CS231A Lecture 6：Stereo Systems</h1><blockquote>
+<p><strong>Reading:</strong> </p>
+<p>[HZ] Chapter: 9 “Epip. Geom. and the Fundam. Matrix Transf.”</p>
+<p>[HZ] Chapter: 18 “N view computational methods”</p>
+<p>[FP] Chapters: 7 “Stereopsis”</p>
+<p>[FP] Chapters: 8 “Structure from Motion”</p>
+</blockquote>
+<h2 id="Rectification"><a href="#Rectification" class="headerlink" title="Rectification"></a>Rectification</h2><h3 id="Epipolar-geometry"><a href="#Epipolar-geometry" class="headerlink" title="Epipolar geometry"></a>Epipolar geometry</h3><img src="/images/cs231a-lecture6/image-20221030213010701.png" style="zoom:50%;">
+
+<h3 id="Epipolar-Constraint"><a href="#Epipolar-Constraint" class="headerlink" title="Epipolar Constraint"></a>Epipolar Constraint</h3><img src="/images/cs231a-lecture6/image-20221030213032834.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture6/image-20221030213049192.png" style="zoom:50%;">
+
+<h3 id="Parallel-image-planes"><a href="#Parallel-image-planes" class="headerlink" title="Parallel image planes"></a>Parallel image planes</h3><img src="/images/cs231a-lecture6/image-20221030213159214.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture6/image-20221030213211904.png" style="zoom:50%;">
+
+<p><strong>Essential matrix for parallel images</strong></p>
+<img src="/images/cs231a-lecture6/image-20221030213231412.png" style="zoom:50%;">
+
+<p><strong>What are the directions of epipolar lines?</strong></p>
+<img src="/images/cs231a-lecture6/image-20221030214447727.png" style="zoom:50%;">
+
+<p><strong>How are p and p’ related?</strong></p>
+<img src="/images/cs231a-lecture6/image-20221030214512860.png" style="zoom:50%;">
+
+<h3 id="Rectification-making-two-images-“parallel”"><a href="#Rectification-making-two-images-“parallel”" class="headerlink" title="Rectification: making two images “parallel”"></a>Rectification: making two images “parallel”</h3><p><strong>Rectification</strong></p>
+<img src="/images/cs231a-lecture6/image-20221105160019522.png" style="zoom:50%;">
+
+<p><strong>Example</strong></p>
+<img src="/images/cs231a-lecture6/image-20221105155837863.png" style="zoom:50%;">
+
+<p><strong>Why it is useful?</strong> </p>
+<ul>
+<li>Epipolar constraint $\rightarrow v = v’$</li>
+<li>New views can be synthesized by linear interpolation</li>
+</ul>
+<p><strong>Why are parallel images useful?</strong></p>
+<ul>
+<li><p><strong>Makes triangulation easy</strong></p>
+<img src="/images/cs231a-lecture6/image-20221105160513904.png" style="zoom:50%;">
+
+<p>这里有点类似双目相机的模型了。</p>
+</li>
+<li><p><strong>Makes the correspondence problem easier</strong></p>
+</li>
+</ul>
+<h2 id="Correspondence-problem"><a href="#Correspondence-problem" class="headerlink" title="Correspondence problem"></a>Correspondence problem</h2><img src="/images/cs231a-lecture6/image-20221105162100749.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture6/image-20221105162432580.png" style="zoom:50%;">
+
+<h3 id="Correlation-Methods"><a href="#Correlation-Methods" class="headerlink" title="Correlation Methods"></a>Correlation Methods</h3><h4 id="A-Simple-Idea"><a href="#A-Simple-Idea" class="headerlink" title="A Simple Idea"></a>A Simple Idea</h4><img src="/images/cs231a-lecture6/image-20221105163330962.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture6/image-20221105163341560.png" style="zoom:50%;">
+
+<p><strong>思考：</strong></p>
+<p>这里的问题是，只检查一个像素点，没有考虑到像素值相同的点可能比较多，很容易导致错误匹配。</p>
+<h4 id="Window-based-correlation"><a href="#Window-based-correlation" class="headerlink" title="Window-based correlation"></a>Window-based correlation</h4><img src="/images/cs231a-lecture6/image-20221105163409282.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture6/image-20221105164001164.png" style="zoom:50%;">
+
+<p><strong>思考：</strong></p>
+<p>这里的问题是，只计算两个矩阵的点乘，并且认为最大值是匹配的最好的。</p>
+<p>这样处理很容易受到光照或者曝光的影响，如下所示。</p>
+<p><strong>Changes of brightness/exposure</strong></p>
+<img src="/images/cs231a-lecture6/image-20221105164148204.png" style="zoom:50%;">
+
+<h4 id="Normalized-cross-correlation"><a href="#Normalized-cross-correlation" class="headerlink" title="Normalized cross-correlation"></a>Normalized cross-correlation</h4><img src="/images/cs231a-lecture6/image-20221105165228121.png" style="zoom:50%;">
+
+<h4 id="Effect-of-the-window’s-size"><a href="#Effect-of-the-window’s-size" class="headerlink" title="Effect of the window’s size"></a>Effect of the window’s size</h4><img src="/images/cs231a-lecture6/image-20221105165302206.png" style="zoom:50%;">
+
+<h4 id="Issues"><a href="#Issues" class="headerlink" title="Issues"></a>Issues</h4><ul>
+<li><p><strong>Fore shortening effect</strong></p>
+<img src="/images/cs231a-lecture6/image-20221105171518156.png" style="zoom:50%;">
+
+<p>这个网站把<em>Fore shortening effect</em>介绍的非常清楚：<a target="_blank" rel="noopener" href="https://drawpaintacademy.com/foreshortening/">Foreshortening – What It Means and How to Paint It</a></p>
+<p>从上图中也可以看出，左边相机拍摄的物体很长，而右边因为距离较远就缩短了。前面几种算法在这里容易出问题，他们都是在一条水平线上查找固定大小的window，但是利用图像金字塔应该可以处理这种问题。</p>
+</li>
+<li><p><strong>Occlusions</strong></p>
+<img src="/images/cs231a-lecture6/image-20221105171537076.png" style="zoom:50%;">
+
+<p>因为遮挡导致两个相机观察的内容不一样。</p>
+</li>
+<li><p><strong>Base line trade-off</strong></p>
+<img src="/images/cs231a-lecture6/image-20221105171610154.png" style="zoom:50%;">
+</li>
+<li><p><strong>Homogeneous regions</strong> </p>
+<img src="/images/cs231a-lecture6/image-20221105171706388.png" style="zoom:50%;">
+</li>
+<li><p><strong>Repetitive patterns</strong></p>
+<img src="/images/cs231a-lecture6/image-20221105171730038.png" style="zoom:50%;">
+
+</li>
+</ul>
+<p><strong>Correspondence problem is difficult!</strong></p>
+<img src="/images/cs231a-lecture6/image-20221105194244286.png" style="zoom:50%;">
+
+<h4 id="Non-local-constraints"><a href="#Non-local-constraints" class="headerlink" title="Non-local constraints"></a>Non-local constraints</h4><img src="/images/cs231a-lecture6/image-20221105194521604-16677155424901.png" style="zoom:50%;">
+</article></div></main><script src="/homepage/js/layout-init.js"></script><div class="nav-wrap"><div class="nav"><button class="site-nav"><div class="navicon"></div></button><ul class="nav_items"><li class="nav_item"><a class="nav-page" href="/homepage/"> About Me</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#News"> News</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Projects"> Projects</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Educations"> Educations</a></li><li class="nav_item"><a class="nav-page" href="/"> Blog</a></li></ul></div><div class="cd-top"><i class="fa fa-arrow-up" aria-hidden="true"></i></div></div><script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jquery-pjax@latest/jquery.pjax.min.js"></script><script src="/homepage/js/main.js"></script></body></html>

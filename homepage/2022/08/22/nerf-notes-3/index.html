@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="EN"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><title>Quanxiang's Homepage</title><meta name="author" content="Quanxiang Liu"><link rel="shortcut icon" href="/homepage/img/favicon.png"><link rel="stylesheet" href="/homepage/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all.min.css"><link rel="stylesheet" href="/homepage/css/liquid-glass.css"><script defer src="/homepage/js/liquid-glass.js"></script><meta name="generator" content="Hexo 5.4.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/homepage/atom.xml" title="Quanxiang's Homepage" type="application/atom+xml">
+</head><body><header id="page_header"><div class="header_wrap lg-glass"><div id="blog_name"><a class="blog_title" id="site-name" href="/homepage/">Quanxiang's Homepage</a></div><button class="menus_icon"><div class="navicon"></div></button><ul class="menus_items"><li class="menus_item"><a class="site-page" href="/homepage/"> About Me</a></li><li class="menus_item"><a class="site-page" href="/homepage/#News"> News</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Projects"> Projects</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Educations"> Educations</a></li><li class="menus_item"><a class="site-page" href="/"> Blog</a></li></ul></div></header><main id="page_main"><div class="side-card sticky lg-glass"><div class="card-wrap" itemscope itemtype="http://schema.org/Person"><div class="author-avatar"><img class="avatar-img" src="/homepage/img/avatar_.jpg" onerror="this.onerror=null;this.src='/homepage/img/profile.jpg'" alt="avatar"></div><div class="author-discrip"><h3>Quanxiang Liu</h3><p class="author-bio">PhD student at PolyU.</p></div><div class="author-links"><button class="btn m-social-links">Links</button><ul class="social-icons"><li><a class="social-icon" href="/homepage/img/qq_qrcode.jpg" target="_blank"><i class="fab fa-qq" aria-hidden="true"></i></a></li><li><a class="social-icon" href="/homepage/img/wechat_qrcode.jpg" target="_blank"><i class="fab fa-weixin" aria-hidden="true"></i></a></li><li><a class="social-icon" href="https://github.com/Immortalqx" target="_blank"><i class="fab fa-github" aria-hidden="true"></i></a></li><li><a class="social-icon" href="mailto:immortalqx@gmail.com" target="_blank"><i class="fas fa-envelope" aria-hidden="true"></i></a></li></ul></div><a class="cv-links" href="/homepage/attaches/CV.pdf" target="_blank"><i class="fas fa-file-pdf" aria-hidden="true"><span>CV</span></i></a></div></div><div class="page" itemscope itemtype="http://schema.org/CreativeWork"><h2 class="page-title">NeRF学习笔记（三）：基于NeRF的三维内容生成</h2><article><h1 id="NeRF学习笔记（三）：基于NeRF的三维内容生成"><a href="#NeRF学习笔记（三）：基于NeRF的三维内容生成" class="headerlink" title="NeRF学习笔记（三）：基于NeRF的三维内容生成"></a>NeRF学习笔记（三）：基于NeRF的三维内容生成</h1><h2 id="Why-NeRF-Succeeded"><a href="#Why-NeRF-Succeeded" class="headerlink" title="Why NeRF Succeeded"></a>Why NeRF Succeeded</h2><h3 id="Why-3D-content-creation-from-images"><a href="#Why-3D-content-creation-from-images" class="headerlink" title="Why 3D content creation from images"></a>Why 3D content creation from images</h3><h4 id="What-are-3D-contents"><a href="#What-are-3D-contents" class="headerlink" title="What are 3D contents"></a>What are 3D contents</h4><p>3D内容是形状和外观模型的组合，可以从不同的视点渲染为2D图像。</p>
+<p><img src="/images/nerf-notes-3/image-20220826145404694.png"></p>
+<h4 id="Rendering-and-inverse-rendering"><a href="#Rendering-and-inverse-rendering" class="headerlink" title="Rendering and inverse rendering"></a>Rendering and inverse rendering</h4><p>计算机图形学主要是假设我们有了这些3D内容，即形状、材质和光照，我们如何设计更高效和高质量的渲染操作来生成图片。</p>
+<p>从计算机视觉的角度来说的话，我们给定了一堆图片，可以是从真实世界中拍摄的图片，也可以是渲染出来的图片，通过反渲染的操作去生成这些3D内容。</p>
+<p>下文主要讨论的是Inverse Rendering技术。</p>
+<p><img src="/images/nerf-notes-3/image-20220826145519227.png"></p>
+<h4 id="3-key-factors-in-inverse-rendering"><a href="#3-key-factors-in-inverse-rendering" class="headerlink" title="3 key factors in inverse rendering"></a>3 key factors in inverse rendering</h4><h5 id="What-shape-representations-to-use"><a href="#What-shape-representations-to-use" class="headerlink" title="What shape representations to use?"></a>What shape representations to use?</h5><p>这部分可以参考<a href="https://immortalqx.github.io/2022/08/17/geometry-notes-1/">几何的隐式表示与显示表示</a>。</p>
+<p>在Inverse  Rendering中，非常关键的就是选择合适的形状表征方式，不同的方式有不同的优化特点，会影响我们反渲染的难度。</p>
+<p><img src="/images/nerf-notes-3/image-20220826150712723.png"></p>
+<h5 id="What-appearance-representations-to-use"><a href="#What-appearance-representations-to-use" class="headerlink" title="What appearance representations to use?"></a>What appearance representations to use?</h5><p>第一种方法，上面的材质纹理贴图是把3D的形状展开成2D的平面，在每个图片上存储对应3D点的性质，比如世界地图就是2D平面上表示了3D的地球；下面的环境光可以用下面这样的全景图来记录。根据材质纹理贴图和环境光就可以渲染</p>
+<p>第二种方法叫做Radiance field（辐射场），早期的时候叫做surface light field（2000年的文章）。 他的定义比较简单，物体中的每个点，从不同的角度看会有不同的内容（颜色）。</p>
+<p>两种方法的对比：</p>
+<ul>
+<li>左边这种方法将材料和光照分开了，而右边没有给材料和光照分开处理。</li>
+<li>左边的方法是非常理想的，很容易编辑材质或者更换光照，但同时又是非常难解决的。</li>
+<li>右边这种方法非常简单，但是很难去编辑，很难把物体放到新的环境去观察它的外观，因为新的环境光照会变化很多，导致物体的外观也变化了。</li>
+</ul>
+<p><img src="/images/nerf-notes-3/image-20220826151123260.png"></p>
+<h5 id="What-rendering-operator-to-use"><a href="#What-rendering-operator-to-use" class="headerlink" title="What rendering operator to use?"></a>What rendering operator to use?</h5><p><img src="/images/nerf-notes-3/image-20220826195207170.png"></p>
+<h3 id="Why-NeRF-is-a-big-thing"><a href="#Why-NeRF-is-a-big-thing" class="headerlink" title="Why NeRF is a big thing"></a>Why NeRF is a big thing</h3><h4 id="Break-NeRF-into-3-components"><a href="#Break-NeRF-into-3-components" class="headerlink" title="Break NeRF into 3 components"></a>Break NeRF into 3 components</h4><p>Shape：NeRF使用Soft opacity field表示形状，这种方式非常soft，类似于把物体表示成一种雾。</p>
+<p>Appearance：NeRF使用Radiance field表示。</p>
+<p>Randering：NeRF渲染的过程中，会在同一条ray上sample很多点，再把这些点结合起来，得到最后这条ray的颜色。（讲座的录屏里面有视频介绍）</p>
+<p><img src="/images/nerf-notes-3/image-20220826201154910.png"></p>
+<p><img src="/images/nerf-notes-3/image-20220826202739889.png"></p>
+<h4 id="Take-home-messages-from-NeRF"><a href="#Take-home-messages-from-NeRF" class="headerlink" title="Take-home messages from NeRF"></a>Take-home messages from NeRF</h4><h5 id="soft-shape"><a href="#soft-shape" class="headerlink" title="soft shape"></a>soft shape</h5><p>NeRF初始化的时候，类似于虚空的状态，什么也没有，然后在优化的过程中，image loss会在需要的位置生成需要的三维模型。</p>
+<p><img src="/images/nerf-notes-3/image-20220826224752952.png"></p>
+<p>与hard geometry相比较：</p>
+<ul>
+<li>不需要object segmentation mask，不会面临genus的问题。对于hard geometry，如果initial shape是一个球，没有object segmentation mask的话，需要把它变成圆环是一个非常困难的操作。</li>
+<li>没有boundary discontinuity，容易做differentiable rendering。</li>
+<li>渲染的代价很大，比如之前一条ray的颜色是一条ray上很多点的颜色结合起来的，而hard geometry里面只需要找到相机的ray与表面的交点即可渲染。</li>
+<li>对于soft shape，目前还没有非常好的工具去编辑它。</li>
+</ul>
+<p><img src="/images/nerf-notes-3/image-20220826224820202.png"></p>
+<p>soft shape相关的新工作：</p>
+<p><img src="/images/nerf-notes-3/image-20220826230027190.png"></p>
+<h5 id="Fourier-features-fixes-the-spectral-bias-of-MLPs"><a href="#Fourier-features-fixes-the-spectral-bias-of-MLPs" class="headerlink" title="Fourier features fixes the spectral bias of MLPs"></a>Fourier features fixes the spectral bias of MLPs</h5><blockquote>
+<p>这里讲座讲的东西没太听懂，有几个英文单词没听过，，，</p>
+<p>不过这个部分NeRF论文里面讲了，就是通过高维变换让MLP可以学习高频函数</p>
+</blockquote>
+<p><img src="/images/nerf-notes-3/image-20220826230343475.png"></p>
+<h5 id="neural-fields-for-inverse-rendering"><a href="#neural-fields-for-inverse-rendering" class="headerlink" title="neural fields for inverse rendering"></a>neural fields for inverse rendering</h5><ul>
+<li><p>Compact：neural fields指的是用神经网络表示信号，这种表征方式特别袖珍。比如每隔NeRF的内容只有10MB</p>
+</li>
+<li><p>Continuous：这种表示方式他的场景没有被discretized，因为它是连续的，可以表示更加高质量的信号</p>
+</li>
+<li><p>Flexible and easy for optimization：这个神经网络本身有一些非常平滑的表示方式，所以很好优化。</p>
+</li>
+</ul>
+<p><img src="/images/nerf-notes-3/image-20220826230843872.png"></p>
+<h2 id="NeRF"><a href="#NeRF" class="headerlink" title="NeRF++"></a>NeRF++</h2><blockquote>
+<p>从这里开始介绍自己的工作了，NeRF++扩展了NeRF到360 capture of unbounded scenes，解决的是NeRF只能够对没有背景的物体进行建模的问题，实现了既能够重建前景，也能够重建背景。</p>
+</blockquote>
+<h3 id="5-Capture-scenarios"><a href="#5-Capture-scenarios" class="headerlink" title="5 Capture scenarios"></a>5 Capture scenarios</h3><ul>
+<li>360 Inward-facing：物体在中间，相机绕着物体拍。对于NeRF，这种情况没有背景，背景是白色的，但这种情况相对于真实情况是很困难的。</li>
+<li>Forward-facing：相机在一个很小的范围内运动，相机基本朝着一个方向，NeRF很擅长这种场景。</li>
+<li>360 Outward-facing：类似于拍摄全景图。</li>
+<li>Unconstrained 360 Outward-facing：类似于360 Outward-facing，但分布更加不规则</li>
+<li>360 capture of unbounded scenes：360 Inward-facing与360 Outward-facing的结合，更贴合实际的情况，去拍摄一个实际的物体，既能够拍摄到处于中央的物体，也会拍摄到背景图。</li>
+</ul>
+<p><img src="/images/nerf-notes-3/image-20220826235634923.png"></p>
+<h3 id="Core-idea"><a href="#Core-idea" class="headerlink" title="Core idea"></a>Core idea</h3><h4 id="Separate-foreground-background"><a href="#Separate-foreground-background" class="headerlink" title="Separate foreground/background"></a>Separate foreground/background</h4><p>NeRF有一种很好的compositional性质，它的一条ray上面sample了很多的点最后再把这些点结合起来得到ray的颜色，这些点在结合的过程中就可以被分成前景和背景。</p>
+<p><img src="/images/nerf-notes-3/image-20220827102747393.png"></p>
+<h4 id="Symmetry-between-360-inward-facing-and-360-outward-facing-captures"><a href="#Symmetry-between-360-inward-facing-and-360-outward-facing-captures" class="headerlink" title="Symmetry between 360 inward-facing and 360 outward-facing captures"></a>Symmetry between 360 inward-facing and 360 outward-facing captures</h4><p>上面还没有解决resolution问题，因为背景很大，ray可能会延申到很远。</p>
+<p>可以画一个球，把场景包围起来，也可以画一个球把相机包围起来，如下图所示。从这里可以看出360 inward-facing 和 360 outward-facing是有对称关系的。</p>
+<p><img src="/images/nerf-notes-3/image-20220827103700850.png"></p>
+<p>可以通过映射的方式，把outward-facing capture这个非常大的场景map成一个Bounded unit cube。</p>
+<p>下面这个球里面，离中心越远的地方，在cube中就更密，而距离中心更近的地方，在cube中更稀疏。</p>
+<p><img src="/images/nerf-notes-3/image-20220827104111339.png"></p>
+<p>如下图所示，对于前景，它的空间没有受到任何的挤压，而对于外面的背景，通过上面的Inverted sphere parametrization方式，映射到了Bounded unit cube里面，空间会受到挤压。</p>
+<p>这样，Foreground和Background都定义在一个unit cube中，就可以用普通的NeRF去model它了。（NeRF就是compositional的，很容易得到结果）</p>
+<p><img src="/images/nerf-notes-3/image-20220827104848368.png"></p>
+<h3 id="NeRF-vs-NeRF"><a href="#NeRF-vs-NeRF" class="headerlink" title="NeRF++ vs NeRF"></a>NeRF++ vs NeRF</h3><ul>
+<li>NeRF faces resolution issue for 360 captures of unbounded scenes</li>
+<li>NeRF++ separates foreground/background modelling, as NeRF is compositional</li>
+<li>NeRF++ uses inverted sphere parametrization to establish symmetry between 360 inward-facing and 360 outward-facing captures </li>
+</ul>
+<h2 id="Future-works"><a href="#Future-works" class="headerlink" title="Future works"></a>Future works</h2><p><img src="/images/nerf-notes-3/image-20220827113930120.png"></p>
+<h2 id="Questions"><a href="#Questions" class="headerlink" title="Questions"></a>Questions</h2><p><strong>Q：三维重建与反渲染的关系？</strong></p>
+<p><strong>A：</strong>三维重建广义上也可以说是反渲染，他可以说是反渲染的特例。三维重建更注重shape，没有特别关注Appearance的部分。</p>
+<p><strong>Q：如何理解辐射场？</strong></p>
+<p><strong>A：</strong>TODO</p>
+<p><strong>Q：为什么NeRF只用没有空间信息的MLP？</strong></p>
+<p><strong>A：</strong>TODO</p>
+</article></div></main><script src="/homepage/js/layout-init.js"></script><div class="nav-wrap"><div class="nav"><button class="site-nav"><div class="navicon"></div></button><ul class="nav_items"><li class="nav_item"><a class="nav-page" href="/homepage/"> About Me</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#News"> News</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Projects"> Projects</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Educations"> Educations</a></li><li class="nav_item"><a class="nav-page" href="/"> Blog</a></li></ul></div><div class="cd-top"><i class="fa fa-arrow-up" aria-hidden="true"></i></div></div><script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jquery-pjax@latest/jquery.pjax.min.js"></script><script src="/homepage/js/main.js"></script></body></html>

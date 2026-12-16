@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="EN"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><title>Quanxiang's Homepage</title><meta name="author" content="Quanxiang Liu"><link rel="shortcut icon" href="/homepage/img/favicon.png"><link rel="stylesheet" href="/homepage/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all.min.css"><link rel="stylesheet" href="/homepage/css/liquid-glass.css"><script defer src="/homepage/js/liquid-glass.js"></script><meta name="generator" content="Hexo 5.4.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/homepage/atom.xml" title="Quanxiang's Homepage" type="application/atom+xml">
+</head><body><header id="page_header"><div class="header_wrap lg-glass"><div id="blog_name"><a class="blog_title" id="site-name" href="/homepage/">Quanxiang's Homepage</a></div><button class="menus_icon"><div class="navicon"></div></button><ul class="menus_items"><li class="menus_item"><a class="site-page" href="/homepage/"> About Me</a></li><li class="menus_item"><a class="site-page" href="/homepage/#News"> News</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Projects"> Projects</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Educations"> Educations</a></li><li class="menus_item"><a class="site-page" href="/"> Blog</a></li></ul></div></header><main id="page_main"><div class="side-card sticky lg-glass"><div class="card-wrap" itemscope itemtype="http://schema.org/Person"><div class="author-avatar"><img class="avatar-img" src="/homepage/img/avatar_.jpg" onerror="this.onerror=null;this.src='/homepage/img/profile.jpg'" alt="avatar"></div><div class="author-discrip"><h3>Quanxiang Liu</h3><p class="author-bio">PhD student at PolyU.</p></div><div class="author-links"><button class="btn m-social-links">Links</button><ul class="social-icons"><li><a class="social-icon" href="/homepage/img/qq_qrcode.jpg" target="_blank"><i class="fab fa-qq" aria-hidden="true"></i></a></li><li><a class="social-icon" href="/homepage/img/wechat_qrcode.jpg" target="_blank"><i class="fab fa-weixin" aria-hidden="true"></i></a></li><li><a class="social-icon" href="https://github.com/Immortalqx" target="_blank"><i class="fab fa-github" aria-hidden="true"></i></a></li><li><a class="social-icon" href="mailto:immortalqx@gmail.com" target="_blank"><i class="fas fa-envelope" aria-hidden="true"></i></a></li></ul></div><a class="cv-links" href="/homepage/attaches/CV.pdf" target="_blank"><i class="fas fa-file-pdf" aria-hidden="true"><span>CV</span></i></a></div></div><div class="page" itemscope itemtype="http://schema.org/CreativeWork"><h2 class="page-title">CS231A Lecture 3：Camera Calibration</h2><article><h1 id="CS231A-Lecture-3：Camera-Calibration"><a href="#CS231A-Lecture-3：Camera-Calibration" class="headerlink" title="CS231A Lecture 3：Camera Calibration"></a>CS231A Lecture 3：Camera Calibration</h1><blockquote>
+<p>Reading: </p>
+<p>[FP] Chapter 1 “Geometric Camera Calibration”</p>
+<p>[HZ] Chapter 7 “Computation of Camera Matrix P”</p>
+</blockquote>
+<h2 id="Internal-and-External-parameters"><a href="#Internal-and-External-parameters" class="headerlink" title="Internal and External parameters"></a>Internal and External parameters</h2><img src="/images/cs231a-lecture3/image-20221012202055469.png" style="zoom:67%;">
+
+<h2 id="Calibration-Problem"><a href="#Calibration-Problem" class="headerlink" title="Calibration Problem"></a>Calibration Problem</h2><h3 id="Goal"><a href="#Goal" class="headerlink" title="Goal"></a>Goal</h3><p>Estimate intrinsic and extrinsic parameters from 1 or multiple images</p>
+<h3 id="Mathematical-Expression"><a href="#Mathematical-Expression" class="headerlink" title="Mathematical Expression"></a>Mathematical Expression</h3><img src="/images/cs231a-lecture3/image-20221012203045100.png" style="zoom:67%;">
+
+<h3 id="How-many-correspondences-do-we-need"><a href="#How-many-correspondences-do-we-need" class="headerlink" title="How many correspondences do we need?"></a>How many correspondences do we need?</h3><ul>
+<li><p>M has 11 unknowns</p>
+</li>
+<li><p>We need 11 equations</p>
+</li>
+<li><p>6 correspondences would do it</p>
+<p>In practice, using more than 6 correspondences enables more robust results</p>
+</li>
+</ul>
+<h3 id="How-to-list-equations"><a href="#How-to-list-equations" class="headerlink" title="How to list equations?"></a>How to list equations?</h3><img src="/images/cs231a-lecture3/image-20221012204246691.png" style="zoom:67%;">
+
+<img src="/images/cs231a-lecture3/image-20221012204259709.png" style="zoom:67%;">
+
+<img src="/images/cs231a-lecture3/image-20221012204424235.png" style="zoom:67%;">
+
+<img src="/images/cs231a-lecture3/image-20221012204530383.png" style="zoom:67%;">
+
+<h2 id="Homogeneous-M-x-N-Linear-Systems"><a href="#Homogeneous-M-x-N-Linear-Systems" class="headerlink" title="Homogeneous M x N Linear Systems"></a>Homogeneous M x N Linear Systems</h2><img src="/images/cs231a-lecture3/image-20221012204646720.png" style="zoom:80%;">
+
+<h2 id="Solve-calibration-problem-via-SVD-decomposition"><a href="#Solve-calibration-problem-via-SVD-decomposition" class="headerlink" title="Solve calibration problem via SVD decomposition"></a>Solve calibration problem via SVD decomposition</h2><h3 id="Calibration-Problem-1"><a href="#Calibration-Problem-1" class="headerlink" title="Calibration Problem"></a>Calibration Problem</h3><img src="/images/cs231a-lecture3/image-20221012210709319.png" style="zoom: 67%;">
+
+<h3 id="Extracting-camera-parameters"><a href="#Extracting-camera-parameters" class="headerlink" title="Extracting camera parameters"></a>Extracting camera parameters</h3><img src="/images/cs231a-lecture3/image-20221014100728333.png" style="zoom:67%;">
+
+<img src="/images/cs231a-lecture3/image-20221014100740977.png" style="zoom:67%;">
+
+<img src="/images/cs231a-lecture3/image-20221014100751444.png" style="zoom:67%;">
+
+<h3 id="Degenerate-cases"><a href="#Degenerate-cases" class="headerlink" title="Degenerate cases"></a>Degenerate cases</h3><img src="/images/cs231a-lecture3/image-20221014100820747.png" style="zoom:67%;">
+
+<h3 id="Question"><a href="#Question" class="headerlink" title="Question"></a>Question</h3><p><strong>Q：为什么标定相机使用的点不能够在同一个平面或者两个二次曲面的相交曲线上？</strong></p>
+<p><strong>A：</strong>TODO</p>
+<p><strong>Q：常用的棋盘格标定法，使用的点应该是在同一个平面上的？它如何解决这个问题？</strong></p>
+<p><strong>A：</strong>TODO</p>
+<h2 id="Camera-calibration-with-radial-distortion"><a href="#Camera-calibration-with-radial-distortion" class="headerlink" title="Camera calibration with radial distortion"></a>Camera calibration with radial distortion</h2><h3 id="Review-radial-distortion"><a href="#Review-radial-distortion" class="headerlink" title="Review radial distortion"></a>Review radial distortion</h3><img src="/images/cs231a-lecture3/image-20221014104001784.png" style="zoom:67%;">
+
+<h3 id="Calibration-Problem-2"><a href="#Calibration-Problem-2" class="headerlink" title="Calibration Problem"></a>Calibration Problem</h3><p>根据上一篇博客提到的径向畸变公式，给出下面的方程。</p>
+<img src="/images/cs231a-lecture3/image-20221014104752131.png" style="zoom:67%;">
+
+<img src="/images/cs231a-lecture3/image-20221014104818934.png" style="zoom:67%;">
+
+<h3 id="General-Calibration-Problem"><a href="#General-Calibration-Problem" class="headerlink" title="General Calibration Problem"></a>General Calibration Problem</h3><img src="/images/cs231a-lecture3/image-20221014105054200.png" style="zoom:67%;">
+
+<img src="/images/cs231a-lecture3/image-20221014105109014.png" style="zoom:67%;">
+
+<img src="/images/cs231a-lecture3/image-20221014105124962.png" style="zoom:67%;">
+
+<h3 id="Estimate-m1-and-m2-and-ignore-the-radial-distortion"><a href="#Estimate-m1-and-m2-and-ignore-the-radial-distortion" class="headerlink" title="Estimate m1 and m2 and ignore the radial distortion"></a>Estimate m1 and m2 and ignore the radial distortion</h3><img src="/images/cs231a-lecture3/image-20221014110141419.png" style="zoom:67%;">
+
+<img src="/images/cs231a-lecture3/image-20221014110231133.png" style="zoom:67%;">
+
+<img src="/images/cs231a-lecture3/image-20221014110243031.png" style="zoom:67%;">
+
+<h3 id="Question-1"><a href="#Question-1" class="headerlink" title="Question"></a>Question</h3><p><strong>Q：本课程只提到了在考虑径向畸变的情况下进行相机标定，如果把切向畸变也考虑进来，整个过程是什么样的？</strong></p>
+<p><strong>A：</strong>TODO</p>
+</article></div></main><script src="/homepage/js/layout-init.js"></script><div class="nav-wrap"><div class="nav"><button class="site-nav"><div class="navicon"></div></button><ul class="nav_items"><li class="nav_item"><a class="nav-page" href="/homepage/"> About Me</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#News"> News</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Projects"> Projects</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Educations"> Educations</a></li><li class="nav_item"><a class="nav-page" href="/"> Blog</a></li></ul></div><div class="cd-top"><i class="fa fa-arrow-up" aria-hidden="true"></i></div></div><script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jquery-pjax@latest/jquery.pjax.min.js"></script><script src="/homepage/js/main.js"></script></body></html>

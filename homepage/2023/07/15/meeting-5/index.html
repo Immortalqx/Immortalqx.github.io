@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="EN"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><title>Quanxiang's Homepage</title><meta name="author" content="Quanxiang Liu"><link rel="shortcut icon" href="/homepage/img/favicon.png"><link rel="stylesheet" href="/homepage/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all.min.css"><link rel="stylesheet" href="/homepage/css/liquid-glass.css"><script defer src="/homepage/js/liquid-glass.js"></script><meta name="generator" content="Hexo 5.4.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/homepage/atom.xml" title="Quanxiang's Homepage" type="application/atom+xml">
+</head><body><header id="page_header"><div class="header_wrap lg-glass"><div id="blog_name"><a class="blog_title" id="site-name" href="/homepage/">Quanxiang's Homepage</a></div><button class="menus_icon"><div class="navicon"></div></button><ul class="menus_items"><li class="menus_item"><a class="site-page" href="/homepage/"> About Me</a></li><li class="menus_item"><a class="site-page" href="/homepage/#News"> News</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Projects"> Projects</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Educations"> Educations</a></li><li class="menus_item"><a class="site-page" href="/"> Blog</a></li></ul></div></header><main id="page_main"><div class="side-card sticky lg-glass"><div class="card-wrap" itemscope itemtype="http://schema.org/Person"><div class="author-avatar"><img class="avatar-img" src="/homepage/img/avatar_.jpg" onerror="this.onerror=null;this.src='/homepage/img/profile.jpg'" alt="avatar"></div><div class="author-discrip"><h3>Quanxiang Liu</h3><p class="author-bio">PhD student at PolyU.</p></div><div class="author-links"><button class="btn m-social-links">Links</button><ul class="social-icons"><li><a class="social-icon" href="/homepage/img/qq_qrcode.jpg" target="_blank"><i class="fab fa-qq" aria-hidden="true"></i></a></li><li><a class="social-icon" href="/homepage/img/wechat_qrcode.jpg" target="_blank"><i class="fab fa-weixin" aria-hidden="true"></i></a></li><li><a class="social-icon" href="https://github.com/Immortalqx" target="_blank"><i class="fab fa-github" aria-hidden="true"></i></a></li><li><a class="social-icon" href="mailto:immortalqx@gmail.com" target="_blank"><i class="fas fa-envelope" aria-hidden="true"></i></a></li></ul></div><a class="cv-links" href="/homepage/attaches/CV.pdf" target="_blank"><i class="fas fa-file-pdf" aria-hidden="true"><span>CV</span></i></a></div></div><div class="page" itemscope itemtype="http://schema.org/CreativeWork"><h2 class="page-title">Neural Implicit Representations in SLAM</h2><article><h1 id="Neural-Implicit-Representations-in-SLAM"><a href="#Neural-Implicit-Representations-in-SLAM" class="headerlink" title="Neural Implicit Representations in SLAM"></a>Neural Implicit Representations in SLAM</h1><blockquote>
+<p>神经隐式表征在SLAM中的应用探索</p>
+<p>讲座链接：<a target="_blank" rel="noopener" href="https://www.shenlanxueyuan.com/open/course/194">https://www.shenlanxueyuan.com/open/course/194</a></p>
+</blockquote>
+<h2 id="背景和基础知识介绍"><a href="#背景和基础知识介绍" class="headerlink" title="背景和基础知识介绍"></a>背景和基础知识介绍</h2><h3 id="经典场景表征"><a href="#经典场景表征" class="headerlink" title="经典场景表征"></a>经典场景表征</h3><img src="/images/meeting-5/image-20230715155411762.png" style="zoom:67%;">
+
+<p><strong>点云：</strong>简单直观，但缺少点之间的拓扑关系。</p>
+<p><strong>体素：</strong>很适合用卷积神经网络处理，但是复杂度很高，为N的3次方。</p>
+<p><strong>网格：</strong>存起来很简单，有拓扑信息，但不适合实时在线的编辑，在SLAM中很少有用网格这种数据结构。</p>
+<p><strong>SDF：</strong>隐式表征。</p>
+<h3 id="神经隐式表征的早期工作"><a href="#神经隐式表征的早期工作" class="headerlink" title="神经隐式表征的早期工作"></a>神经隐式表征的早期工作</h3><h4 id="DeepSDF"><a href="#DeepSDF" class="headerlink" title="DeepSDF"></a>DeepSDF</h4><img src="/images/meeting-5/image-20230715160423239.png" style="zoom:67%;">
+
+<p><strong>核心思想：</strong>直接用一个神经网络表示一个场景或者物体的SDF，输入坐标xyz，输出SDF的数值。</p>
+<p><strong>缺点：</strong>必须从三维的数据中训练，而NeRF可以从2D的观测数据中训练。当时的人们更关注给很好的三维数据，然后从中学习场景的表征，之后用于生成方面的工作。</p>
+<p>DeepSDF很适合做物体级别的重建。为了用一个MLP表示很多类型的物体，DeepSDF提出了auto-decoder的方法。</p>
+<h4 id="Neural-Radiance-Field-NeRF"><a href="#Neural-Radiance-Field-NeRF" class="headerlink" title="Neural Radiance Field(NeRF)"></a>Neural Radiance Field(NeRF)</h4><img src="/images/meeting-5/image-20230715161043828.png" style="zoom:67%;">
+
+<img src="/images/meeting-5/image-20230715161248791.png" style="zoom:67%;">
+
+<h2 id="基于NeRF的RGB-D-SLAM"><a href="#基于NeRF的RGB-D-SLAM" class="headerlink" title="基于NeRF的RGB-D SLAM"></a>基于NeRF的RGB-D SLAM</h2><h3 id="iMAP"><a href="#iMAP" class="headerlink" title="iMAP"></a>iMAP</h3><h4 id="Contributions"><a href="#Contributions" class="headerlink" title="Contributions"></a>Contributions</h4><img src="/images/meeting-5/image-20230715161737290.png" style="zoom:67%;">
+
+<p>从SLAM的角度来说，iMAP提出了一种新的范式，它直接用神经隐式表征来表示场景，把建图的过程定义为一个优化的问题，通过优化场景表征，使其最符合系统的2D观测，即图像和深度。</p>
+<p>从NeRF的角度来说，iMAP第一次用增量式、在线的方法来训练NeRF。增量式的训练会遇到一些问题，特别是遗忘的问题，iMAP从关键帧选取和active sampling来尝试缓解这个问题。</p>
+<h4 id="Volume-Rendering-Pipeline"><a href="#Volume-Rendering-Pipeline" class="headerlink" title="Volume Rendering Pipeline"></a>Volume Rendering Pipeline</h4><img src="/images/meeting-5/image-20230715162309104.png" style="zoom:67%;">
+
+<h4 id="Tracking-and-Mapping-Losses"><a href="#Tracking-and-Mapping-Losses" class="headerlink" title="Tracking and Mapping Losses"></a>Tracking and Mapping Losses</h4><img src="/images/meeting-5/image-20230715162356818.png" style="zoom:67%;">
+
+<h4 id="System-Overview"><a href="#System-Overview" class="headerlink" title="System Overview"></a>System Overview</h4><img src="/images/meeting-5/image-20230715162414261.png" style="zoom:67%;">
+
+<h4 id="KeyFrame-Selection"><a href="#KeyFrame-Selection" class="headerlink" title="KeyFrame Selection"></a>KeyFrame Selection</h4><img src="/images/meeting-5/image-20230715162553506.png" style="zoom:67%;">
+
+<h4 id="Image-Active-Sampling"><a href="#Image-Active-Sampling" class="headerlink" title="Image Active Sampling"></a>Image Active Sampling</h4><img src="/images/meeting-5/image-20230715162609710.png" style="zoom:67%;">
+
+<p>从重投影误差大的地方来选取，使得场景在优化的时候更关注它不能够很好解释的部分，可以缓解遗忘的问题。  </p>
+<h3 id="NICE-SLAM"><a href="#NICE-SLAM" class="headerlink" title="NICE-SLAM"></a>NICE-SLAM</h3><h4 id="Contributions-1"><a href="#Contributions-1" class="headerlink" title="Contributions"></a>Contributions</h4><img src="/images/meeting-5/image-20230715165501941.png" style="zoom: 67%;">
+
+<h4 id="tiny-MLPs"><a href="#tiny-MLPs" class="headerlink" title="tiny MLPs"></a>tiny MLPs</h4><p><img src="/images/meeting-5/image-20230715170209338.png"></p>
+<h4 id="Scene-Representation"><a href="#Scene-Representation" class="headerlink" title="Scene Representation"></a>Scene Representation</h4><p><img src="/images/meeting-5/image-20230715170316451.png"></p>
+<img src="/images/meeting-5/image-20230715170429824.png" style="zoom: 67%;">
+
+<h3 id="Co-SLAM"><a href="#Co-SLAM" class="headerlink" title="Co-SLAM"></a>Co-SLAM</h3><h4 id="Motivation"><a href="#Motivation" class="headerlink" title="Motivation"></a>Motivation</h4><p><img src="/images/meeting-5/image-20230715170737316.png"></p>
+<p><img src="/images/meeting-5/image-20230715170915010.png"></p>
+<h4 id="System-Overview-1"><a href="#System-Overview-1" class="headerlink" title="System Overview"></a>System Overview</h4><p><img src="/images/meeting-5/image-20230715171425426.png"></p>
+<img src="/images/meeting-5/image-20230715171958318.png" style="zoom: 67%;">
+
+<h4 id="Volume-Rendering-and-Loss"><a href="#Volume-Rendering-and-Loss" class="headerlink" title="Volume Rendering and Loss"></a>Volume Rendering and Loss</h4><p><img src="/images/meeting-5/image-20230715171553825.png"></p>
+</article></div></main><script src="/homepage/js/layout-init.js"></script><div class="nav-wrap"><div class="nav"><button class="site-nav"><div class="navicon"></div></button><ul class="nav_items"><li class="nav_item"><a class="nav-page" href="/homepage/"> About Me</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#News"> News</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Projects"> Projects</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Educations"> Educations</a></li><li class="nav_item"><a class="nav-page" href="/"> Blog</a></li></ul></div><div class="cd-top"><i class="fa fa-arrow-up" aria-hidden="true"></i></div></div><script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jquery-pjax@latest/jquery.pjax.min.js"></script><script src="/homepage/js/main.js"></script></body></html>

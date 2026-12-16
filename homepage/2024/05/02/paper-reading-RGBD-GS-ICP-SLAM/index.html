@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="EN"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><title>Quanxiang's Homepage</title><meta name="author" content="Quanxiang Liu"><link rel="shortcut icon" href="/homepage/img/favicon.png"><link rel="stylesheet" href="/homepage/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all.min.css"><link rel="stylesheet" href="/homepage/css/liquid-glass.css"><script defer src="/homepage/js/liquid-glass.js"></script><meta name="generator" content="Hexo 5.4.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/homepage/atom.xml" title="Quanxiang's Homepage" type="application/atom+xml">
+</head><body><header id="page_header"><div class="header_wrap lg-glass"><div id="blog_name"><a class="blog_title" id="site-name" href="/homepage/">Quanxiang's Homepage</a></div><button class="menus_icon"><div class="navicon"></div></button><ul class="menus_items"><li class="menus_item"><a class="site-page" href="/homepage/"> About Me</a></li><li class="menus_item"><a class="site-page" href="/homepage/#News"> News</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Projects"> Projects</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Educations"> Educations</a></li><li class="menus_item"><a class="site-page" href="/"> Blog</a></li></ul></div></header><main id="page_main"><div class="side-card sticky lg-glass"><div class="card-wrap" itemscope itemtype="http://schema.org/Person"><div class="author-avatar"><img class="avatar-img" src="/homepage/img/avatar_.jpg" onerror="this.onerror=null;this.src='/homepage/img/profile.jpg'" alt="avatar"></div><div class="author-discrip"><h3>Quanxiang Liu</h3><p class="author-bio">PhD student at PolyU.</p></div><div class="author-links"><button class="btn m-social-links">Links</button><ul class="social-icons"><li><a class="social-icon" href="/homepage/img/qq_qrcode.jpg" target="_blank"><i class="fab fa-qq" aria-hidden="true"></i></a></li><li><a class="social-icon" href="/homepage/img/wechat_qrcode.jpg" target="_blank"><i class="fab fa-weixin" aria-hidden="true"></i></a></li><li><a class="social-icon" href="https://github.com/Immortalqx" target="_blank"><i class="fab fa-github" aria-hidden="true"></i></a></li><li><a class="social-icon" href="mailto:immortalqx@gmail.com" target="_blank"><i class="fas fa-envelope" aria-hidden="true"></i></a></li></ul></div><a class="cv-links" href="/homepage/attaches/CV.pdf" target="_blank"><i class="fas fa-file-pdf" aria-hidden="true"><span>CV</span></i></a></div></div><div class="page" itemscope itemtype="http://schema.org/CreativeWork"><h2 class="page-title">论文阅读《RGBD GS-ICP SLAM》</h2><article><h1 id="论文阅读《RGBD-GS-ICP-SLAM》"><a href="#论文阅读《RGBD-GS-ICP-SLAM》" class="headerlink" title="论文阅读《RGBD GS-ICP SLAM》"></a>论文阅读《RGBD GS-ICP SLAM》</h1><blockquote>
+<p>从这篇论文的Fig. 1其实可以看出来，Gaussian Splatting SLAM虽然FPS较低，但是PSNR还是很高的。</p>
+</blockquote>
+<h2 id="关键问题"><a href="#关键问题" class="headerlink" title="关键问题"></a>关键问题</h2><ul>
+<li><p>尽管基于3dgs的SLAM方法利用了高速渲染的优势，但它们未能解决根本问题:<strong>无法直接利用3D显式表示和通过2D图像渲染间接跟踪3D空间。</strong></p>
+<blockquote>
+<p>Although 3DGS-based SLAM methods take advantages of the high-speed rendering, they fail to address the fundamental issue: the inability to directly utilize 3D explicit representations and the indirect tracking of 3D space through 2D image rendering.</p>
+</blockquote>
+</li>
+<li><p>尽管解耦方法通过分离映射和跟踪过程在跟踪方面表现出更好的性能，但它们<strong>需要额外的计算资源用于独立阶段。此外，这些方法需要在三维空间中存储特征，与三维GS地图无关。</strong></p>
+<blockquote>
+<p>Although decoupled methods exhibit better performances in tracking by separating mapping and tracking processes, they require additional computational resources for the independent stages. Moreover, these methods need to store features in 3D space, unrelated to the 3D GS map.</p>
+</blockquote>
+</li>
+<li><p>==<strong>G-ICP的方法允许Gaussian这样的表示方法直接用于跟踪。</strong>==</p>
+<blockquote>
+<p>There exists a method that allows Gaussian, an explicit representation, to be directly used for tracking. The well-known Generalized Iterative Closest Point (G-ICP) [17,33] from the 3D scan matching family is simple yet efficient for fast tracking of 3D point clouds. During preprocessing, it only requires computing Gaussians for the current frame and the map. Given that the map in 3DGS utilizes Gaussians as an explicit representation in 3D space, using G-ICP for tracking allows for the direct utilization of the 3DGS map without the need for post-processing. Furthermore, the Gaussians of the current frame computed during tracking with G-ICP can also be directly utilized as an explicit representation in the 3DGS map, without additional computations.</p>
+</blockquote>
+</li>
+</ul>
+<h2 id="Contributions"><a href="#Contributions" class="headerlink" title="Contributions"></a>Contributions</h2><ul>
+<li>结合G-ICP和3DGS的SLAM系统</li>
+<li>通过使用G-ICP进行跟踪，积极利用3D信息，减少了跟踪需要的时间</li>
+<li>通过尺度对齐技术共享了G-ICP和3DGS的协方差，降低了计算成本，并且促进了3DGS的快速收敛。</li>
+</ul>
+<h2 id="System-Overview"><a href="#System-Overview" class="headerlink" title="System Overview"></a>System Overview</h2><p><img src="/images/paper-reading-RGBD-GS-ICP-SLAM/image-20240504162019382.png"></p>
+<blockquote>
+<p>不是很理解下面这段话，我觉得GS中3D点的数量应该是有必要调整的，我在运行这篇工作源码的时候，其实能发现点的分布不是很均匀，帧多的地方点也多。。。</p>
+<p><img src="/images/paper-reading-RGBD-GS-ICP-SLAM/image-20240505112159783.png"></p>
+<p>不过论文后面又说，只有和现在地图不重叠的高斯函数才能被认定是目标高斯函数，从这里看就很合理。但是代码跑的结果确实存在不均匀的地方，还是再好好看看吧。</p>
+</blockquote>
+<h3 id="G-ICP-Tracking"><a href="#G-ICP-Tracking" class="headerlink" title="G-ICP Tracking"></a>G-ICP Tracking</h3><h4 id="Scale-Regularization"><a href="#Scale-Regularization" class="headerlink" title="Scale Regularization"></a>Scale Regularization</h4><blockquote>
+<p>为什么有这个步骤？RGB-D输入的尺度不应该就是固定的吗？</p>
+<p>这里说的尺度应该指的是高斯的大小。</p>
+</blockquote>
+<p>这里貌似是说原始的G-ICP算法是把高斯平面化了的，把每个高斯分布视为类平面的分布。</p>
+<p>然后本文在正则化的同时保留目标高斯函数的原始特征，做了一个椭圆正则化。</p>
+<h4 id="Keyframe-Selection"><a href="#Keyframe-Selection" class="headerlink" title="Keyframe Selection"></a>Keyframe Selection</h4><p>参考了ORB-SLAM和Vins-Mono实现了动态的关键帧选择方法。</p>
+<p>不过这里说分成了tracking keyframe和mapping keyframe。</p>
+<h3 id="GS-Mapping"><a href="#GS-Mapping" class="headerlink" title="GS Mapping"></a>GS Mapping</h3><h4 id="Scale-Aligning"><a href="#Scale-Aligning" class="headerlink" title="Scale Aligning"></a>Scale Aligning</h4><p>这里提到了传感器和场景的距离不同，就算是拿到了深度图，点云的间距也是不一样的，稀疏程度不同。这种情况会导致K近邻计算的协方差尺度也变大。因此论文做了一个尺度归一化的处理。</p>
+<h4 id="Additional-Keyframe-Selection-for-Mapping"><a href="#Additional-Keyframe-Selection-for-Mapping" class="headerlink" title="Additional Keyframe Selection for Mapping"></a>Additional Keyframe Selection for Mapping</h4><p>提到了跟踪期间增加关键帧数量容易导致累积误差。为了缓解这个问题，就实现了这个方法，添加mapping only keyframe。tracking继续从现有跟踪过程中的选定关键帧进行，而mapping利用原始关键帧和附加的仅映射关键帧。</p>
+<blockquote>
+<p>新的问题，tracking keyframe的作用是什么？？？或者说以往SLAM的关键帧的作用是什么？？？</p>
+<p>忘了。。。</p>
+</blockquote>
+<p><img src="/images/paper-reading-RGBD-GS-ICP-SLAM/image-20240505122210749.png"></p>
+<h4 id="Avoiding-Local-Minima-while-Mapping"><a href="#Avoiding-Local-Minima-while-Mapping" class="headerlink" title="Avoiding Local Minima while Mapping"></a>Avoiding Local Minima while Mapping</h4><p>这里提到了我也很认同的一个点，GS SLAM是实时运行的，通常是缺乏对场景的充分观察的。这种情况容易导致局部最优。</p>
+<p>不过本文的解决方案比较简单，就是每次迭代训练从关键帧中随机选一个进行学习。。。</p>
+<blockquote>
+<p>我觉得GS SLAM也存在稀疏视角重建的问题，这里可以好好探究一下怎么解决。</p>
+</blockquote>
+<h2 id="实验部分"><a href="#实验部分" class="headerlink" title="实验部分"></a>实验部分</h2><p><img src="/images/paper-reading-RGBD-GS-ICP-SLAM/image-20240505122956821.png"></p>
+<p>从这里倒是可以看出，本文的方法在SSIM上不是很好，Point-SLAM和GS-SLAM在这部分表现是非常好的。</p>
+<p><img src="/images/paper-reading-RGBD-GS-ICP-SLAM/image-20240505123102119.png"></p>
+<p>从这里，我有一个推测，因为TUM-RGBD的数据是存在噪声和运动模糊的，所以<strong>本文的方法在存在噪声和运动模糊的情况下，表现不好！！！</strong></p>
+<blockquote>
+<p>这里论文作者狡辩了一下，说“TUM数据集是用老式传感器捕获的，这会导致深度图像中的噪声和大量信息丢失。SplaTAM仅在深度损失明显的区域添加新的高斯函数来处理这些因素，而我们的方法利用了深度图像中的所有结构信息，专注于准确跟踪和快速系统，而不是处理这些因素。”</p>
+</blockquote>
+<p>最后论文总结了一下自己的局限性：该方法仅依赖于三维结构的深度，实现了快速的系统速度。然而，在现实环境中，由于RGB-D传感器固有的深度噪声，重建地图的质量受到限制。由于系统速度已经非常快，因此可以预期，在嘈杂的现实环境中，通过牺牲一点速度来补偿具有相对鲁棒RGB信息的嘈杂深度图像，可以实现稳健的性能。</p>
+</article></div></main><script src="/homepage/js/layout-init.js"></script><div class="nav-wrap"><div class="nav"><button class="site-nav"><div class="navicon"></div></button><ul class="nav_items"><li class="nav_item"><a class="nav-page" href="/homepage/"> About Me</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#News"> News</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Projects"> Projects</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Educations"> Educations</a></li><li class="nav_item"><a class="nav-page" href="/"> Blog</a></li></ul></div><div class="cd-top"><i class="fa fa-arrow-up" aria-hidden="true"></i></div></div><script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jquery-pjax@latest/jquery.pjax.min.js"></script><script src="/homepage/js/main.js"></script></body></html>

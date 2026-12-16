@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="EN"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><title>Quanxiang's Homepage</title><meta name="author" content="Quanxiang Liu"><link rel="shortcut icon" href="/homepage/img/favicon.png"><link rel="stylesheet" href="/homepage/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all.min.css"><link rel="stylesheet" href="/homepage/css/liquid-glass.css"><script defer src="/homepage/js/liquid-glass.js"></script><meta name="generator" content="Hexo 5.4.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/homepage/atom.xml" title="Quanxiang's Homepage" type="application/atom+xml">
+</head><body><header id="page_header"><div class="header_wrap lg-glass"><div id="blog_name"><a class="blog_title" id="site-name" href="/homepage/">Quanxiang's Homepage</a></div><button class="menus_icon"><div class="navicon"></div></button><ul class="menus_items"><li class="menus_item"><a class="site-page" href="/homepage/"> About Me</a></li><li class="menus_item"><a class="site-page" href="/homepage/#News"> News</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Projects"> Projects</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Educations"> Educations</a></li><li class="menus_item"><a class="site-page" href="/"> Blog</a></li></ul></div></header><main id="page_main"><div class="side-card sticky lg-glass"><div class="card-wrap" itemscope itemtype="http://schema.org/Person"><div class="author-avatar"><img class="avatar-img" src="/homepage/img/avatar_.jpg" onerror="this.onerror=null;this.src='/homepage/img/profile.jpg'" alt="avatar"></div><div class="author-discrip"><h3>Quanxiang Liu</h3><p class="author-bio">PhD student at PolyU.</p></div><div class="author-links"><button class="btn m-social-links">Links</button><ul class="social-icons"><li><a class="social-icon" href="/homepage/img/qq_qrcode.jpg" target="_blank"><i class="fab fa-qq" aria-hidden="true"></i></a></li><li><a class="social-icon" href="/homepage/img/wechat_qrcode.jpg" target="_blank"><i class="fab fa-weixin" aria-hidden="true"></i></a></li><li><a class="social-icon" href="https://github.com/Immortalqx" target="_blank"><i class="fab fa-github" aria-hidden="true"></i></a></li><li><a class="social-icon" href="mailto:immortalqx@gmail.com" target="_blank"><i class="fas fa-envelope" aria-hidden="true"></i></a></li></ul></div><a class="cv-links" href="/homepage/attaches/CV.pdf" target="_blank"><i class="fas fa-file-pdf" aria-hidden="true"><span>CV</span></i></a></div></div><div class="page" itemscope itemtype="http://schema.org/CreativeWork"><h2 class="page-title">NeRF based SLAM学习笔记（3）：Nice-SLAM（1）</h2><article><h1 id="NeRF-based-SLAM学习笔记（3）：Nice-SLAM（1）"><a href="#NeRF-based-SLAM学习笔记（3）：Nice-SLAM（1）" class="headerlink" title="NeRF based SLAM学习笔记（3）：Nice-SLAM（1）"></a>NeRF based SLAM学习笔记（3）：Nice-SLAM（1）</h1><h2 id="Contributions"><a href="#Contributions" class="headerlink" title="Contributions"></a>Contributions</h2><ul>
+<li>提出了NICE-SLAM，一个密集的RGB-D SLAM系统，具有实时性、可扩展性、预测性和对各种具有挑战性的场景的鲁棒性。</li>
+<li>NICE-SLAM的核心是基于网格的分层神经隐式编码。与全局神经场景编码相比，这种表示方式允许局部更新，这是大场景方法的先决条件。</li>
+<li>在各种数据集上做了广泛的评估，展示了NICE-SLAM在定位和建图方面的优势。</li>
+</ul>
+<h2 id="论文提及的观点"><a href="#论文提及的观点" class="headerlink" title="论文提及的观点"></a>论文提及的观点</h2><h3 id="abstract-amp-introduction部分"><a href="#abstract-amp-introduction部分" class="headerlink" title="abstract&amp;introduction部分"></a>abstract&amp;introduction部分</h3><ul>
+<li><p>现有方法对场景的重建过于平滑，并且难以扩展到更大的场景；这些限制主要是使用了简单的全连接网络架构，并且does not incorporate local information in the observations.</p>
+<blockquote>
+<p>这里的局部信息是什么意思呢，说的是高频的、比较细节的东西吗？</p>
+</blockquote>
+</li>
+<li><p>NICE-SLAM作者认为，SLAM系统需要具备以下条件：</p>
+<ul>
+<li>实时</li>
+<li>能对没观测到的区域进行合理预测</li>
+<li>扩展到大型场景</li>
+<li>足够鲁棒，容忍噪声或者遗漏的观测</li>
+</ul>
+</li>
+<li><p>NICE-SLAM作者认为：</p>
+<ul>
+<li>传统SLAM方法满足实时性、适用于大场景，但是unable to make plausible geometry estimation</li>
+<li>基于学习的SLAM方法有一定程度预测能力，需要在特定任务的数据集上训练，更倾向于处理噪声和异常值，只适用于有多个对象的小场景。</li>
+<li>近期的工作iMAP在面对更大的场景时，重建精度和跟踪精度显著下降。其中作者认为iMAP的关键限制因素是使用单一的MLP表示场景。</li>
+<li>近期的一些工作（Convolutional occupancy networks，Neuralrecon: Real-time coherent 3d reconstruction from monocular video.）发现建立多层次的基于网格的特征可以帮助保留几何细节、重建复杂场景。但是这些方法是离线的，不具备实时性。</li>
+</ul>
+</li>
+<li><p>NICE-SLAM结合了分层场景表示和隐式神经表示，利用层次特征网格表示场景的几何形状和外观，结合不同空间分辨率下预训练的神经隐式解码器的归纳偏差，利用occupancy和color decoder输出渲染的深度和彩色图像。通过最小化re-rendering loss来优化特征网络。</p>
+</li>
+</ul>
+<h3 id="related-work部分"><a href="#related-work部分" class="headerlink" title="related work部分"></a>related work部分</h3><h4 id="Dense-Visual-SLAM"><a href="#Dense-Visual-SLAM" class="headerlink" title="Dense Visual SLAM"></a>Dense Visual SLAM</h4><ul>
+<li><p>NICE-SLAM把地图表示分为两大类：</p>
+<blockquote>
+<p>第一次见，很新奇</p>
+</blockquote>
+<ul>
+<li>3D几何图形锚定到关键帧上，说白了就是深度图，比如DTAM、DSO、TANDEM、DROID-SLAM等工作；</li>
+<li>3D几何图形锚定到统一的世界坐标中，说白了就是surfels或者voxel grids，里面存储的是occupancies后者TSDF values，比如KinectFusion等作品。</li>
+</ul>
+</li>
+<li><p>NICE-SLAM同样采用体素网格表示，但是存储的是几何图形的隐式编码，在mapping的过程中直接对其优进行优化。</p>
+<p>这种方式允许NICE-SLAM在较低的网格分辨率下实现更精确的几何图形。</p>
+</li>
+</ul>
+<h4 id="Neural-Implicit-Representations"><a href="#Neural-Implicit-Representations" class="headerlink" title="Neural Implicit Representations"></a>Neural Implicit Representations</h4><ul>
+<li><p>简单罗列了各方面近期的一些工作，并且也说了用RGB-D训练NeRF，但需要位姿，或者解决相机位姿优化问题的工作，但是提到了这样的工作优化时间很长，不能够实时应用；</p>
+</li>
+<li><p>再一次说iMAP只使用一个MLP表示场景，容量有限，无法表示详细的场景几何形状，无法做到精确的相机跟踪。</p>
+</li>
+<li><p>NICE-SLAM将可学习的潜在嵌入向量（embeddings）与一个预先训练的连续隐式解码器相结合。这样可以重建复杂的几何结构和预测更大的室内场景的细节纹理，同时保持更少的计算量和更快的收敛速度。</p>
+<blockquote>
+<p>这里究竟是为什么呢？？？</p>
+<p>不过这里说Local implicit grid representations for 3d scenes和Convolutional occupancy networks也是将传统的网络结构和学习到的特征表示相结合，或许我可以从这里寻找答案？</p>
+</blockquote>
+</li>
+</ul>
+<h2 id="具体实现"><a href="#具体实现" class="headerlink" title="具体实现"></a>具体实现</h2><p><img src="/images/nerf-slam-2/image-20230801210340053.png"></p>
+<h3 id="Hierarchical-Scene-Representation"><a href="#Hierarchical-Scene-Representation" class="headerlink" title="Hierarchical Scene Representation"></a>Hierarchical Scene Representation</h3><p>将多级网格特征和预训练的解码器相结合，用于预测occupancy，对应下面这个区域</p>
+<img src="/images/nerf-slam-2/image-20230802221834666.png" style="zoom:50%;">
+
+<p>需要注意的是，Color Level的解码器是没有预训练的，需要参与优化！这里的公式，<strong>带$\theta$的是几何相关的待优化参数，带$\omega$的是颜色相关的待优化参数</strong>。很明显颜色相关的解码器是$g_w$，很显然需要进行优化。</p>
+<h4 id="Mid-amp-Fine-level-Geometric-Representation"><a href="#Mid-amp-Fine-level-Geometric-Representation" class="headerlink" title="Mid-&amp;Fine-level Geometric Representation"></a>Mid-&amp;Fine-level Geometric Representation</h4><p>文章说观测到的场景用mid-和fine-level的特征网格进行表示。然后重建过程中，先优化mid-level的特征网格，再利用fine-level的特征网格进行细化。</p>
+<blockquote>
+<p>所以fine-level也是被优化了？（肯定要优化啊！！！）</p>
+</blockquote>
+<p><strong>具体实现：</strong></p>
+<ul>
+<li><p>通常，mid-level的体素网格长度为32cm，fine-level的体素网格长度为16cm</p>
+<p>在TUM RGBD数据集上则为16cm、8cm，看起来大概保持了一个2比1的比例</p>
+</li>
+<li><p>对于mid-level，直接用关联的MLP（从上往下数第二个）将特征解码得到occupancy，这里网络的输入是点p的positional encoding和在mid-level feature grid中通过三线性插值得到的点p处的feature。</p>
+</li>
+<li><p>为了学习到更高频的细节，NICE-SLAM用残差的方式添加了fine-level的特征。如从上往下数第三个MLP所示，该网络输入点p的positional encoding、点p在mid-level通过三线性插值得到的feature、点p在fine-level通过三线性插值得到的feature，输出mid-level的occupancy偏移量（offset）</p>
+</li>
+<li><p>有个非常需要注意的地方，解码器是预训练好的，被固定了。所以<strong>整个优化过程中，只对Feature Grid1&amp;2进行了优化。</strong>NICE-SLAM说这有助于稳定优化过程、保证几何的一致性。</p>
+</li>
+</ul>
+<h4 id="Coarse-level-Geometric-Representation"><a href="#Coarse-level-Geometric-Representation" class="headerlink" title="Coarse-level Geometric Representation"></a>Coarse-level Geometric Representation</h4><p>coarse-level feature grid的目的是捕捉场景中的high-level几何信息，比如墙壁、地板等，并且coarse-level是独立优化的。它的目标是预测观察到的几何形状之外的近似occupancy。</p>
+<blockquote>
+<p>意思是mid-和fine-level是同时一起优化的？</p>
+</blockquote>
+<p><strong>具体实现：</strong></p>
+<ul>
+<li>边长2m</li>
+<li>与mid-level一样的处理过程，得到occupancy</li>
+<li>在Tracking过程中，coarse-level occupancy只用于预测没有观测到的部分场景，这种方式可以保证即使新的一帧很大一部分内容都看不见，但是也能保证Tracking成功。</li>
+</ul>
+<h4 id="Pre-training-Feature-Decoders"><a href="#Pre-training-Feature-Decoders" class="headerlink" title="Pre-training Feature Decoders"></a>Pre-training Feature Decoders</h4><ul>
+<li><p>使用3个预训练的MLP网络进行解码，将网格特征解码为occupancy</p>
+</li>
+<li><p>其中，coarse-level和mid-level的decoder是作为ConvONet的一部分进行训练的（ConvONet由CNN编码器和MLP解码器组成）。</p>
+<p>使用预测值与ground-truth之间的binary cross-entropy loss来训练encoder和decoder，这个过程和ConvONet是一样的。训练好之后只使用decoder的部分，这部分被固定住放到NICE-SLAM框架中，NICE-SLAM通过不断的训练feature grid来适应这个decoder。</p>
+<p>通过上面这样的方式，可以在解码优化的特征时，预训练好的decoder可以利用从训练集学习到的特定分辨率先验。</p>
+<blockquote>
+<p>这里到底是如何使用的？怎么利用的？？？</p>
+<p>训练好的decoder怎么包含进来先验信息的？？？</p>
+</blockquote>
+</li>
+<li><p>对于fine-level，使用了和上面同样的预训练过程，但是在输入到decoder之前，会简单的将mid-level和fine-level的特征进行一个拼接。</p>
+</li>
+</ul>
+<h4 id="Color-Representation"><a href="#Color-Representation" class="headerlink" title="Color Representation"></a>Color Representation</h4><p>从这里的描述大概能看出，NICE-SLAM主要还是关注深度，或者说更关注场景的几何形状，主要靠深度进行Tracking和Mapping，这里仅仅提了一句对颜色信息进行编码，可以给Tracking提供额外的信号。</p>
+<p>这里的特征网格和解码器都是需要优化的，看他们的符号就知道了。</p>
+<p>NICE-SLAM的作者说联合优化颜色特征网格和对应的解码器可以改善跟踪的性能，但是也提到这可能会导致遗忘的问题，因为颜色只具有局部一致性。如果想要可视化整个场景的颜色，可以把这里作为一个后处理的步骤进行全局优化。</p>
+<blockquote>
+<p>前半段大概懂他的意思，后半段不太懂怎么进行一个全局优化。</p>
+</blockquote>
+<h4 id="Network-Design"><a href="#Network-Design" class="headerlink" title="Network Design"></a>Network Design</h4><p>对于所有的MLP解码器，使用了宽度32、全连接层数为5的MLP网络。</p>
+<p>除了coarse-level，其他地方都采用了可学习的高斯位置编码，这能让NICE-SLAM学习到高频的细节和外观。</p>
+<blockquote>
+<p>coarse-level确实不需要，不过什么是可学习的高斯位置编码？？？</p>
+</blockquote>
+<h3 id="Depth-and-Color-Rendering"><a href="#Depth-and-Color-Rendering" class="headerlink" title="Depth and Color Rendering"></a>Depth and Color Rendering</h3><p>这里用的和NeRF很接近的采样和渲染策略。</p>
+<p>大概就是，沿着某条射线采样，先类似NeRF的分层采样，之后再在该点的深度附近进行均匀采样。</p>
+<p>具体的看原论文就行，这部分内容很少。</p>
+<h3 id="Mapping-and-Tracking"><a href="#Mapping-and-Tracking" class="headerlink" title="Mapping and Tracking"></a>Mapping and Tracking</h3><p>一个线程用于coarse-level的优化</p>
+<p>一个线程用于mid-level和fine-level的优化和颜色的优化</p>
+<p>一个线程用于Tracking</p>
+<h4 id="Mapping"><a href="#Mapping" class="headerlink" title="Mapping"></a>Mapping</h4><ul>
+<li><p>从当前帧和选定的关键帧中统一采样一定数量的像素点，以分段方式进行优化来最小化几何和光度损失。</p>
+<ul>
+<li><p>首先利用几何误差优化mid-level的特征网格；</p>
+</li>
+<li><p>之后利用fine-level的几何误差联合优化mid-level和fine-level的特征网格；</p>
+</li>
+<li><p>最后进行一个local BA共同优化所选择的K个关键帧的各个级别的特征网格、颜色解码器和位姿；</p>
+</li>
+</ul>
+</li>
+<li><p>这种多阶段优化方式能够更好的收敛，因为更高分辨率的外观和精细的特征可以依赖来自mid-level已经优化好的几何信息。</p>
+</li>
+</ul>
+<h4 id="Tracking"><a href="#Tracking" class="headerlink" title="Tracking"></a>Tracking</h4><ul>
+<li><p>使用了和Mapping一样的光度损失；</p>
+</li>
+<li><p>使用了修改的几何损失，这里和Mapping略有区别。这里的目的是降低几何结构中某些区域的权重，比如物体边缘的权重。</p>
+<blockquote>
+<p>意思就是让Tracking更关心图像中心部分的信息</p>
+</blockquote>
+</li>
+<li><p>NICE-SLAM在这里提到coarse-level的短期预测能力能够让NICE-SLAM在丢帧或者快速相机运动的情况下表现得更加鲁棒，这部分他们也做了实验。</p>
+</li>
+</ul>
+<h4 id="Robustness-to-Dynamic-Objects"><a href="#Robustness-to-Dynamic-Objects" class="headerlink" title="Robustness to Dynamic Objects"></a>Robustness to Dynamic Objects</h4><p>NICE-SLAM提到为了在Tracking过程中对动态物体更鲁棒，他们对深度or颜色重渲染损失较大的像素点进行了过滤，当损失超过了中值的10倍时会被剔除。</p>
+<p>另外，NICE-SLAM说在动态环境下，联合优化相机位姿和场景表示是非常有意义的工作，是未来的一个研究方向。</p>
+<h3 id="Keyframe-Selection"><a href="#Keyframe-Selection" class="headerlink" title="Keyframe Selection"></a>Keyframe Selection</h3><p>类似iMAP的方法维护一个全局的关键帧列表，在这个列表中也根据信息增益添加新的关键帧。但是与iMAP不同的是，iMAP用MLP网络表示场景，所以不得不从所有的关键帧中进行选择和优化；而NICE-SLAM这里是使用网格对场景进行表示的，所以优化场景的几何结构时，是需要包含当前帧和与当前帧有视觉重叠的关键帧。NICE-SLAM这样的方式也避免了iMAP所面对的遗忘问题。这种关键帧选择策略不仅确保了当前视图之外的几何图形保持静态，并且只需要优化必要的参数，非常高效。</p>
+<p><strong>具体实现：</strong></p>
+<ul>
+<li><p>首先随机采样一定数量的像素点；</p>
+</li>
+<li><p>使用优化后的相机位姿反向投影，拿到这些点的深度；</p>
+<blockquote>
+<p>这里就得到点云了</p>
+</blockquote>
+</li>
+<li><p>将点云再投影到全局关键帧列表中的每一个关键帧；</p>
+<blockquote>
+<p>有点像重投影误差</p>
+</blockquote>
+</li>
+<li><p>从有投影点的关键帧中随机选择K-2个关键帧，再选择最近的关键帧和当前帧，所以总共有K个活动帧。</p>
+</li>
+</ul>
+<h2 id="实验与总结"><a href="#实验与总结" class="headerlink" title="实验与总结"></a>实验与总结</h2><ul>
+<li>实验部分，介绍Geometry Forecast and Hole Filling时，NICE-SLAM提了一句iMAP中没有编码任何场景的先验知识，反过来NICE-SLAM是因为预训练了decoder，所以它的coarse才拥有这样的能力的？</li>
+<li>总结部分，NICE-SLAM说自己的预测能力仅限于coarse-level，另外不能够进行loop closures，这也是一个未来的研究方向。</li>
+<li>NICE-SLAM与传统方法相比缺乏特性，与学习方法相比存在性能差距。</li>
+</ul>
+<h2 id="补充材料"><a href="#补充材料" class="headerlink" title="补充材料"></a>补充材料</h2><h3 id="Frustum-Feature-Selection"><a href="#Frustum-Feature-Selection" class="headerlink" title="Frustum Feature Selection"></a>Frustum Feature Selection</h3><p>基于网格的表示可以只用优化当前视图截锥的几何形状，但是由于三线性插值本身，对所有体素的简单优化会影响到视图截锥之外的特征</p>
+<blockquote>
+<p>毕竟来自关键帧的一些射线上需要采样的点并没有老老实实呆在这个视锥之内，而视锥之外采样的点肯定要通过三线性插值从有可能在视锥之外的特征网格处取值，一优化就改变视锥之外的特征了。</p>
+</blockquote>
+<p>解决的办法也很简单，在优化过程中只更新在当前视图截锥内部的全部特征，这样可以保持之前重建的几何形状，又可以大大减少优化过程中的参数数量</p>
+<blockquote>
+<p>我的理解就是，视锥之外的特征还是被拿过去做三线性插值去采样了，这里计算了损失，但是更新参数的时候，视锥之外的就不动了，只更新视锥内部的。</p>
+<p>不过这样会不会在某些情况下导致重建的场景存在明显的锯齿？？？</p>
+<p>但是我看后面的实验，居然是只更新视锥内部的才没有锯齿？！！</p>
+</blockquote>
+<h3 id="Hierarchical-Feature-Grid-Initialization"><a href="#Hierarchical-Feature-Grid-Initialization" class="headerlink" title="Hierarchical Feature Grid Initialization"></a>Hierarchical Feature Grid Initialization</h3><ul>
+<li><p><strong>Coarse-level Feature Grid：</strong>随机初始化；</p>
+</li>
+<li><p><strong>Mid-level Feature Grid：</strong>也是随机初始化的，经验表明随机初始化具有更好的收敛性；</p>
+</li>
+<li><p><strong>Fine-level Feature Grid：</strong>需要初始化到fine-level的decoder输出为0，毕竟这里给出来的是残差，初始化的残差肯定要是0。</p>
+<p>这样才能够保证从coarse-to-fine的优化过程中，能量是平稳过渡的。论文也提到，在对fine-level对应的decoder进行预训练的时候，增加了额外的正则化损失，保证如果fine-level的特征为0，那么无论mid-level的特征如何，输出的残差都应该为0。这样能够允许NICE-SLAM在运行的时候对fine-level的特征网格进行零初始化。</p>
+</li>
+</ul>
+<h3 id="Justification-for-Design-Choices"><a href="#Justification-for-Design-Choices" class="headerlink" title="Justification for Design Choices"></a>Justification for Design Choices</h3><ul>
+<li><p><strong>Why 3-level Feature Grids?</strong></p>
+<p>分层网格可以带来更好的收敛性，3-level可以保证质量、实时性能、内存消耗之间的平衡。这里论文有进行实验证明这一点；</p>
+</li>
+<li><p><strong>Why is the Mid-level Output not a Residual to the Coarse-level Output?</strong></p>
+<p>在设计的过程中，Coarse-level的体素尺寸明显大于mid-level和fine-level，而且Coarse-level更新会影响较大的区域。为了保证小的局部收敛效率，NICE-SLAM断开了coarse与mid、fine之间的连接，只使用coarse进行预测。</p>
+</li>
+</ul>
+<h3 id="Mesh-Visualization"><a href="#Mesh-Visualization" class="headerlink" title="Mesh Visualization"></a>Mesh Visualization</h3><p>这里提到重建的场景采用分层特征网格隐式表示。NICE-SLAM使用marching cube算法创建了一个用于可视化的网格。对于每个观察点，我们使用精细级解码器和颜色解码器预测其占用值。对于预测区域中那些看不见的点(即粗网格中有部分观测的体素)，我们从粗解码器中预测占用率，并将颜色设置为青色进行可视化。</p>
+<blockquote>
+<p>这里我感觉coarse的预测会不会单纯的是因为糊了？</p>
+<p>比如一张峡谷的高清图，很明显能看到峡谷，但是降低分辨率之后因为很模糊，峡谷可能就变成平地了？？？</p>
+</blockquote>
+<h3 id="Decoder-Pretraining"><a href="#Decoder-Pretraining" class="headerlink" title="Decoder Pretraining"></a>Decoder Pretraining</h3><p>NICE-SLAM使用了ConvONet提供的合成室内场景数据集对encoder-decoder预训练。这里NICE-SLAM使用的是Point Cloud Encoder而不是Voxel Encoder。所有的级别都是再ConvONet中使用room_grid64的设置进行训练的，所有特征网格的特征维度都是32。其他超参数采用了与ConvONet一样的设定。</p>
+<blockquote>
+<p>所以我的疑惑很大，为什么这里会想到用ConvONet的decoder来做NICE-SLAM的decoder？？？不过ConvONet是他家的工作，说不定知道一些什么吧。。。。</p>
+</blockquote>
+<h2 id="相关工作和基础知识"><a href="#相关工作和基础知识" class="headerlink" title="相关工作和基础知识"></a>相关工作和基础知识</h2><ul>
+<li>DTAM，这是2011年的一个工作，NICE-SLAM作者说最近很多基于学习的SLAM系统都是从这个上面修改的，因为DTAM足够简单。比如Deeptam: Deep tracking and mapping</li>
+<li>CodeSLAM、SceneCode、NodeSLAM等优化了解码到关键帧或对象深度图的表示，这三个工作经常有看到提，可以看一看。</li>
+<li>==DI-Fusion==（对比实验的常客）</li>
+<li>==TSDF-Fusion==（对比实验的常客）</li>
+<li>==Local implicit grid representations for 3d scenes==</li>
+<li>==<strong>Convolutional occupancy networks</strong>==</li>
+<li>Neuralrecon: Real-time coherent 3d reconstruction from monocular video</li>
+<li>三线性插值提取Geometry是什么情况？三线性插值好耳熟，是啥来着？？？</li>
+<li>==ConvONet==，这是NICE-SLAM的解码器，需要好好的看一看！！！</li>
+<li>==<strong>learnable Gaussian positional encoding</strong>==是什么？（NICE-SLAM论文提到iMAP和==Fourier features let networks learn high frequency functions in low dimensional domains==都用了，我对后者很有印象，看起来后面这篇论文必须要看了。）</li>
+<li>对NeRF相关的改进工作，特别是有feature grid这种的，非常的疑惑，需要好好了解一下！</li>
+</ul>
+<h2 id="想法-amp-疑问"><a href="#想法-amp-疑问" class="headerlink" title="想法&amp;疑问"></a>想法&amp;疑问</h2><ul>
+<li>NICE-SLAM用了四个特征网格和对应的解码器（但是我看Hierarchical Feature Grid只有三个）表示场景的几何形状和外观，这里是因为color和fine是共用一个Feature Grid吗？</li>
+<li>NICE-SLAM看起来是只对feature grid进行了优化，我记得instant-ngp似乎也是类似的，这里还是要好好了解、对比一下！！！</li>
+<li>为什么预训练了decoder，在解码的时候就可以利用从预训练集中学习到的特定分辨率的先验信息？这里是不是因为decoder引导了feature grid的优化过程？？？</li>
+<li>看到Color Representation部分的时候，这里我发现虽然System Overview展示的pipeline只有3个Hierarchical Feature Grid，但是确实有四个对应的符号，它这个部分介绍的时候说，使用了特征网格$\psi_w$，而前面几个都是$\phi_0,\phi_1,\phi_2$这样的。所以是只有3个Grid但有四个函数，然后最开始才说用了四个特征网格？</li>
+<li>感觉NICE-SLAM的论文写得特别好，中间很多东西讲的特别特别清楚，附录里面也详细解释了为什么用3-level等问题，并且做了充足的实验证明自己工作的有效性。这种写作的方式可以好好的学习！</li>
+</ul>
+</article></div></main><script src="/homepage/js/layout-init.js"></script><div class="nav-wrap"><div class="nav"><button class="site-nav"><div class="navicon"></div></button><ul class="nav_items"><li class="nav_item"><a class="nav-page" href="/homepage/"> About Me</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#News"> News</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Projects"> Projects</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Educations"> Educations</a></li><li class="nav_item"><a class="nav-page" href="/"> Blog</a></li></ul></div><div class="cd-top"><i class="fa fa-arrow-up" aria-hidden="true"></i></div></div><script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jquery-pjax@latest/jquery.pjax.min.js"></script><script src="/homepage/js/main.js"></script></body></html>

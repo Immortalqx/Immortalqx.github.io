@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="EN"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><title>Quanxiang's Homepage</title><meta name="author" content="Quanxiang Liu"><link rel="shortcut icon" href="/homepage/img/favicon.png"><link rel="stylesheet" href="/homepage/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all.min.css"><link rel="stylesheet" href="/homepage/css/liquid-glass.css"><script defer src="/homepage/js/liquid-glass.js"></script><meta name="generator" content="Hexo 5.4.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/homepage/atom.xml" title="Quanxiang's Homepage" type="application/atom+xml">
+</head><body><header id="page_header"><div class="header_wrap lg-glass"><div id="blog_name"><a class="blog_title" id="site-name" href="/homepage/">Quanxiang's Homepage</a></div><button class="menus_icon"><div class="navicon"></div></button><ul class="menus_items"><li class="menus_item"><a class="site-page" href="/homepage/"> About Me</a></li><li class="menus_item"><a class="site-page" href="/homepage/#News"> News</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Projects"> Projects</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Educations"> Educations</a></li><li class="menus_item"><a class="site-page" href="/"> Blog</a></li></ul></div></header><main id="page_main"><div class="side-card sticky lg-glass"><div class="card-wrap" itemscope itemtype="http://schema.org/Person"><div class="author-avatar"><img class="avatar-img" src="/homepage/img/avatar_.jpg" onerror="this.onerror=null;this.src='/homepage/img/profile.jpg'" alt="avatar"></div><div class="author-discrip"><h3>Quanxiang Liu</h3><p class="author-bio">PhD student at PolyU.</p></div><div class="author-links"><button class="btn m-social-links">Links</button><ul class="social-icons"><li><a class="social-icon" href="/homepage/img/qq_qrcode.jpg" target="_blank"><i class="fab fa-qq" aria-hidden="true"></i></a></li><li><a class="social-icon" href="/homepage/img/wechat_qrcode.jpg" target="_blank"><i class="fab fa-weixin" aria-hidden="true"></i></a></li><li><a class="social-icon" href="https://github.com/Immortalqx" target="_blank"><i class="fab fa-github" aria-hidden="true"></i></a></li><li><a class="social-icon" href="mailto:immortalqx@gmail.com" target="_blank"><i class="fas fa-envelope" aria-hidden="true"></i></a></li></ul></div><a class="cv-links" href="/homepage/attaches/CV.pdf" target="_blank"><i class="fas fa-file-pdf" aria-hidden="true"><span>CV</span></i></a></div></div><div class="page" itemscope itemtype="http://schema.org/CreativeWork"><h2 class="page-title">FLARE：Feed-forward Geometry, Appearance and Camera Estimation from Uncalibrated Sparse Views</h2><article><h1 id="FLARE-Feed-forward-Geometry-Appearance-and-Camera-Estimation-from-Uncalibrated-Sparse-Views"><a href="#FLARE-Feed-forward-Geometry-Appearance-and-Camera-Estimation-from-Uncalibrated-Sparse-Views" class="headerlink" title="FLARE: Feed-forward Geometry, Appearance and Camera Estimation from Uncalibrated Sparse Views"></a>FLARE: Feed-forward Geometry, Appearance and Camera Estimation from Uncalibrated Sparse Views</h1><h2 id="Motivation-amp-Contributions"><a href="#Motivation-amp-Contributions" class="headerlink" title="Motivation &amp; Contributions"></a>Motivation &amp; Contributions</h2><p><strong>Problem Setting：</strong>infer high-quality camera poses and 3D geometry from uncalibrated sparse-view images (i.e., as few as 2-8 inputs), which is a challenging yet practical setting in real-world applications.</p>
+<p><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250403153051119.png"></p>
+<p>Primary Contributions:</p>
+<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250405150551279.png" style="zoom:50%;">
+
+<h2 id="Method"><a href="#Method" class="headerlink" title="Method"></a>Method</h2><p><strong>关键词</strong>：feed-forward model，cascaded learning paradigm</p>
+<p><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250405151215026.png"></p>
+<h3 id="Neural-Pose-Predictor"><a href="#Neural-Pose-Predictor" class="headerlink" title="Neural Pose Predictor"></a>Neural Pose Predictor</h3><p>受到posediffusion、vggsfm等工作的影响，这篇工作也放弃了feature matching，并且将位姿估计问题表述为image space to camera space的direct transformation问题，通过end-to-end transformer model来求解。</p>
+<blockquote>
+<p>此处作者提到了一个重要的观察：We observe that the estimated poses do not need to be very accurate—only approximating the ground truth distribution is enough. This aligns with our key insight: camera poses, even imperfect, provide essential geometric priors and spatial initialization, which significantly reduces the complexity for geometry and appearance reconstruction.</p>
+<p>即估计的pose不需要非常精确，只要能提供必要的几何先验和空间初始化，也能够降低几何和外观重建的复杂性。</p>
+</blockquote>
+<p><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250405162614103.png"></p>
+<h3 id="Multi-view-Geometry-Estimation"><a href="#Multi-view-Geometry-Estimation" class="headerlink" title="Multi-view Geometry Estimation"></a>Multi-view Geometry Estimation</h3><p>这部分的思路： Our key idea is to first learn camera-centric geometry in local frames (camera coordinate system) and then build a neural scene projector to transform it into a global world coordinate system with the guidance of estimated poses.</p>
+<blockquote>
+<p>先学习局部的几何，之后再在pose的指导下转换到全局坐标系</p>
+<blockquote>
+<p>疑问：既然已经有了FLARE这样的工作，pose可以指导网络来更好的重建。那么，给VGGT接上BA后处理的意义又在哪里呢？</p>
+</blockquote>
+</blockquote>
+<p><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250405162554447.png"></p>
+<h4 id="Camera-centric-Geometry-Estimation"><a href="#Camera-centric-Geometry-Estimation" class="headerlink" title="Camera-centric Geometry Estimation"></a>Camera-centric Geometry Estimation</h4><p>image tokens + camera tokens输入，输出local point tokens和refined pose。</p>
+<p>通过DPT-based decoder得到local dense point map和confidence map。</p>
+<p><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250405163131880.png"></p>
+<h4 id="Global-Geometry-Projection"><a href="#Global-Geometry-Projection" class="headerlink" title="Global Geometry Projection"></a>Global Geometry Projection</h4><p>local point tokens和refined pose作为输入，输出global image tokens。</p>
+<p>通过DPT-based decoder得到global dense point map和confidence map。</p>
+<p><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250405163139834.png"></p>
+<h3 id="3D-Gaussians-for-Appearance-Modeling"><a href="#3D-Gaussians-for-Appearance-Modeling" class="headerlink" title="3D Gaussians for Appearance Modeling"></a>3D Gaussians for Appearance Modeling</h3><p>类似于splatt3r，通过gaussian head来预测gaussian parameters。</p>
+<p><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250405163345749.png"></p>
+<h3 id="Training-Loss"><a href="#Training-Loss" class="headerlink" title="Training Loss"></a>Training Loss</h3><p>由于这是一个joint learning framework，因此使用由camera pose loss、geometry loss、Gaussian Splatting loss组合成的multi-task loss来进行训练。</p>
+<p>其中camera pose loss参考VGGSFM</p>
+<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250405164322954.png" style="zoom:50%;">
+
+<p>而geometry loss类似dust3r</p>
+<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250405164403330.png" style="zoom:50%;">
+
+<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250405164505734.png" style="zoom:50%;">
+
+<p>Gaussian Splatting loss如下所示，还包括了depth loss，用depth anything来估计depth</p>
+<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250405164654361.png" style="zoom:50%;">
+
+<p>最终，total loss为</p>
+<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250405164709142.png" style="zoom:67%;">
+
+<h2 id="Experiment"><a href="#Experiment" class="headerlink" title="Experiment"></a>Experiment</h2><p>模型使用8 views作为input（而VGGT是随机的views）。</p>
+<p>其他的实验看论文吧。。。</p>
+<p><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250405165448598.png"></p>
+<p>使用camera centric，可以迫使网络去关注局部的几何，这样就不会过多关注global geometry。</p>
+<p>上面w/o camera centric是同样的参数量训练一周的结果。</p>
+<h2 id="个人总结"><a href="#个人总结" class="headerlink" title="个人总结"></a>个人总结</h2><p>我对网络估计coarse pose，再refine，之后把refine pose用于估计global scene的过程非常的感兴趣。</p>
+<p>FLARE估计local geometry的思路，其实和VGGT估计depth不谋而合，<strong>这两个工作或许验证了一点：estimate pose &amp; local geometry，再进行global reconstruction，效果可能会更好！</strong></p>
+<p><strong>另外，已知的pose如何帮助网络更好的重建，是个人认为非常值得关注的问题。类似于prompt depth anything，其实也可以做一个prompt pose anything。或者，我们在VGGT的基础上，引入pose的指导，引入modern BA。</strong></p>
+</article></div></main><script src="/homepage/js/layout-init.js"></script><div class="nav-wrap"><div class="nav"><button class="site-nav"><div class="navicon"></div></button><ul class="nav_items"><li class="nav_item"><a class="nav-page" href="/homepage/"> About Me</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#News"> News</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Projects"> Projects</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Educations"> Educations</a></li><li class="nav_item"><a class="nav-page" href="/"> Blog</a></li></ul></div><div class="cd-top"><i class="fa fa-arrow-up" aria-hidden="true"></i></div></div><script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jquery-pjax@latest/jquery.pjax.min.js"></script><script src="/homepage/js/main.js"></script></body></html>

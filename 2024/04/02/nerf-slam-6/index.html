@@ -43,7 +43,7 @@
         darkStyleLink.type = 'text/css';
         darkStyleLink.href = '/css/dark.css';
 
-        if (localStorage.getItem('isDark') !== '0') {
+        if (localStorage.getItem('isDark') === '1') {
             darkStyleLink.media = 'all';
         } else {
             darkStyleLink.media = 'none';
@@ -86,7 +86,7 @@
 
 <body>
     <script>
-        if (localStorage.getItem('isDark') !== '0') {
+        if (localStorage.getItem('isDark') === '1') {
             document.body.classList.add('DarkMode');
         }
     </script>
@@ -190,20 +190,7 @@
     </nav>
 
     
-<div id="mobile-nav" class="side-nav sidenav">
-
-    <div class="mobile-head bg-color">
-        
-        <img src="/medias/logo_color.png" class="logo-img circle responsive-img">
-        
-        <div class="logo-name">所念皆星河</div>
-        <div class="logo-desc">
-            
-            其疾如风，侵掠如火，难知如阴
-            
-        </div>
-    </div>
-
+<div id="mobile-nav" class="side-nav sidenav" aria-label="站点导航">
     <ul class="menu-list mobile-menu-list">
         
         <li class="m-nav-item">
@@ -702,7 +689,7 @@
                 return giscusThemeConfig.light;
             }
 
-            const isDark = localStorage.getItem('isDark') !== '0' || document.body.classList.contains('DarkMode');
+            const isDark = localStorage.getItem('isDark') === '1' || document.body.classList.contains('DarkMode');
             return isDark ? giscusThemeConfig.dark : giscusThemeConfig.light;
         }
 

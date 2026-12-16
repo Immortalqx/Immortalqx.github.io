@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="EN"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><title>Quanxiang's Homepage</title><meta name="author" content="Quanxiang Liu"><link rel="shortcut icon" href="/homepage/img/favicon.png"><link rel="stylesheet" href="/homepage/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all.min.css"><link rel="stylesheet" href="/homepage/css/liquid-glass.css"><script defer src="/homepage/js/liquid-glass.js"></script><meta name="generator" content="Hexo 5.4.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/homepage/atom.xml" title="Quanxiang's Homepage" type="application/atom+xml">
+</head><body><header id="page_header"><div class="header_wrap lg-glass"><div id="blog_name"><a class="blog_title" id="site-name" href="/homepage/">Quanxiang's Homepage</a></div><button class="menus_icon"><div class="navicon"></div></button><ul class="menus_items"><li class="menus_item"><a class="site-page" href="/homepage/"> About Me</a></li><li class="menus_item"><a class="site-page" href="/homepage/#News"> News</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Projects"> Projects</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Educations"> Educations</a></li><li class="menus_item"><a class="site-page" href="/"> Blog</a></li></ul></div></header><main id="page_main"><div class="side-card sticky lg-glass"><div class="card-wrap" itemscope itemtype="http://schema.org/Person"><div class="author-avatar"><img class="avatar-img" src="/homepage/img/avatar_.jpg" onerror="this.onerror=null;this.src='/homepage/img/profile.jpg'" alt="avatar"></div><div class="author-discrip"><h3>Quanxiang Liu</h3><p class="author-bio">PhD student at PolyU.</p></div><div class="author-links"><button class="btn m-social-links">Links</button><ul class="social-icons"><li><a class="social-icon" href="/homepage/img/qq_qrcode.jpg" target="_blank"><i class="fab fa-qq" aria-hidden="true"></i></a></li><li><a class="social-icon" href="/homepage/img/wechat_qrcode.jpg" target="_blank"><i class="fab fa-weixin" aria-hidden="true"></i></a></li><li><a class="social-icon" href="https://github.com/Immortalqx" target="_blank"><i class="fab fa-github" aria-hidden="true"></i></a></li><li><a class="social-icon" href="mailto:immortalqx@gmail.com" target="_blank"><i class="fas fa-envelope" aria-hidden="true"></i></a></li></ul></div><a class="cv-links" href="/homepage/attaches/CV.pdf" target="_blank"><i class="fas fa-file-pdf" aria-hidden="true"><span>CV</span></i></a></div></div><div class="page" itemscope itemtype="http://schema.org/CreativeWork"><h2 class="page-title">论文阅读《MotionGS：Compact Gaussian Splatting SLAM by Motion Filter》</h2><article><h1 id="论文阅读《MotionGS-Compact-Gaussian-Splatting-SLAM-by-Motion-Filter》"><a href="#论文阅读《MotionGS-Compact-Gaussian-Splatting-SLAM-by-Motion-Filter》" class="headerlink" title="论文阅读《MotionGS : Compact Gaussian Splatting SLAM by Motion Filter》"></a>论文阅读《MotionGS : Compact Gaussian Splatting SLAM by Motion Filter》</h1><blockquote>
+<p>关键词：Compact、Motion Filter</p>
+<p>提出了一种融合深度视觉特征、双关键帧选择和3DGS的基于3d图像的SLAM方法。</p>
+<p>与现有的跟踪方法相比，该方法通过对每帧进行特征提取和运动滤波来实现跟踪。姿态和三维高斯的联合优化贯穿于整个映射过程。此外，通过双关键帧选择和新颖的损失函数实现了从粗到精的姿态估计和紧凑的高斯场景表示。实验结果表明，该算法不仅在跟踪和映射方面优于现有方法，而且占用的内存也更少。</p>
+</blockquote>
+<p>本文提出了一种新颖的基于3dgs的密集SLAM方法——MotionGS。该方法集成了深度特征提取、双关键帧选择和三维图像。在跟踪线程中，我们从每张图像中提取深度特征，通过运动滤波获得运动关键帧，并采用针对3DGS的直接姿态优化，减少处理帧数，提高跟踪性能。最后，跟踪线程通过信息过滤器不断更新和维护一个信息关键帧滑动窗口。在映射线程中，设计了一个新的损失函数来同时优化关键帧位姿和diff-gaussian-rasterization中的三维高斯。跟踪和映射线程的双重优化实现了从粗到精的姿态优化，减少了存储需求。对室内RGB-D数据集的广泛评估表明，我们的方法在跟踪、渲染和映射方面具有一流的性能。<strong>综上所述，主要贡献如下:</strong></p>
+<ol>
+<li>提出了一种新的基于3DGS的密集视觉SLAM方法(将深度特征提取、双关键帧选择和3DGS相结合)。该方法不仅实现了精确的实时跟踪和高保真重建，而且同时支持RGB和RGB- d输入。</li>
+<li>设计了一种新的双关键帧策略和新的损失函数，以提高跟踪精度和保持渲染质量，同时减少内存消耗。</li>
+<li>我们的方法在Replica和TUM-RGBD数据集上实现了最先进的跟踪、映射性能，运行速度为2.5 fps，内存使用更少。</li>
+</ol>
+<h2 id="System-Pipeline"><a href="#System-Pipeline" class="headerlink" title="System Pipeline"></a>System Pipeline</h2><p><img src="/images/paper-reading-MotionGS/image-20240701102610092.png"></p>
+<h3 id="场景表示"><a href="#场景表示" class="headerlink" title="场景表示"></a>场景表示</h3><p>受到了Compact 3DGS的影响，使用了原版的3DGS+learnable mask的结构，其中learnable mask的损失函数直接用的Compact 3DGS的。</p>
+<p>最终的损失函数很简单，如下：</p>
+<img src="/images/paper-reading-MotionGS/image-20240701103618536.png" style="zoom:67%;">
+
+<h3 id="Dual-Keyframe-Strategy【暂时略过】"><a href="#Dual-Keyframe-Strategy【暂时略过】" class="headerlink" title="Dual Keyframe Strategy【暂时略过】"></a>Dual Keyframe Strategy【暂时略过】</h3><blockquote>
+<p>双关键帧策略，由<strong>运动滤波器</strong>和<strong>信息滤波器</strong>组成，分别对应于<strong>运动关键帧</strong>和<strong>信息关键帧</strong>。</p>
+<blockquote>
+<p>之前有学长提到，这部分其实就是Droid SLAM里面的内容，只是这篇论文写的很隐晦。</p>
+<p>这里我还要自己确认一下，把Droid SLAM这篇论文好好看看才行。</p>
+</blockquote>
+</blockquote>
+<p><strong>Motion Filter</strong></p>
+<p>对每一帧进行特征提取，只保留超过相关阈值的帧。与Droid SLAM类似，我们将三种不同的网络设计为:特征网络、上下文网络和更新网络。</p>
+<img src="/images/paper-reading-MotionGS/image-20240701105342445.png" style="zoom:67%;">
+
+<p><strong>Correlation Pyramid</strong></p>
+<p>略。。。</p>
+<h3 id="3DGS-based-Direct-pose-optimization"><a href="#3DGS-based-Direct-pose-optimization" class="headerlink" title="3DGS-based Direct pose optimization"></a>3DGS-based Direct pose optimization</h3><p><strong>这里提到了3DGS渲染的结果是有一定的模糊的，因此优化gt和渲染之间的部分像素是不切实际的。</strong>虽然优化整张图象速度会比较慢，但是它和3DGS的可微分渲染框架是一致的，因此这里还是使用所有像素直接用于位姿的优化。</p>
+<blockquote>
+<p>深表赞同，但是这样速度真的会很慢吧。。。</p>
+</blockquote>
+<p>这里说受到Gaussian Splatting SLAM工作的影响，李代数可以帮助找到最小的Jacobian</p>
+<img src="/images/paper-reading-MotionGS/image-20240701110458079.png" style="zoom:80%;">
+
+<h3 id="SLAM-System"><a href="#SLAM-System" class="headerlink" title="SLAM System"></a>SLAM System</h3><p>看到这里我可能大概明白这篇论文的实现了，我猜测是：</p>
+<ul>
+<li>模仿Compact 3DGS，场景表示为：原始3DGS+learnable mask</li>
+<li>Tracking：基于Droid SLAM</li>
+<li>Mapping：3DGS和pose的联合优化，参考Gaussian Splatting SLAM</li>
+</ul>
+<p>在上面的基础上，还有一些小细节、小调整。</p>
+<h2 id="实验部分"><a href="#实验部分" class="headerlink" title="实验部分"></a>实验部分</h2><p>略</p>
+<h2 id="直播课程"><a href="#直播课程" class="headerlink" title="直播课程"></a>直播课程</h2><ul>
+<li><p><strong>MotionGS是基于MonoGS的</strong>，理由如下：</p>
+<blockquote>
+<p>其中2、3、4点是最最重要的！！！</p>
+</blockquote>
+<p><img src="/images/paper-reading-MotionGS/image-20240701141559244.png"></p>
+<p><img src="/images/paper-reading-MotionGS/image-20240701141608819.png"></p>
+</li>
+<li><p><strong>Dual Keyframe Strategy</strong>中，<strong>运动滤波器 Motion Filter 和 相关金字塔 Correlation Pyramid</strong>是从Droid SLAM缝合过来的：</p>
+<p><img src="/images/paper-reading-MotionGS/image-20240701144339320.png"></p>
+<p><img src="/images/paper-reading-MotionGS/image-20240701144403182.png"></p>
+<p>而信息滤波器可能只是在MonoGS的基础上做了一些小修改：</p>
+<p><img src="/images/paper-reading-MotionGS/image-20240701144646919.png"></p>
+</li>
+</ul>
+<h2 id="思考"><a href="#思考" class="headerlink" title="思考"></a>思考</h2><ol>
+<li><p><strong>必须要好好看一下Droid SLAM</strong>了，很多新工作都用的这个。</p>
+</li>
+<li><p><strong>Gaussian Splatting SLAM这篇工作做的公式推导、以及他们修改的diff-gaussian-rasterization</strong>有一些新的工作用上了，后面要多注意一下。</p>
+</li>
+<li><p>最值得注意的还是论文里面的这个观点，我也是很认同的：</p>
+<p>Firstly, it is crucial to acknowledge that the rendering results of 3DGS inherently exhibit some degree of blur. It is impractical to optimize the partial pixels between real photos and rendered images. Although the pose optimization using the entire photo may slightly lag in speed, it aligns with the differentiable rendering framework of 3DGS. Therefore, all pixels are directly used to the pose optimization framework based on the photometric error between real photos and rendered images.</p>
+<p>首先，<strong>承认3DGS的渲染结果固有地表现出一定程度的模糊是至关重要的。优化真实照片和渲染图像之间的部分像素是不切实际的。</strong>虽然使用整个照片的姿态优化可能会在速度上略有滞后，但它与3DGS的可微分渲染框架保持一致。因此，所有像素直接用于基于真实照片和渲染图像之间光度误差的姿态优化框架。</p>
+</li>
+</ol>
+</article></div></main><script src="/homepage/js/layout-init.js"></script><div class="nav-wrap"><div class="nav"><button class="site-nav"><div class="navicon"></div></button><ul class="nav_items"><li class="nav_item"><a class="nav-page" href="/homepage/"> About Me</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#News"> News</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Projects"> Projects</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Educations"> Educations</a></li><li class="nav_item"><a class="nav-page" href="/"> Blog</a></li></ul></div><div class="cd-top"><i class="fa fa-arrow-up" aria-hidden="true"></i></div></div><script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jquery-pjax@latest/jquery.pjax.min.js"></script><script src="/homepage/js/main.js"></script></body></html>

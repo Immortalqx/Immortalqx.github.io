@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="EN"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><title>Quanxiang's Homepage</title><meta name="author" content="Quanxiang Liu"><link rel="shortcut icon" href="/homepage/img/favicon.png"><link rel="stylesheet" href="/homepage/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all.min.css"><link rel="stylesheet" href="/homepage/css/liquid-glass.css"><script defer src="/homepage/js/liquid-glass.js"></script><meta name="generator" content="Hexo 5.4.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/homepage/atom.xml" title="Quanxiang's Homepage" type="application/atom+xml">
+</head><body><header id="page_header"><div class="header_wrap lg-glass"><div id="blog_name"><a class="blog_title" id="site-name" href="/homepage/">Quanxiang's Homepage</a></div><button class="menus_icon"><div class="navicon"></div></button><ul class="menus_items"><li class="menus_item"><a class="site-page" href="/homepage/"> About Me</a></li><li class="menus_item"><a class="site-page" href="/homepage/#News"> News</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Projects"> Projects</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Educations"> Educations</a></li><li class="menus_item"><a class="site-page" href="/"> Blog</a></li></ul></div></header><main id="page_main"><div class="side-card sticky lg-glass"><div class="card-wrap" itemscope itemtype="http://schema.org/Person"><div class="author-avatar"><img class="avatar-img" src="/homepage/img/avatar_.jpg" onerror="this.onerror=null;this.src='/homepage/img/profile.jpg'" alt="avatar"></div><div class="author-discrip"><h3>Quanxiang Liu</h3><p class="author-bio">PhD student at PolyU.</p></div><div class="author-links"><button class="btn m-social-links">Links</button><ul class="social-icons"><li><a class="social-icon" href="/homepage/img/qq_qrcode.jpg" target="_blank"><i class="fab fa-qq" aria-hidden="true"></i></a></li><li><a class="social-icon" href="/homepage/img/wechat_qrcode.jpg" target="_blank"><i class="fab fa-weixin" aria-hidden="true"></i></a></li><li><a class="social-icon" href="https://github.com/Immortalqx" target="_blank"><i class="fab fa-github" aria-hidden="true"></i></a></li><li><a class="social-icon" href="mailto:immortalqx@gmail.com" target="_blank"><i class="fas fa-envelope" aria-hidden="true"></i></a></li></ul></div><a class="cv-links" href="/homepage/attaches/CV.pdf" target="_blank"><i class="fas fa-file-pdf" aria-hidden="true"><span>CV</span></i></a></div></div><div class="page" itemscope itemtype="http://schema.org/CreativeWork"><h2 class="page-title">NeRF based SLAM学习笔记（2）：NeRF与iMap</h2><article><h2 id="NeRF-based-SLAM学习笔记（2）：NeRF与iMap"><a href="#NeRF-based-SLAM学习笔记（2）：NeRF与iMap" class="headerlink" title="NeRF based SLAM学习笔记（2）：NeRF与iMap"></a>NeRF based SLAM学习笔记（2）：NeRF与iMap</h2><h2 id="NeRF"><a href="#NeRF" class="headerlink" title="NeRF"></a>NeRF</h2><h3 id="相关工作与基础知识"><a href="#相关工作与基础知识" class="headerlink" title="相关工作与基础知识"></a>相关工作与基础知识</h3><ul>
+<li><p>==volume rendering==</p>
+</li>
+<li><p>voxel grids</p>
+</li>
+<li><p>PDF（NeRF里面提到的PDF）</p>
+</li>
+<li><p>==normalized device coordinate (NDC) space==</p>
+<blockquote>
+<p>之前在考虑相机内参对NeRF有什么影响，不过论文附录里面说把光线从相机空间映射到了NDC空间。这部分附录的内容对应的代码之前也没太看懂，还需要再好好理解一下！</p>
+<p>NeRF里面对near和far的处理非常非常关键，这部分的附录也需要再看看。</p>
+</blockquote>
+</li>
+<li><p>神经渲染这边有两篇综述，可以一并看了</p>
+</li>
+<li><p>Transformer工作里面有一个position encoding，需要好好了解一下！</p>
+</li>
+<li><p>==SDF相关的工作==</p>
+</li>
+<li><p>==Occupancy Networks相关的工作==</p>
+</li>
+</ul>
+<h3 id="其他想法"><a href="#其他想法" class="headerlink" title="其他想法"></a>其他想法</h3><ul>
+<li><p>之前听co-SLAM的时候，作者就提到了如何更公平更有效地评估自己的工作。</p>
+<p>这里NeRF其实是更之前的东西，这里实验部分也好好讲了用什么指标、如何评估等，以及为什么和xx工作比较、为什么不和xx工作比较、在哪些数据集下比较、定性的比较和定量的比较都有。</p>
+<p>另外，这里NeRF还有很详细的消融实验。</p>
+</li>
+<li><p>疑问：为什么需要一个粗网络+一个细网络，为什么不能只使用同一个网络，然后粗采样+细采样呢？</p>
+</li>
+</ul>
+<h2 id="iMAP"><a href="#iMAP" class="headerlink" title="iMAP"></a>iMAP</h2><h3 id="相关工作与基础知识-1"><a href="#相关工作与基础知识-1" class="headerlink" title="相关工作与基础知识"></a>相关工作与基础知识</h3><ul>
+<li>传统SLAM里面的一些东西，比如滑动窗口</li>
+<li>之前一直没弄懂的几个小点：<ul>
+<li>voxel grid，和其中的occupancy values</li>
+<li>matching cubes（这好像是个很熟悉的算法emmm）</li>
+</ul>
+</li>
+<li>==Code-SLAM==，iMAP对这个工作的描述：“Machine learning can discover low-dimensional embeddings of dense structure which enable efficient, jointly optimisable representation. CodeSLAM [1] is one example, but using a depth-map view representation rather than full volumetric 3D. Learning techniques have also been used to improve dense reconstruction but require an existing scan [5] or previous training data [21, 36, 2].”</li>
+<li>==TSDF fusion/TSDF fusion Kintinuous==（很多NeRF based SLAM的工作都和这个比较）</li>
+<li>==Fourier features let networks learn high frequency functions in low dimensional domains. Neural Information Processing Systems (NIPS), 2020==</li>
+</ul>
+<h3 id="iMAP论文提到的观点"><a href="#iMAP论文提到的观点" class="headerlink" title="iMAP论文提到的观点"></a>iMAP论文提到的观点</h3><ul>
+<li><p>实现的系统运行的效果是：Tracking 10Hz，Mapping 2Hz</p>
+</li>
+<li><p>隐式神经表示的优势：</p>
+<p>原文：The advantages ofan implicit MLP over standard dense SLAM techniques include efficient geometry representation with automatic detail control and smooth, plausible filling-in of unobserved regions such as the back surfaces ofobjects.</p>
+<ul>
+<li>可调整分辨率的几何表示 efficient geometry representation with automatic detail control</li>
+<li>对物体背面等未观测区域进行平滑、似是而非的填充 smooth, plausible filling-in of unobserved regions such as the back surfaces ofobjects.</li>
+</ul>
+</li>
+<li><p>iMAP作者将SLAM视为一个持续学习的问题</p>
+</li>
+<li><p>当深度图可用时，引导稀疏采样进行渲染和训练可以用到实时的SLAM系统中</p>
+</li>
+<li><p>持续学习的系统应该有两方面的能力：</p>
+<ul>
+<li>可塑性：获取新知识的能力</li>
+<li>稳定性：保留旧知识的能力</li>
+</ul>
+<p>遗忘旧知识是持续学习的神经网络需要面对的问题，避免新的经历覆盖记忆很重要。</p>
+</li>
+<li><p>iMAP的作者面对如何解决持续学习的神经网络遗忘旧知识提到的解决办法：</p>
+<ul>
+<li>通过相对权重保护避免新数据的影响，类似SLAM中的滤波方法，可以进一步研究；</li>
+<li>而冻结或者固定自网络的方法对SLAM系统来说过于简单和离散；</li>
+<li>iMAP在这个问题上，主要实现了基于回放的持续学习方法，用回放的方式避免遗忘（利用关键帧来进行回放）</li>
+</ul>
+<blockquote>
+<p>所以如果我后面看NICE-SLAM的时候，可以再回到iMAP上面来。</p>
+</blockquote>
+</li>
+</ul>
+<h3 id="iMAP具体实现"><a href="#iMAP具体实现" class="headerlink" title="iMAP具体实现"></a>iMAP具体实现</h3><ul>
+<li><p>输入的是稀疏的主动采样结果，说明对于每张图像，可能只会选择其中的一部分像素点进行训练，这应该是为了保证实时性</p>
+</li>
+<li><p>网络结构：</p>
+<ul>
+<li>4层隐藏层，每一层的大小为256；</li>
+<li>2个输出层，一个是color，一个是density value；</li>
+<li>不考虑观察方向，因此输入的位置仅仅是x,y,z</li>
+<li>位置编码：<ul>
+<li>应用傅里叶特征网络（Fourier features let networks learn high frequency functions in low dimensional domains. Neural Information Processing Systems (NIPS), 2020）中提到的高斯位置嵌入，对输入的位置进行升维；</li>
+<li>上面的结果也连接到了网络的第二个激活层</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>深度和颜色的渲染：</p>
+<p>这里也提到了归一化视角（normalised viewing direction），其他地方和NeRF基本一致</p>
+</li>
+<li><p>联合优化部分：</p>
+<ul>
+<li><p>设定一组关键帧集合，每个关键帧保存了图像的颜色和深度，以及网络估计的姿态；</p>
+</li>
+<li><p>联合优化这部分都是基于关键帧进行处理的，而Tracking则是针对每一帧做的优化；</p>
+</li>
+<li><p>固定场景网络，通过Tracking以计算最新帧的位姿；</p>
+</li>
+<li><p>联合优化这部分我认为重点还是优化网络的参数，也可以说重点是建图，不过这里也还是优化了位姿的。</p>
+<p>更新的网络参数继续用于下一轮联合优化期间的Tracking。</p>
+</li>
+</ul>
+</li>
+<li><p>关键帧选择：</p>
+<ul>
+<li><p>第一帧用于初始化网络并且固定世界坐标系；</p>
+<blockquote>
+<p>类似于传统SLAM的第一个关键帧，ORB-SLAM2第一个关键帧就是第一帧</p>
+</blockquote>
+</li>
+<li><p>使用信息增益的方法选择关键帧：</p>
+<ul>
+<li><p>每次添加一个新关键帧，就保存当前网络参数为一个副本；</p>
+<blockquote>
+<p>联合优化都是基于关键帧处理的，应该没必要保存副本？</p>
+</blockquote>
+</li>
+<li><p>在保存的副本上面检查新的帧，如果遇到一个明显的新区域，就把这一帧选择为新关键帧；论文公式（6）定义了判断某一帧对于网络来说是否为新区域的标准，大概就是对于某一帧，选中其中的部分像素进行渲染，然后计算一个平均的深度误差，看目前的网络对于这一帧包含的信息，到底学习到了多少。</p>
+<blockquote>
+<p>这里还提了一句距离物体越近的时候关键帧添加越频繁。</p>
+<p>很类似ORB-SLAM2，近点变动大的时候也会添加关键帧，因为利用远点计算的位姿不准确；而这里的话就是考虑距离物体越近，细节越多，需要学习表示的也越多。</p>
+</blockquote>
+</li>
+</ul>
+</li>
+<li><p>另外论文里面提到“mapping过程中接收的每一帧都会被用于一定迭代的联合优化，这样的话关键帧集合就是由选择的关键帧和最新的一些帧组成”。</p>
+<blockquote>
+<p>这里说明，mapping还是考虑了非关键帧，然后选择了学习的不好的一些帧作为关键帧？？？</p>
+<p>这样的话，上面保存网络参数为副本也可以理解了</p>
+</blockquote>
+</li>
+</ul>
+</li>
+<li><p>主动采样：</p>
+<ul>
+<li><p>Image Activate Sampling</p>
+<p>每张图像只渲染其中200个像素点，利用渲染的损失引导系统对损失较大、不够精确的地方进行主动采样。</p>
+<ul>
+<li>先把图像分成8x8的网格；</li>
+<li>在每个网格里面均匀采样，计算损失；</li>
+<li>在损失较大的区域重新采样一组新的数据；</li>
+</ul>
+<p>主动采样只使用在联合优化部分，而相机跟踪还是用的均匀采样。</p>
+</li>
+<li><p>Keyframe Activate Sampling</p>
+<p>类似Image Activate Sampling，损失较大的关键帧多采样。</p>
+</li>
+<li><p>Bounded Keyframe Selection</p>
+<blockquote>
+<p>听说这个类似VINS里面的滑动窗口？</p>
+</blockquote>
+<p>联合优化的过程中，会根据Keyframe Activate Sampling选择3个关键帧，并且再纳入最后一个关键帧和当前的实时帧进行优化。这里就组成了一个W=5的关键帧有界窗口，窗口中的关键帧会根据时间不断变化。</p>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="其他的想法"><a href="#其他的想法" class="headerlink" title="其他的想法"></a>其他的想法</h3><ul>
+<li><p>实验部分说“We recover mesh reconstructions if needed by querying occupancy values from the network in a uniform voxel grid and then running marching cubes. Meshing is for visualisation and evaluation purposes and does not form part of our SLAM system.”</p>
+<p>前半段没太弄懂，但是这里应该是为了方便转化成mesh，用来评估和可视化？4.2部分也说，精度、完成度、补全率都是要和ground truth的mesh作比较，所以应该是要把NeRF学到的场景转化为mesh的。这种评估方式应该不是很好，但是也没有别的很好评估的方法了，后面的工作NCIE-SLAM、以及更后面的Co-SLAM也提到了这样做的问题，Co-SLAM表示自己尝试构建一个更公平的转化为mesh的方法来做评估。</p>
+</li>
+<li><p>iMAP在实验部分说’使用随机变化的信息进行快速迭代比使用密集和缓慢的迭代更好。”这里指的是每张图像随机采样一部分像素点吗？？？</p>
+</li>
+<li><p>iMAP这里倒是发现一个问题：一个场景（房间）只需要十几个关键帧就能很好的重建出来，而使用更多的关键帧则无法提高场景的完成率。这个是受到网络大小的限制吗？还是受到了iMAP所使用的Activate Sampling的影响？另外，iMAP也指出自己的模型能够几秒钟得到一个粗糙的重建，但是加入细节信息需要花上几分钟时间，看他的Figure 13就发现了，很快就深度误差只有5cm了，但是从5cm降低到0.75cm就会花费非常长的时间。</p>
+</li>
+<li><p>iMAP论文说未来的研究方向是：更结构化和复合的表示。</p>
+<p>原文：Future directions for iMAP include how to make more structured and compositional representations that reason explicitly about the self similarity in scenes.</p>
+</li>
+<li><p>iMAP在深度和颜色渲染这部分也提到了归一化视角（normalised viewing direction），这个和NeRF的NDC应该是一样的？但是这里的目的是什么呢？</p>
+</li>
+</ul>
+</article></div></main><script src="/homepage/js/layout-init.js"></script><div class="nav-wrap"><div class="nav"><button class="site-nav"><div class="navicon"></div></button><ul class="nav_items"><li class="nav_item"><a class="nav-page" href="/homepage/"> About Me</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#News"> News</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Projects"> Projects</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Educations"> Educations</a></li><li class="nav_item"><a class="nav-page" href="/"> Blog</a></li></ul></div><div class="cd-top"><i class="fa fa-arrow-up" aria-hidden="true"></i></div></div><script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jquery-pjax@latest/jquery.pjax.min.js"></script><script src="/homepage/js/main.js"></script></body></html>

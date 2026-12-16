@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="EN"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><title>Quanxiang's Homepage</title><meta name="author" content="Quanxiang Liu"><link rel="shortcut icon" href="/homepage/img/favicon.png"><link rel="stylesheet" href="/homepage/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all.min.css"><link rel="stylesheet" href="/homepage/css/liquid-glass.css"><script defer src="/homepage/js/liquid-glass.js"></script><meta name="generator" content="Hexo 5.4.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/homepage/atom.xml" title="Quanxiang's Homepage" type="application/atom+xml">
+</head><body><header id="page_header"><div class="header_wrap lg-glass"><div id="blog_name"><a class="blog_title" id="site-name" href="/homepage/">Quanxiang's Homepage</a></div><button class="menus_icon"><div class="navicon"></div></button><ul class="menus_items"><li class="menus_item"><a class="site-page" href="/homepage/"> About Me</a></li><li class="menus_item"><a class="site-page" href="/homepage/#News"> News</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Projects"> Projects</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Educations"> Educations</a></li><li class="menus_item"><a class="site-page" href="/"> Blog</a></li></ul></div></header><main id="page_main"><div class="side-card sticky lg-glass"><div class="card-wrap" itemscope itemtype="http://schema.org/Person"><div class="author-avatar"><img class="avatar-img" src="/homepage/img/avatar_.jpg" onerror="this.onerror=null;this.src='/homepage/img/profile.jpg'" alt="avatar"></div><div class="author-discrip"><h3>Quanxiang Liu</h3><p class="author-bio">PhD student at PolyU.</p></div><div class="author-links"><button class="btn m-social-links">Links</button><ul class="social-icons"><li><a class="social-icon" href="/homepage/img/qq_qrcode.jpg" target="_blank"><i class="fab fa-qq" aria-hidden="true"></i></a></li><li><a class="social-icon" href="/homepage/img/wechat_qrcode.jpg" target="_blank"><i class="fab fa-weixin" aria-hidden="true"></i></a></li><li><a class="social-icon" href="https://github.com/Immortalqx" target="_blank"><i class="fab fa-github" aria-hidden="true"></i></a></li><li><a class="social-icon" href="mailto:immortalqx@gmail.com" target="_blank"><i class="fas fa-envelope" aria-hidden="true"></i></a></li></ul></div><a class="cv-links" href="/homepage/attaches/CV.pdf" target="_blank"><i class="fas fa-file-pdf" aria-hidden="true"><span>CV</span></i></a></div></div><div class="page" itemscope itemtype="http://schema.org/CreativeWork"><h2 class="page-title">CS231A Lecture 9：Fitting and Matching</h2><article><h1 id="CS231A-Lecture-9：Fitting-and-Matching"><a href="#CS231A-Lecture-9：Fitting-and-Matching" class="headerlink" title="CS231A Lecture 9：Fitting and Matching"></a>CS231A Lecture 9：Fitting and Matching</h1><blockquote>
+<p>lecture 9 也没什么内容，不过还是好好记一下，霍夫变换之前不太了解。。。</p>
+</blockquote>
+<blockquote>
+<p><strong>Reading:</strong> </p>
+<p>[HZ] Chapter: 4 “Estimation – 2D projective transformation”</p>
+<p>[HZ] Chapter: 11 “Computation of the fundamental matrix F”</p>
+<p>[FP] Chapter:10 “Grouping and model fitting”</p>
+</blockquote>
+<h2 id="Problem-formulation"><a href="#Problem-formulation" class="headerlink" title="Problem formulation"></a>Problem formulation</h2><p><strong>Fitting (拟合)</strong></p>
+<img src="/images/cs231a-lecture9/image-20221123153930630.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture9/image-20221123155619402.png" style="zoom:50%;">
+
+<h2 id="Least-square-methods"><a href="#Least-square-methods" class="headerlink" title="Least square methods"></a>Least square methods</h2><blockquote>
+<p>最小二乘法</p>
+</blockquote>
+<img src="/images/cs231a-lecture9/image-20221123160115372.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture9/image-20221123161648007.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture9/image-20221123161702037.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture9/image-20221123161719516.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture9/image-20221123161806523.png" style="zoom:50%;">
+
+<p><font color="red"><strong>CONCLUSION</strong></font>: Least square is not robust w.r.t. outliers</p>
+<h2 id="RANSAC"><a href="#RANSAC" class="headerlink" title="RANSAC"></a>RANSAC</h2><blockquote>
+<p>见：<a href="https://immortalqx.github.io/2021/11/28/ransac/#%E7%AE%97%E6%B3%95%E5%9F%BA%E6%9C%AC%E6%80%9D%E6%83%B3%E5%92%8C%E6%B5%81%E7%A8%8B">使用RANSAC算法拟合点云中的平面</a></p>
+<p>这里仅补充几个需要关注的地方。</p>
+</blockquote>
+<p><strong>RANSAC的两个基本假设</strong></p>
+<img src="/images/cs231a-lecture9/image-20221123162611114.png" style="zoom:50%;">
+
+<p><strong>How many samples?</strong></p>
+<img src="/images/cs231a-lecture9/image-20221123163159911.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture9/image-20221123163143006.png" style="zoom:50%;">
+
+<p><strong>Conclusions</strong></p>
+<img src="/images/cs231a-lecture9/image-20221123163314947.png" style="zoom:50%;">
+
+<h2 id="Hough-transforms"><a href="#Hough-transforms" class="headerlink" title="Hough transforms"></a>Hough transforms</h2><blockquote>
+<p>P.V.C. Hough, <em>Machine Analysis of Bubble Chamber Pictures,</em> Proc. Int. Conf. High Energy Accelerators and Instrumentation, 1959 </p>
+</blockquote>
+<img src="/images/cs231a-lecture9/image-20221123165028131.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture9/image-20221123165105277.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture9/image-20221123165756572.png" style="zoom:50%;">
+
+<img src="/images/cs231a-lecture9/image-20221123172108198.png" style="zoom:50%;">
+
+<p><strong>Conclusions</strong></p>
+<img src="/images/cs231a-lecture9/image-20221123172156915.png" style="zoom:50%;">
+
+<p><strong>Generalized Hough transform</strong></p>
+<blockquote>
+<p>D. Ballard, Generalizing the Hough Transform to Detect Arbitrary Shapes, Pattern Recognition 13(2), 1981</p>
+</blockquote>
+<img src="/images/cs231a-lecture9/image-20221123172828867.png" style="zoom:50%;">
+
+<p><strong>思考：</strong></p>
+<p>课件里面霍夫变换讲的并不清楚，这里补充一些内容：</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/47649796">霍夫变换——神奇的特征提取算法</a></li>
+<li><a target="_blank" rel="noopener" href="https://jishuin.proginn.com/p/763bfbd6c025">史上最全霍夫变换详解（含源码）</a></li>
+<li><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/448935812">霍夫圆检测原理</a></li>
+</ul>
+<h2 id="Multi-model-fitting"><a href="#Multi-model-fitting" class="headerlink" title="Multi-model fitting"></a>Multi-model fitting</h2><p><strong>Fitting multiple models</strong></p>
+<img src="/images/cs231a-lecture9/image-20221123201037831.png" style="zoom:50%;">
+
+<p><strong>Incremental line fitting</strong></p>
+<img src="/images/cs231a-lecture9/image-20221123201124279-16692064695511.png" style="zoom:50%;">
+</article></div></main><script src="/homepage/js/layout-init.js"></script><div class="nav-wrap"><div class="nav"><button class="site-nav"><div class="navicon"></div></button><ul class="nav_items"><li class="nav_item"><a class="nav-page" href="/homepage/"> About Me</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#News"> News</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Projects"> Projects</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Educations"> Educations</a></li><li class="nav_item"><a class="nav-page" href="/"> Blog</a></li></ul></div><div class="cd-top"><i class="fa fa-arrow-up" aria-hidden="true"></i></div></div><script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jquery-pjax@latest/jquery.pjax.min.js"></script><script src="/homepage/js/main.js"></script></body></html>

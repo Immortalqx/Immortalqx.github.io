@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="EN"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><title>Quanxiang's Homepage</title><meta name="author" content="Quanxiang Liu"><link rel="shortcut icon" href="/homepage/img/favicon.png"><link rel="stylesheet" href="/homepage/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.13.0/css/all.min.css"><link rel="stylesheet" href="/homepage/css/liquid-glass.css"><script defer src="/homepage/js/liquid-glass.js"></script><meta name="generator" content="Hexo 5.4.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/homepage/atom.xml" title="Quanxiang's Homepage" type="application/atom+xml">
+</head><body><header id="page_header"><div class="header_wrap lg-glass"><div id="blog_name"><a class="blog_title" id="site-name" href="/homepage/">Quanxiang's Homepage</a></div><button class="menus_icon"><div class="navicon"></div></button><ul class="menus_items"><li class="menus_item"><a class="site-page" href="/homepage/"> About Me</a></li><li class="menus_item"><a class="site-page" href="/homepage/#News"> News</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Projects"> Projects</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="menus_item"><a class="site-page" href="/homepage/#Educations"> Educations</a></li><li class="menus_item"><a class="site-page" href="/"> Blog</a></li></ul></div></header><main id="page_main"><div class="side-card sticky lg-glass"><div class="card-wrap" itemscope itemtype="http://schema.org/Person"><div class="author-avatar"><img class="avatar-img" src="/homepage/img/avatar_.jpg" onerror="this.onerror=null;this.src='/homepage/img/profile.jpg'" alt="avatar"></div><div class="author-discrip"><h3>Quanxiang Liu</h3><p class="author-bio">PhD student at PolyU.</p></div><div class="author-links"><button class="btn m-social-links">Links</button><ul class="social-icons"><li><a class="social-icon" href="/homepage/img/qq_qrcode.jpg" target="_blank"><i class="fab fa-qq" aria-hidden="true"></i></a></li><li><a class="social-icon" href="/homepage/img/wechat_qrcode.jpg" target="_blank"><i class="fab fa-weixin" aria-hidden="true"></i></a></li><li><a class="social-icon" href="https://github.com/Immortalqx" target="_blank"><i class="fab fa-github" aria-hidden="true"></i></a></li><li><a class="social-icon" href="mailto:immortalqx@gmail.com" target="_blank"><i class="fas fa-envelope" aria-hidden="true"></i></a></li></ul></div><a class="cv-links" href="/homepage/attaches/CV.pdf" target="_blank"><i class="fas fa-file-pdf" aria-hidden="true"><span>CV</span></i></a></div></div><div class="page" itemscope itemtype="http://schema.org/CreativeWork"><h2 class="page-title">Colmap和Gaussian Splatting保存出来的ply文件格式解析</h2><article><h1 id="Colmap和Gaussian-Splatting保存出来的ply文件格式解析"><a href="#Colmap和Gaussian-Splatting保存出来的ply文件格式解析" class="headerlink" title="Colmap和Gaussian Splatting保存出来的ply文件格式解析"></a>Colmap和Gaussian Splatting保存出来的ply文件格式解析</h1><h2 id="Colmap"><a href="#Colmap" class="headerlink" title="Colmap"></a>Colmap</h2><p>打印Colmap稀疏重建的点云，前13行是这样的：</p>
+<pre class="line-numbers language-none"><code class="language-none">ply
+format binary_little_endian 1.0
+element vertex 100267
+property float x
+property float y
+property float z
+property float nx
+property float ny
+property float nz
+property uchar red
+property uchar green
+property uchar blue
+end_header<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>对应的数据是这样的：</p>
+<pre class="line-numbers language-none"><code class="language-none">-0.520981 4.31948 -0.425874 0 0 0 127 194 178<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>其实可以发现稀疏重建的点云，并没有计算每个点的法向，只是保存的ply文件有这些数据。</p>
+<h2 id="Gaussian-Splatting"><a href="#Gaussian-Splatting" class="headerlink" title="Gaussian Splatting"></a>Gaussian Splatting</h2><p>对于sh_degree设置为3的Gaussian，每个Gaussian有62个参数（不看法向，<strong>实际上只有59个</strong>），前66行是这样的：</p>
+<pre class="line-numbers language-none"><code class="language-none">ply
+format binary_little_endian 1.0
+element vertex 407216
+property float x
+property float y
+property float z
+property float nx
+property float ny
+property float nz
+property float f_dc_0
+property float f_dc_1
+property float f_dc_2
+property float f_rest_0
+property float f_rest_1
+property float f_rest_2
+property float f_rest_3
+property float f_rest_4
+property float f_rest_5
+property float f_rest_6
+property float f_rest_7
+property float f_rest_8
+property float f_rest_9
+property float f_rest_10
+property float f_rest_11
+property float f_rest_12
+property float f_rest_13
+property float f_rest_14
+property float f_rest_15
+property float f_rest_16
+property float f_rest_17
+property float f_rest_18
+property float f_rest_19
+property float f_rest_20
+property float f_rest_21
+property float f_rest_22
+property float f_rest_23
+property float f_rest_24
+property float f_rest_25
+property float f_rest_26
+property float f_rest_27
+property float f_rest_28
+property float f_rest_29
+property float f_rest_30
+property float f_rest_31
+property float f_rest_32
+property float f_rest_33
+property float f_rest_34
+property float f_rest_35
+property float f_rest_36
+property float f_rest_37
+property float f_rest_38
+property float f_rest_39
+property float f_rest_40
+property float f_rest_41
+property float f_rest_42
+property float f_rest_43
+property float f_rest_44
+property float opacity
+property float scale_0
+property float scale_1
+property float scale_2
+property float rot_0
+property float rot_1
+property float rot_2
+property float rot_3
+end_header<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>对应的数据是这样的：</p>
+<pre class="line-numbers language-none"><code class="language-none">2.1896963119506836 0.5654028058052063 1.664149284362793 0.0 0.0 0.0 0.5147678256034851 0.2996779680252075 -0.03710278868675232 0.02432778663933277 0.02444857358932495 0.02761399932205677 -0.009275455959141254 -0.07312484085559845 -0.07785580307245255 0.00238581420853734 0.059049881994724274 -0.00435364106670022 -0.00045146566117182374 0.028354087844491005 -0.08165063709020615 -0.044504206627607346 0.03321271389722824 0.02827625349164009 0.0210369061678648 0.029464859515428543 0.012756595388054848 0.0032518154475837946 -0.06004106625914574 -0.03746717795729637 0.014808553270995617 0.05368928611278534 -0.007978635840117931 -0.04243125021457672 0.002324196044355631 -0.05169673264026642 -0.08004658669233322 0.02979198843240738 0.05964512750506401 -0.022210335358977318 -0.03916030004620552 -0.007248427718877792 0.021033495664596558 0.02982276864349842 -0.004562453832477331 0.029783839359879494 0.003827654290944338 0.01913684606552124 -0.04349766671657562 -0.11221770942211151 -0.0740458145737648 -0.03573375567793846 0.08243989944458008 0.05897160992026329 -1.6227161884307861 -10.401392936706543 -3.377558946609497 -5.4260053634643555 0.9305478930473328 0.17775008082389832 -0.052619289606809616 -0.04175473749637604 2.176823616027832<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>对于sh_degree设置为0的Gaussian，每个Gaussian有17个参数（不看法向，<strong>实际上只有14个</strong>），前21行是这样的：</p>
+<pre class="line-numbers language-none"><code class="language-none">ply
+format binary_little_endian 1.0
+element vertex 1809737
+property float x
+property float y
+property float z
+property float nx
+property float ny
+property float nz
+property float f_dc_0
+property float f_dc_1
+property float f_dc_2
+property float opacity
+property float scale_0
+property float scale_1
+property float scale_2
+property float rot_0
+property float rot_1
+property float rot_2
+property float rot_3
+end_header<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>对应的数据是这样的：</p>
+<pre class="line-numbers language-none"><code class="language-none">-0.4938425123691559 4.382840156555176 -0.4051733613014221 0.0 0.0 0.0 0.18498234450817108 1.119383692741394 0.8595899343490601 -2.0330333709716797 -3.6038339138031006 -3.884824752807617 -3.724702835083008 0.8671903610229492 0.17955081164836884 -0.04104405641555786 -0.1000492125749588<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<h2 id="转换代码参考"><a href="#转换代码参考" class="headerlink" title="转换代码参考"></a>转换代码参考</h2><h3 id="Colmap二进制点云转ascii点云"><a href="#Colmap二进制点云转ascii点云" class="headerlink" title="Colmap二进制点云转ascii点云"></a>Colmap二进制点云转ascii点云</h3><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> open3d <span class="token keyword">as</span> o3d
+<span class="token keyword">import</span> argparse
+
+<span class="token keyword">def</span> <span class="token function">convert_ply</span><span class="token punctuation">(</span>input_file<span class="token punctuation">,</span> output_file<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token comment"># 读取二进制格式的PLY文件</span>
+    pcd <span class="token operator">=</span> o3d<span class="token punctuation">.</span>io<span class="token punctuation">.</span>read_point_cloud<span class="token punctuation">(</span>input_file<span class="token punctuation">)</span>
+    <span class="token comment"># 将PLY数据保存为文本格式的PLY文件</span>
+    o3d<span class="token punctuation">.</span>io<span class="token punctuation">.</span>write_point_cloud<span class="token punctuation">(</span>output_file<span class="token punctuation">,</span> pcd<span class="token punctuation">,</span> write_ascii<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span>
+
+    
+<span class="token keyword">if</span> __name__ <span class="token operator">==</span> <span class="token string">"__main__"</span><span class="token punctuation">:</span>
+    parser <span class="token operator">=</span> argparse<span class="token punctuation">.</span>ArgumentParser<span class="token punctuation">(</span>description<span class="token operator">=</span><span class="token string">'Convert binary PLY to ASCII PLY.'</span><span class="token punctuation">)</span>
+    parser<span class="token punctuation">.</span>add_argument<span class="token punctuation">(</span><span class="token string">'input_file'</span><span class="token punctuation">,</span> <span class="token builtin">type</span><span class="token operator">=</span><span class="token builtin">str</span><span class="token punctuation">,</span> <span class="token builtin">help</span><span class="token operator">=</span><span class="token string">'Path to the input binary PLY file'</span><span class="token punctuation">)</span>
+    parser<span class="token punctuation">.</span>add_argument<span class="token punctuation">(</span><span class="token string">'output_file'</span><span class="token punctuation">,</span> <span class="token builtin">type</span><span class="token operator">=</span><span class="token builtin">str</span><span class="token punctuation">,</span> <span class="token builtin">help</span><span class="token operator">=</span><span class="token string">'Path to the output ASCII PLY file'</span><span class="token punctuation">)</span>
+    args <span class="token operator">=</span> parser<span class="token punctuation">.</span>parse_args<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+    convert_ply<span class="token punctuation">(</span>args<span class="token punctuation">.</span>input_file<span class="token punctuation">,</span> args<span class="token punctuation">.</span>output_file<span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<h3 id="Gaussian-Splatting二进制点云转ascii点云"><a href="#Gaussian-Splatting二进制点云转ascii点云" class="headerlink" title="Gaussian Splatting二进制点云转ascii点云"></a>Gaussian Splatting二进制点云转ascii点云</h3><p>对于<code>sh_degree=3</code>的情况：</p>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> argparse
+<span class="token keyword">import</span> struct
+
+<span class="token keyword">def</span> <span class="token function">convert_ply</span><span class="token punctuation">(</span>input_file<span class="token punctuation">,</span> output_file<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">with</span> <span class="token builtin">open</span><span class="token punctuation">(</span>input_file<span class="token punctuation">,</span> <span class="token string">'rb'</span><span class="token punctuation">)</span> <span class="token keyword">as</span> f<span class="token punctuation">:</span>
+        binary_data <span class="token operator">=</span> f<span class="token punctuation">.</span>read<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># 找到头部结束的位置</span>
+    header_end <span class="token operator">=</span> binary_data<span class="token punctuation">.</span>find<span class="token punctuation">(</span><span class="token string">b'end_header\n'</span><span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token builtin">len</span><span class="token punctuation">(</span><span class="token string">b'end_header\n'</span><span class="token punctuation">)</span>
+    header <span class="token operator">=</span> binary_data<span class="token punctuation">[</span><span class="token punctuation">:</span>header_end<span class="token punctuation">]</span><span class="token punctuation">.</span>decode<span class="token punctuation">(</span><span class="token string">'utf-8'</span><span class="token punctuation">)</span>
+    body <span class="token operator">=</span> binary_data<span class="token punctuation">[</span>header_end<span class="token punctuation">:</span><span class="token punctuation">]</span>
+
+    <span class="token comment"># 生成新的 ASCII 头部</span>
+    ascii_header <span class="token operator">=</span> header<span class="token punctuation">.</span>replace<span class="token punctuation">(</span><span class="token string">'binary_little_endian'</span><span class="token punctuation">,</span> <span class="token string">'ascii'</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># 写入新的 ASCII 文件</span>
+    <span class="token keyword">with</span> <span class="token builtin">open</span><span class="token punctuation">(</span>output_file<span class="token punctuation">,</span> <span class="token string">'w'</span><span class="token punctuation">)</span> <span class="token keyword">as</span> f<span class="token punctuation">:</span>
+        f<span class="token punctuation">.</span>write<span class="token punctuation">(</span>ascii_header<span class="token punctuation">)</span>
+        <span class="token comment"># 解析每个顶点的数据</span>
+        offset <span class="token operator">=</span> <span class="token number">0</span>
+        <span class="token comment"># 确定每个顶点的格式和大小</span>
+        vertex_format <span class="token operator">=</span> <span class="token string">'&lt;3f3f3f1f45f1f3f4f'</span>  <span class="token comment"># x, y, z, nx, ny, nz, f_dc_0, f_dc_1, f_dc_2, f_rest_0 to f_rest_44, opacity, scale_0, scale_1, scale_2, rot_0, rot_1, rot_2, rot_3</span>
+        vertex_size <span class="token operator">=</span> struct<span class="token punctuation">.</span>calcsize<span class="token punctuation">(</span>vertex_format<span class="token punctuation">)</span>
+        vertex_count <span class="token operator">=</span> <span class="token builtin">int</span><span class="token punctuation">(</span>header<span class="token punctuation">.</span>split<span class="token punctuation">(</span><span class="token string">'element vertex '</span><span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">.</span>split<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+
+        <span class="token keyword">for</span> _ <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>vertex_count<span class="token punctuation">)</span><span class="token punctuation">:</span>
+            vertex_data <span class="token operator">=</span> struct<span class="token punctuation">.</span>unpack_from<span class="token punctuation">(</span>vertex_format<span class="token punctuation">,</span> body<span class="token punctuation">,</span> offset<span class="token punctuation">)</span>
+            f<span class="token punctuation">.</span>write<span class="token punctuation">(</span><span class="token string">' '</span><span class="token punctuation">.</span>join<span class="token punctuation">(</span><span class="token builtin">map</span><span class="token punctuation">(</span><span class="token builtin">str</span><span class="token punctuation">,</span> vertex_data<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token string">'\n'</span><span class="token punctuation">)</span>
+            offset <span class="token operator">+=</span> vertex_size
+
+<span class="token keyword">if</span> __name__ <span class="token operator">==</span> <span class="token string">"__main__"</span><span class="token punctuation">:</span>
+    parser <span class="token operator">=</span> argparse<span class="token punctuation">.</span>ArgumentParser<span class="token punctuation">(</span>description<span class="token operator">=</span><span class="token string">'Convert binary PLY to ASCII PLY.'</span><span class="token punctuation">)</span>
+    parser<span class="token punctuation">.</span>add_argument<span class="token punctuation">(</span><span class="token string">'input_file'</span><span class="token punctuation">,</span> <span class="token builtin">type</span><span class="token operator">=</span><span class="token builtin">str</span><span class="token punctuation">,</span> <span class="token builtin">help</span><span class="token operator">=</span><span class="token string">'Path to the input binary PLY file'</span><span class="token punctuation">)</span>
+    parser<span class="token punctuation">.</span>add_argument<span class="token punctuation">(</span><span class="token string">'output_file'</span><span class="token punctuation">,</span> <span class="token builtin">type</span><span class="token operator">=</span><span class="token builtin">str</span><span class="token punctuation">,</span> <span class="token builtin">help</span><span class="token operator">=</span><span class="token string">'Path to the output ASCII PLY file'</span><span class="token punctuation">)</span>
+    args <span class="token operator">=</span> parser<span class="token punctuation">.</span>parse_args<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+    convert_ply<span class="token punctuation">(</span>args<span class="token punctuation">.</span>input_file<span class="token punctuation">,</span> args<span class="token punctuation">.</span>output_file<span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>对于<code>sh_degree=0</code>的情况：</p>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> argparse
+<span class="token keyword">import</span> struct
+
+<span class="token keyword">def</span> <span class="token function">convert_ply</span><span class="token punctuation">(</span>input_file<span class="token punctuation">,</span> output_file<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">with</span> <span class="token builtin">open</span><span class="token punctuation">(</span>input_file<span class="token punctuation">,</span> <span class="token string">'rb'</span><span class="token punctuation">)</span> <span class="token keyword">as</span> f<span class="token punctuation">:</span>
+        binary_data <span class="token operator">=</span> f<span class="token punctuation">.</span>read<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># 找到头部结束的位置</span>
+    header_end <span class="token operator">=</span> binary_data<span class="token punctuation">.</span>find<span class="token punctuation">(</span><span class="token string">b'end_header\n'</span><span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token builtin">len</span><span class="token punctuation">(</span><span class="token string">b'end_header\n'</span><span class="token punctuation">)</span>
+    header <span class="token operator">=</span> binary_data<span class="token punctuation">[</span><span class="token punctuation">:</span>header_end<span class="token punctuation">]</span><span class="token punctuation">.</span>decode<span class="token punctuation">(</span><span class="token string">'utf-8'</span><span class="token punctuation">)</span>
+    body <span class="token operator">=</span> binary_data<span class="token punctuation">[</span>header_end<span class="token punctuation">:</span><span class="token punctuation">]</span>
+
+    <span class="token comment"># 生成新的 ASCII 头部</span>
+    ascii_header <span class="token operator">=</span> header<span class="token punctuation">.</span>replace<span class="token punctuation">(</span><span class="token string">'binary_little_endian'</span><span class="token punctuation">,</span> <span class="token string">'ascii'</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># 写入新的 ASCII 文件</span>
+    <span class="token keyword">with</span> <span class="token builtin">open</span><span class="token punctuation">(</span>output_file<span class="token punctuation">,</span> <span class="token string">'w'</span><span class="token punctuation">)</span> <span class="token keyword">as</span> f<span class="token punctuation">:</span>
+        f<span class="token punctuation">.</span>write<span class="token punctuation">(</span>ascii_header<span class="token punctuation">)</span>
+        <span class="token comment"># 解析每个顶点的数据</span>
+        offset <span class="token operator">=</span> <span class="token number">0</span>
+        vertex_format <span class="token operator">=</span> <span class="token string">'&lt;3f3f3f1f3f4f'</span>  <span class="token comment"># x, y, z, nx, ny, nz, f_dc_0, f_dc_1, f_dc_2, opacity, scale_0, scale_1, scale_2, rot_0, rot_1, rot_2, rot_3</span>
+        vertex_size <span class="token operator">=</span> struct<span class="token punctuation">.</span>calcsize<span class="token punctuation">(</span>vertex_format<span class="token punctuation">)</span>
+        vertex_count <span class="token operator">=</span> <span class="token builtin">int</span><span class="token punctuation">(</span>header<span class="token punctuation">.</span>split<span class="token punctuation">(</span><span class="token string">'element vertex '</span><span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">.</span>split<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+
+        <span class="token keyword">for</span> _ <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>vertex_count<span class="token punctuation">)</span><span class="token punctuation">:</span>
+            vertex_data <span class="token operator">=</span> struct<span class="token punctuation">.</span>unpack_from<span class="token punctuation">(</span>vertex_format<span class="token punctuation">,</span> body<span class="token punctuation">,</span> offset<span class="token punctuation">)</span>
+            f<span class="token punctuation">.</span>write<span class="token punctuation">(</span><span class="token string">' '</span><span class="token punctuation">.</span>join<span class="token punctuation">(</span><span class="token builtin">map</span><span class="token punctuation">(</span><span class="token builtin">str</span><span class="token punctuation">,</span> vertex_data<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token string">'\n'</span><span class="token punctuation">)</span>
+            offset <span class="token operator">+=</span> vertex_size
+
+<span class="token keyword">if</span> __name__ <span class="token operator">==</span> <span class="token string">"__main__"</span><span class="token punctuation">:</span>
+    parser <span class="token operator">=</span> argparse<span class="token punctuation">.</span>ArgumentParser<span class="token punctuation">(</span>description<span class="token operator">=</span><span class="token string">'Convert binary PLY to ASCII PLY.'</span><span class="token punctuation">)</span>
+    parser<span class="token punctuation">.</span>add_argument<span class="token punctuation">(</span><span class="token string">'input_file'</span><span class="token punctuation">,</span> <span class="token builtin">type</span><span class="token operator">=</span><span class="token builtin">str</span><span class="token punctuation">,</span> <span class="token builtin">help</span><span class="token operator">=</span><span class="token string">'Path to the input binary PLY file'</span><span class="token punctuation">)</span>
+    parser<span class="token punctuation">.</span>add_argument<span class="token punctuation">(</span><span class="token string">'output_file'</span><span class="token punctuation">,</span> <span class="token builtin">type</span><span class="token operator">=</span><span class="token builtin">str</span><span class="token punctuation">,</span> <span class="token builtin">help</span><span class="token operator">=</span><span class="token string">'Path to the output ASCII PLY file'</span><span class="token punctuation">)</span>
+    args <span class="token operator">=</span> parser<span class="token punctuation">.</span>parse_args<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+    convert_ply<span class="token punctuation">(</span>args<span class="token punctuation">.</span>input_file<span class="token punctuation">,</span> args<span class="token punctuation">.</span>output_file<span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+</article></div></main><script src="/homepage/js/layout-init.js"></script><div class="nav-wrap"><div class="nav"><button class="site-nav"><div class="navicon"></div></button><ul class="nav_items"><li class="nav_item"><a class="nav-page" href="/homepage/"> About Me</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#News"> News</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Projects"> Projects</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Honors-and-Awards"> Honors and Awards</a></li><li class="nav_item"><a class="nav-page" href="/homepage/#Educations"> Educations</a></li><li class="nav_item"><a class="nav-page" href="/"> Blog</a></li></ul></div><div class="cd-top"><i class="fa fa-arrow-up" aria-hidden="true"></i></div></div><script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jquery-pjax@latest/jquery.pjax.min.js"></script><script src="/homepage/js/main.js"></script></body></html>
