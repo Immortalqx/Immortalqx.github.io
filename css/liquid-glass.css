@@ -509,6 +509,20 @@ article .card .card-content {
   background: transparent;
 }
 
+/* Matery's summary clamp paints an opaque ::after square to cover the
+   generated "...". The square matched the old flat card colour, but on the
+   translucent glass card it reads as a floating dark block. Drop the square
+   and fade the last line with a mask instead. */
+.block-with-text {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.3em), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 1.3em), transparent 100%);
+}
+
+.block-with-text::before,
+.block-with-text::after {
+  content: none;
+}
+
 /* the wrapper around every timeline card is a white plate with a 5px radius;
    it showed through the card 18px corners as a square white block */
 #cd-timeline .cd-timeline-content {
