@@ -353,14 +353,14 @@
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    6.1k
+                    6.5k
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    22 分
+                    24 分
                 </div>
                 
 
@@ -447,7 +447,7 @@
 <p>1960 年，J.C.R. Licklider 在《Man-Computer Symbiosis》[17] 中做过一个著名的时间统计：他记录自己日常做科研与技术思考的时间，惊愕地发现，<strong>足足 85% 的“思考时间”，其实都耗在了画图表、对齐数据、找资料这些“进入思考状态之前的机械准备”（getting into a position to think）上</strong>。在他设想的人机共生里，机器负责扫清这 85% 的例行障碍，而人类牢牢握住四件事：<strong>设定目标（set goals）、提出假设（formulate hypotheses）、制定判据（determine criteria）与执行评估（perform evaluations）</strong>。</p>
 <p>两年后，Douglas Engelbart 在《Augmenting Human Intellect》（1962）[18] 里提出了 <strong>H-LAM/T</strong> 框架：真正的智能增强，不是造一个把人排挤在外的黑箱，而是<strong>人、语言、工具、方法论与持续训练（Human + Language + Artifacts + Methodology + Training）</strong>的协同演化。</p>
 <p>为什么不能把那剩下的东西也一起外包掉？因为就像迈克尔·波兰尼（Michael Polanyi）在《默会维度》（<em>The Tacit Dimension</em>, 1966）[19] 里说的那样：<strong>“We can know more than we can tell.”</strong> 盲人并不是在感受掌心里的手杖，而是通过长期试错把手杖“内居（indwelling）”为身体感知的延伸，去直接触碰前方的台阶与石块。你对代码架构的直觉、对一篇论文“味道不对”的警觉、在系统崩盘时一眼定位病灶的嗅觉，全都是无法写进 Prompt 的<strong>默会知识</strong>，只能在亲身承受阻力与反馈的过程中长出来。</p>
-<p>我找到一个很好的例子，SpaceXSI 首席工程师 Lauren Tan（*@poteto*）在 AI Engineer Code Summit 上的演讲《All Code Is Slop (Except Mine)》[20]。</p>
+<p>我找到一个很好的例子，SpaceXSI 首席工程师 Lauren Tan 在 AI Engineer Code Summit 上的演讲《All Code Is Slop (Except Mine)》[20]。</p>
 <p>面对“AI 生成的代码全都是不可维护的垃圾（AI slop）”这一普遍抱怨，Lauren Tan 给出了一个反直觉的回答：<strong>Slop 并不是 AI 的必然产物，而是糟糕工程环境的产物。</strong> 她的团队在重度使用 Coding Agent 协作下，单月合并 PR 规模曾冲到约 11,000 个（她个人单月约 3,000 个 PR），同时生产环境的回滚率（revert rate）却稳定压在 <strong>0.5%</strong> 左右。</p>
 <p>他们靠的不是在 <code>AGENTS.md</code> 或系统提示词里写越来越长的“小作文”。恰恰相反，Lauren Tan 认为<strong>自然语言指令（prose）是最弱的约束</strong>，因为在上下文压力下，Agent 总能自己“圆过去”。她提出了一套<strong>“纠偏倒金字塔”（Inverse Pyramid）</strong>，核心就是把人类的判断力、架构品味与默会知识，沉淀进<strong>确定性的验证回路（verification loops）</strong>里：</p>
 <ol>
@@ -457,9 +457,13 @@
 <li><strong>给 Agent 装上“手和眼”</strong>：让 Agent 自己把应用跑起来，借助 Chrome DevTools、截图和录屏采集执行证据，使人类工程师从“逐行肉眼读代码”，转向<strong>审阅运行证据与把控验证标准</strong>。</li>
 </ol>
 <p>这其实精准呼应了前面讨论的问题：当人把自身最高级的判断力（即“什么架构是健康的、什么行为算通过验证”）变成整个系统的骨架时，Coding Agent 的许多输出就会被约束在确定性的轨道里，我们只需要花相对较小的精力，就可以完成对结果的验证。</p>
-<h2 id="跋：保留验证的能力"><a href="#跋：保留验证的能力" class="headerlink" title="跋：保留验证的能力"></a>跋：保留验证的能力</h2><p>如果Agent已经什么都可以做了，我想，自己至少要保留验证的能力。</p>
-<p>我知道自己在做什么吗？我知道我在让我的Agent做什么吗？做成什么样子是对的？做成什么样子是错的？</p>
-<p>验证的质量永远只能来自人，而它恰恰决定了人使用一切智能工具的上限。</p>
+<h2 id="跋：保留定义与验证的能力"><a href="#跋：保留定义与验证的能力" class="headerlink" title="跋：保留定义与验证的能力"></a>跋：保留定义与验证的能力</h2><p>所以，当 Agent 干活时，我应该做什么？除了思考如何面对即将到来的 AGI，或许更该回到 Licklider 所说的那四件事：如何为系统<strong>设定目标、提出假设</strong>，又如何<strong>制定判据、执行评估</strong>——前者决定往哪走，后者决定做成什么样才算对。</p>
+<p>这其实呼应了《大bench时代生存指南》[21] 里的一段话：</p>
+<blockquote>
+<p>未来可能每一家业务公司都是一家数据公司，每一个行业专家都可以是一个 bencher。因为他们真正在行业运用 AI 的前沿，只要模型的产出与人的期待有 gap，就会源源不断涌现的 eval/bench。理论上来讲这样的数据分布才会让我们造出来的模型完全对齐人类需求。所以我分享这些的目的就是想帮助大家打通从行业 knowhow 到模型评测工程的最后一公里，AI for everything, and then everything for AI。做好一个题之后就可以把经验沉淀成一个 skill，去 scale 更多的场景。</p>
+</blockquote>
+<p>我们期待 Agent 做的，和 Agent 实际做出来的往往存在偏差，毕竟每个人的知识、要做的任务和需求都是独特的。向外看，把这些独特的认知与默会知识沉淀为严密的判据与评测方法，才能让 Agent 真正对齐现实需求，做好我们想让它做的事；向内看，亲自设定假设、审视运行轨迹与把控标准，也是防止我们在顺滑的自动化中丧失接管能力的护栏。</p>
+<p>最后，验证的质量永远只能来自人，而它恰恰决定了人使用一切智能工具的上限。</p>
 <h2 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h2><p>[1] Rich Sutton. <em>The Bitter Lesson</em>. <a target="_blank" rel="noopener" href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">http://www.incompleteideas.net/IncIdeas/BitterLesson.html</a></p>
 <p>[2] E. M. Forster. <em>The Machine Stops</em>. <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/72890">https://www.gutenberg.org/ebooks/72890</a></p>
 <p>[3] Plato. <em>Phaedrus</em> (trans. Benjamin Jowett). <a target="_blank" rel="noopener" href="https://classics.mit.edu/Plato/phaedrus.html">https://classics.mit.edu/Plato/phaedrus.html</a></p>
@@ -480,6 +484,7 @@
 <p>[18] Douglas C. Engelbart. <em>Augmenting Human Intellect: A Conceptual Framework</em>. <a target="_blank" rel="noopener" href="https://www.dougengelbart.org/content/view/138/">https://www.dougengelbart.org/content/view/138/</a></p>
 <p>[19] Abida Malik. <em>Tacit Knowing: What it is and Why it Matters</em> (on Michael Polanyi). <a target="_blank" rel="noopener" href="https://www.cambridge.org/core/journals/episteme/article/tacit-knowing-what-it-is-and-why-it-matters/A4CACF1D470C48BF4857734DC9FEB320">https://www.cambridge.org/core/journals/episteme/article/tacit-knowing-what-it-is-and-why-it-matters/A4CACF1D470C48BF4857734DC9FEB320</a></p>
 <p>[20] Lauren Tan, SpaceXSI. <em>All Code Is Slop (Except Mine)</em>. <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=O_zcc6Xl12g">https://www.youtube.com/watch?v=O_zcc6Xl12g</a></p>
+<p>[21] JamesZhu. <em>大bench时代生存指南</em>. <a target="_blank" rel="noopener" href="https://x.com/JamesZhu1102/status/2126350662892138733?a=9MknP9-W5778AyBOivA&amp;s=20">https://x.com/JamesZhu1102/status/2126350662892138733?a=9MknP9-W5778AyBOivA&amp;s=20</a></p>
 
                 
             </div>
@@ -987,7 +992,7 @@
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">367.8k</span>&nbsp;字
+                class="white-color">368.2k</span>&nbsp;字
             
             
             
