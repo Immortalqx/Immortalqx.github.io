@@ -777,6 +777,13 @@ article .article-tags .chip,
   background-color: rgba(255, 255, 255, 0.26) !important;
 }
 
+/* #artDetail .tag_share .article-tag .chip in matery.css sets an uncoloured
+   "1px solid" border, so it falls back to the dark text colour and reads as a
+   black outline. Use the same glass edge as the article-head tags. */
+#artDetail .tag_share .article-tag .chip {
+  border-color: rgba(255, 255, 255, 0.58) !important;
+}
+
 .chip .tag-length {
   color: #5f6b78 !important;
 }
@@ -927,6 +934,24 @@ body.DarkMode .chip {
 
 body.DarkMode .chip .tag-length {
   color: #8b949e !important;
+}
+
+/* The old dark theme inverts the footer tag chips, which washes them out.
+   Keep them identical to the article-head tags, and restore readable text
+   for the copyright notice whose plain spans otherwise inherit the light
+   body colour. */
+body.DarkMode #artDetail .tag_share .article-tag .chip {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  filter: none !important;
+}
+
+body.DarkMode #artDetail .reprint {
+  color: rgba(255, 255, 255, 0.90);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+body.DarkMode #artDetail .comment_headling {
+  color: rgba(255, 255, 255, 0.90);
 }
 
 body.DarkMode .chip-container .chip-active,
