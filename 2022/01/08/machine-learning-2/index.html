@@ -34,6 +34,7 @@
 <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
 <link rel="stylesheet" type="text/css" href="/css/matery.css">
 <link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/liquid-glass.css">
 <script>
     (function () {
         var darkStyleLink = document.createElement('link');
@@ -73,6 +74,9 @@
 
     <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
 
+    <!-- Liquid Glass: procedural refraction maps + glass interactions -->
+    <script defer src="/js/liquid-glass.js"></script>
+
 <meta name="generator" content="Hexo 5.4.2">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
 <link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
@@ -87,7 +91,7 @@
     </script>
     <header class="navbar-fixed">
     <nav id="headNav" class="bg-color">
-        <div id="navContainer" class="nav-wrapper container">
+        <div id="navContainer" class="nav-wrapper container lg-pill">
             <div class="brand-logo">
                 <a href="/" class="waves-effect waves-light">
                     
@@ -179,21 +183,13 @@
   </li>
 </ul>
 
-
-<div id="mobile-nav" class="side-nav sidenav">
-
-    <div class="mobile-head bg-color">
-        
-        <img src="/medias/logo_color.png" class="logo-img circle responsive-img">
-        
-        <div class="logo-name">所念皆星河</div>
-        <div class="logo-desc">
-            
-            其疾如风，侵掠如火，难知如阴
-            
         </div>
-    </div>
 
+        
+    </nav>
+
+    
+<div id="mobile-nav" class="side-nav sidenav" aria-label="站点导航">
     <ul class="menu-list mobile-menu-list">
         
         <li class="m-nav-item">
@@ -267,11 +263,6 @@
 </div>
 
 
-        </div>
-
-        
-    </nav>
-
 </header>
 
     
@@ -296,23 +287,40 @@
 <main class="post-container content">
 
     
-    <div class="row">
-    <div id="main-content" class="col s12 m12 l9">
+    
+
+<details id="toc-aside" class="toc-panel" open>
+    <summary>
+        
+        <i class="far fa-list-alt" aria-hidden="true"></i>
+        <span>目录</span>
+        
+        <i class="toc-arrow fas fa-chevron-down" aria-hidden="true"></i>
+    </summary>
+    <div class="toc-body">
+        <div id="toc-content" class="toc-pane is-active" data-toc-pane="toc"></div>
+        
+    </div>
+</details>
+
+
+<div class="row">
+    <div id="main-content" class="col s12 m12 l12">
         <!-- 文章内容详情 -->
 <div id="artDetail">
-    <div class="card">
+    <div class="card lg-glass">
         <div class="card-content article-info">
             <div class="row tag-cate">
                 <div class="col s7">
                     
                     <div class="article-tag">
                         
-                            <a href="/tags/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92/">
-                                <span class="chip bg-color">逻辑回归</span>
-                            </a>
-                        
                             <a href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/">
                                 <span class="chip bg-color">机器学习</span>
+                            </a>
+                        
+                            <a href="/tags/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92/">
+                                <span class="chip bg-color">逻辑回归</span>
                             </a>
                         
                     </div>
@@ -323,8 +331,8 @@
                     <div class="post-cate">
                         <i class="fas fa-bookmark fa-fw icon-category"></i>
                         
-                            <a href="/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/" class="post-category">
-                                机器学习
+                            <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" class="post-category">
+                                人工智能
                             </a>
                         
                     </div>
@@ -395,18 +403,32 @@
 <p>然而线性回归的鲁棒性很差，例如在上图的数据集上建立回归，因最右边噪点的存在，使回归模型在训练集上表现都很差。这主要是由于线性回归在整个实数域内敏感度一致，而分类范围，需要在$[0,1]$。</p>
 <p>逻辑回归就是一种减小预测范围，将预测值限定为$[0,1]$间的一种回归模型，其回归方程与回归曲线如下图所示。逻辑曲线在$z=0$时，十分敏感，在$z&gt;&gt;0$或$z&lt;&lt;0$处，都不敏感，将预测值限定为$(0,1)$。</p>
 <h3 id="2-1-逻辑回归表达式"><a href="#2-1-逻辑回归表达式" class="headerlink" title="2.1 逻辑回归表达式"></a>2.1 逻辑回归表达式</h3><p>这个函数称为Logistic函数(Logistic Function)，也称为Sigmoid函数(Sigmoid Function)。函数公式如下：</p>
-<p>$$<br>g(z) = \frac{1}{1+e^{-z}}<br>$$</p>
+<p>$$
+g(z) = \frac{1}{1+e^{-z}}
+$$</p>
 <p>Logistic函数:</p>
 <ul>
 <li>当$z$趋近于无穷大时，$g(z)$趋近于1；</li>
 <li>当$z$趋近于无穷小时，$g(z)$趋近于0。</li>
 </ul>
-<p>Logistic函数的图形如上图所示。Logistic函数求导时有一个特性，这个特性将在下面的推导中用到，这个特性为：<br>$$<br>g’(z) =  \frac{d}{dz} \frac{1}{1+e^{-z}} \<br>      =  \frac{1}{(1+e^{-z})^2}(e^{-z}) \<br>      =  \frac{1}{(1+e^{-z})} (1 - \frac{1}{(1+e^{-z})}) \<br>      =  g(z)(1-g(z))<br>$$<br>逻辑回归本质上是线性回归，只是在特征到结果的映射中加入了一层函数映射，即先把特征线性求和，然后使用函数$g(z)$将做为假设函数来预测。</p>
-<p>$g(z)$可以将连续值映射到0到1之间。线性回归模型的表达式带入$g(z)$，就得到逻辑回归的表达式:<br>$$<br>h_\theta(x) = g(\theta^T x) = \frac{1}{1+e^{-\theta^T x}}<br>$$</p>
+<p>Logistic函数的图形如上图所示。Logistic函数求导时有一个特性，这个特性将在下面的推导中用到，这个特性为：<br>$$
+g'(z) =  \frac{d}{dz} \frac{1}{1+e^{-z}} \\
+      =  \frac{1}{(1+e^{-z})^2}(e^{-z}) \\
+      =  \frac{1}{(1+e^{-z})} (1 - \frac{1}{(1+e^{-z})}) \\
+      =  g(z)(1-g(z))
+$$<br>逻辑回归本质上是线性回归，只是在特征到结果的映射中加入了一层函数映射，即先把特征线性求和，然后使用函数$g(z)$将做为假设函数来预测。</p>
+<p>$g(z)$可以将连续值映射到0到1之间。线性回归模型的表达式带入$g(z)$，就得到逻辑回归的表达式:<br>$$
+h_\theta(x) = g(\theta^T x) = \frac{1}{1+e^{-\theta^T x}}
+$$</p>
 <h3 id="2-2-逻辑回归的软分类"><a href="#2-2-逻辑回归的软分类" class="headerlink" title="2.2 逻辑回归的软分类"></a>2.2 逻辑回归的软分类</h3><p>现在我们将y的取值$h_\theta(x)$通过Logistic函数归一化到(0,1)间，$y$的取值有特殊的含义，它表示结果取1的概率，因此对于输入$x$分类结果为类别1和类别0的概率分别为：</p>
-<p>$$<br>P(y=1|x,\theta) = h_\theta(x) \<br>P(y=0|x,\theta) = 1 - h_\theta(x)<br>$$</p>
+<p>$$
+P(y=1|x,\theta) = h_\theta(x) \\
+P(y=0|x,\theta) = 1 - h_\theta(x)
+$$</p>
 <p>对上面的表达式合并一下就是：</p>
-<p>$$<br>p(y|x,\theta) = (h_\theta(x))^y (1 - h_\theta(x))^{1-y}<br>$$</p>
+<p>$$
+p(y|x,\theta) = (h_\theta(x))^y (1 - h_\theta(x))^{1-y}
+$$</p>
 <h3 id="2-3-梯度上升"><a href="#2-3-梯度上升" class="headerlink" title="2.3 梯度上升"></a>2.3 梯度上升</h3><p>得到了逻辑回归的表达式，下一步跟线性回归类似，构建似然函数，然后最大似然估计，最终推导出$\theta$的迭代更新表达式。只不过这里用的不是梯度下降，而是梯度上升，因为这里是最大化似然函数。</p>
 <p>假设训练样本相互独立，那么似然函数表达式为：</p>
 <p><img src="/images/machine-learning/2-4.png"></p>
@@ -416,11 +438,13 @@
 <p><img src="/images/machine-learning/2-6.png"></p>
 <p>这个求偏导过程中：</p>
 <ul>
-<li>第一步是对$\theta$偏导的转化，依据偏导公式：$y=lnx$, $y’=1/x$。</li>
-<li>第二步是根据$g(z)$求导的特性$g’(z) = g(z)(1 - g(z))$ 。</li>
+<li>第一步是对$\theta$偏导的转化，依据偏导公式：$y=lnx$, $y'=1/x$。</li>
+<li>第二步是根据$g(z)$求导的特性$g'(z) = g(z)(1 - g(z))$ 。</li>
 <li>第三步就是普通的变换。</li>
 </ul>
-<p>这样我们就得到了梯度上升每次迭代的更新方向，那么$\theta$的迭代表达式为：<br>$$<br>\theta = \theta + \eta (y^i - h_\theta(x^i)) x_j^i<br>$$</p>
+<p>这样我们就得到了梯度上升每次迭代的更新方向，那么$\theta$的迭代表达式为：<br>$$
+\theta = \theta + \eta (y^i - h_\theta(x^i)) x_j^i
+$$</p>
 <p>其中$\eta$是学习速率。</p>
 <h2 id="3-手写逻辑回归"><a href="#3-手写逻辑回归" class="headerlink" title="3. 手写逻辑回归"></a>3. 手写逻辑回归</h2><p>这里以手写数字识别为例。我们手写一个逻辑回归类处理这个多分类问题，同时使用sklearn的逻辑回归模型作对比。</p>
 <p><img src="/images/machine-learning/2-7.png"></p>
@@ -765,12 +789,12 @@ fig_num <span class="token operator">=</span> <span class="token number">0</span
                     
                         <div class="article-tag">
                             
-                                <a href="/tags/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92/">
-                                    <span class="chip bg-color">逻辑回归</span>
-                                </a>
-                            
                                 <a href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/">
                                     <span class="chip bg-color">机器学习</span>
+                                </a>
+                            
+                                <a href="/tags/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92/">
+                                    <span class="chip bg-color">逻辑回归</span>
                                 </a>
                             
                         </div>
@@ -978,8 +1002,8 @@ fig_num <span class="token operator">=</span> <span class="token number">0</span
                             
                             <i class="fas fa-bookmark fa-fw icon-category"></i>
                             
-                            <a href="/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/" class="post-category">
-                                    机器学习
+                            <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" class="post-category">
+                                    人工智能
                                 </a>
                             
                             
@@ -988,6 +1012,10 @@ fig_num <span class="token operator">=</span> <span class="token number">0</span
                 </div>
                 
                 <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/">
+                        <span class="chip bg-color">深度学习</span>
+                    </a>
                     
                     <a href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/">
                         <span class="chip bg-color">机器学习</span>
@@ -1031,8 +1059,8 @@ fig_num <span class="token operator">=</span> <span class="token number">0</span
                             
                             <i class="fas fa-bookmark fa-fw icon-category"></i>
                             
-                            <a href="/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/" class="post-category">
-                                    机器学习
+                            <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" class="post-category">
+                                    人工智能
                                 </a>
                             
                             
@@ -1048,6 +1076,10 @@ fig_num <span class="token operator">=</span> <span class="token number">0</span
                     
                     <a href="/tags/K-Means/">
                         <span class="chip bg-color">K-Means</span>
+                    </a>
+                    
+                    <a href="/tags/%E8%81%9A%E7%B1%BB/">
+                        <span class="chip bg-color">聚类</span>
                     </a>
                     
                 </div>
@@ -1087,12 +1119,6 @@ fig_num <span class="token operator">=</span> <span class="token number">0</span
 
 
     </div>
-    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
-        <div class="toc-widget card" style="background-color: white;">
-            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
-            <div id="toc-content"></div>
-        </div>
-    </div>
 </div>
 
 <!-- TOC 悬浮按钮. -->
@@ -1114,6 +1140,61 @@ fig_num <span class="token operator">=</span> <span class="token number">0</span
             collapseDepth: Number('0'),
             headingSelector: 'h2, h3, h4'
         });
+
+        const tocPanel = document.getElementById('toc-aside');
+        const seriesPane = document.getElementById('series-content');
+        const switchTocTab = function (targetName) {
+            if (!tocPanel) return;
+            tocPanel.querySelectorAll('.toc-tab').forEach(function (btn) {
+                const active = btn.getAttribute('data-toc-tab') === targetName;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            tocPanel.querySelectorAll('.toc-pane').forEach(function (pane) {
+                const active = pane.getAttribute('data-toc-pane') === targetName;
+                pane.classList.toggle('is-active', active);
+                if (active) {
+                    pane.removeAttribute('hidden');
+                } else {
+                    pane.setAttribute('hidden', '');
+                }
+            });
+            if (targetName === 'series' && seriesPane) {
+                const currentItem = seriesPane.querySelector('.toc-series-item.is-current');
+                if (currentItem && typeof currentItem.scrollIntoView === 'function') {
+                    requestAnimationFrame(function () {
+                        currentItem.scrollIntoView({ block: 'nearest' });
+                    });
+                }
+            }
+        };
+
+        if (tocPanel) {
+            tocPanel.querySelectorAll('.toc-tab').forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (!tocPanel.open) {
+                        tocPanel.open = true;
+                        tocPanel.classList.add('is-open');
+                    }
+                    switchTocTab(btn.getAttribute('data-toc-tab'));
+                });
+            });
+        }
+
+        // A post without usable h2/h3/h4 headings should fall back to series tab if available, or hide the empty panel.
+        if (document.querySelectorAll('#toc-content a').length === 0) {
+            if (seriesPane && tocPanel) {
+                const tocTabBtn = tocPanel.querySelector('.toc-tab[data-toc-tab="toc"]');
+                if (tocTabBtn) tocTabBtn.style.display = 'none';
+                switchTocTab('series');
+            } else {
+                let tocBtn = document.getElementById('floating-toc-btn');
+                if (tocPanel) tocPanel.style.display = 'none';
+                if (tocBtn) tocBtn.style.display = 'none';
+            }
+        }
 
         // Set scroll toc fixed.
         let tocHeight = parseInt($(window).height() * 0.4 - 64);
@@ -1154,12 +1235,15 @@ fig_num <span class="token operator">=</span> <span class="token number">0</span
         let $tocAside = $('#toc-aside');
         let $mainContent = $('#main-content');
         $('#floating-toc-btn .btn-floating').click(function () {
-            if ($tocAside.hasClass(expandedClass)) {
-                $tocAside.removeClass(expandedClass).hide();
-                $mainContent.removeClass('l9');
-            } else {
-                $tocAside.addClass(expandedClass).show();
-                $mainContent.addClass('l9');
+            var tocPanel = document.getElementById('toc-aside');
+            if (tocPanel) {
+                if (tocPanel.classList.contains('is-open')) {
+                    tocPanel.classList.remove('is-open');
+                    tocPanel.removeAttribute('open');
+                } else {
+                    tocPanel.classList.add('is-open');
+                    tocPanel.setAttribute('open', '');
+                }
             }
             fixPostCardWidth('artDetail', 'prenext-posts');
         });
@@ -1172,12 +1256,20 @@ fig_num <span class="token operator">=</span> <span class="token number">0</span
 </main>
 
 
-<script src="https://cdn.bootcss.com/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-<script>
+<script type="text/x-mathjax-config">
     MathJax.Hub.Config({
-        tex2jax: {inlineMath: [['$', '$'], ['\\(', '\\)']]}
+        tex2jax: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            processEscapes: true
+        },
+        "HTML-CSS": {
+            availableFonts: ["TeX"],
+            preferredFont: "TeX",
+            webFont: "TeX"
+        }
     });
 </script>
+<script src="https://cdn.bootcss.com/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
 
 
@@ -1196,7 +1288,7 @@ fig_num <span class="token operator">=</span> <span class="token number">0</span
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">275.6k</span>&nbsp;字
+                class="white-color">459.8k</span>&nbsp;字
             
             
             
@@ -1409,10 +1501,19 @@ $(function () {
 <div class="stars-con">
     <div id="stars"></div>
     <div id="stars2"></div>
-    <div id="stars3"></div>  
+    <div id="stars3"></div>
 </div>
 
 <script>
+    function updateStarScale() {
+        // 星点 box-shadow 的坐标场固定为 2000×2000，随视口整体缩放以覆盖宽屏。
+        var scale = Math.max(window.innerWidth, window.innerHeight) / 2000;
+        document.documentElement.style.setProperty('--star-scale', Math.max(scale, 0.1).toFixed(4));
+    }
+
+    updateStarScale();
+    window.addEventListener('resize', updateStarScale);
+
     function switchNightMode() {
         const targetMode = $('body').hasClass('DarkMode') ? 'light' : 'dark';
         const hasGiscus = typeof window.syncGiscusTheme === 'function';

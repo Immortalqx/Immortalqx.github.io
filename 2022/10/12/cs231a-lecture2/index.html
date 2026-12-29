@@ -42,6 +42,7 @@ Reading:
 <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
 <link rel="stylesheet" type="text/css" href="/css/matery.css">
 <link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/liquid-glass.css">
 <script>
     (function () {
         var darkStyleLink = document.createElement('link');
@@ -81,6 +82,9 @@ Reading:
 
     <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
 
+    <!-- Liquid Glass: procedural refraction maps + glass interactions -->
+    <script defer src="/js/liquid-glass.js"></script>
+
 <meta name="generator" content="Hexo 5.4.2">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
 <link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
@@ -95,7 +99,7 @@ Reading:
     </script>
     <header class="navbar-fixed">
     <nav id="headNav" class="bg-color">
-        <div id="navContainer" class="nav-wrapper container">
+        <div id="navContainer" class="nav-wrapper container lg-pill">
             <div class="brand-logo">
                 <a href="/" class="waves-effect waves-light">
                     
@@ -187,21 +191,13 @@ Reading:
   </li>
 </ul>
 
-
-<div id="mobile-nav" class="side-nav sidenav">
-
-    <div class="mobile-head bg-color">
-        
-        <img src="/medias/logo_color.png" class="logo-img circle responsive-img">
-        
-        <div class="logo-name">所念皆星河</div>
-        <div class="logo-desc">
-            
-            其疾如风，侵掠如火，难知如阴
-            
         </div>
-    </div>
 
+        
+    </nav>
+
+    
+<div id="mobile-nav" class="side-nav sidenav" aria-label="站点导航">
     <ul class="menu-list mobile-menu-list">
         
         <li class="m-nav-item">
@@ -275,11 +271,6 @@ Reading:
 </div>
 
 
-        </div>
-
-        
-    </nav>
-
 </header>
 
     
@@ -304,11 +295,28 @@ Reading:
 <main class="post-container content">
 
     
-    <div class="row">
-    <div id="main-content" class="col s12 m12 l9">
+    
+
+<details id="toc-aside" class="toc-panel" open>
+    <summary>
+        
+        <i class="far fa-list-alt" aria-hidden="true"></i>
+        <span>目录</span>
+        
+        <i class="toc-arrow fas fa-chevron-down" aria-hidden="true"></i>
+    </summary>
+    <div class="toc-body">
+        <div id="toc-content" class="toc-pane is-active" data-toc-pane="toc"></div>
+        
+    </div>
+</details>
+
+
+<div class="row">
+    <div id="main-content" class="col s12 m12 l12">
         <!-- 文章内容详情 -->
 <div id="artDetail">
-    <div class="card">
+    <div class="card lg-glass">
         <div class="card-content article-info">
             <div class="row tag-cate">
                 <div class="col s7">
@@ -317,6 +325,10 @@ Reading:
                         
                             <a href="/tags/CS231A/">
                                 <span class="chip bg-color">CS231A</span>
+                            </a>
+                        
+                            <a href="/tags/%E7%9B%B8%E6%9C%BA%E6%A8%A1%E5%9E%8B/">
+                                <span class="chip bg-color">相机模型</span>
                             </a>
                         
                     </div>
@@ -489,12 +501,24 @@ Reading:
 </ul>
 <img src="/images/cs231a-lecture2/image-20221014102255454.png" style="zoom:67%;">
 
-<p>一般径向畸变对于二维平面上一个坐标$(x,y)$（如上图畸变最小的点为坐标原点，一般在图像中心，$r$是点到原点的距离）的影响可以使用如下公式表述：<br>$$<br>x_{distorted} = x( 1 + k_1 r^2 + k_2 r^4 + k_3 r^6)<br>\\<br>y_{distorted} = y( 1 + k_1 r^2 + k_2 r^4 + k_3 r^6)<br>$$<br>无论是桶形畸变还是枕形畸变，由于他们都是随着与中心之间的距离增加而增加，因此可以使用一个<strong>多项式函数</strong>来描述畸变前后的像素坐标变化。</p>
+<p>一般径向畸变对于二维平面上一个坐标$(x,y)$（如上图畸变最小的点为坐标原点，一般在图像中心，$r$是点到原点的距离）的影响可以使用如下公式表述：<br>$$
+x_{distorted} = x( 1 + k_1 r^2 + k_2 r^4 + k_3 r^6)
+\\\\
+y_{distorted} = y( 1 + k_1 r^2 + k_2 r^4 + k_3 r^6)
+$$<br>无论是桶形畸变还是枕形畸变，由于他们都是随着与中心之间的距离增加而增加，因此可以使用一个<strong>多项式函数</strong>来描述畸变前后的像素坐标变化。</p>
 <p>这个公式中，对于畸变较小的图像中心区域，畸变主要是$k_1$在起作用；而对于畸变较大的边缘区域，主要是$k_2$在起作用。一般的普通摄像头用这两个系数就已经可以很好地纠正径向畸变了，但是对于一部分畸变很大的摄像头，比如说鱼眼镜头等，还需要加入$k_3$畸变项才能比较好的表述畸变情况。</p>
 <h3 id="Tangential-distortion"><a href="#Tangential-distortion" class="headerlink" title="Tangential distortion"></a>Tangential distortion</h3><p><strong>切向畸变</strong>：在机械组装过程中，透镜和成像平面不可能完全平行，这也会使得光线穿过透镜投影到成像面时的位置出现变化；</p>
 <p><img src="/images/cs231a-lecture2/distort1.png"></p>
-<p>一般切向畸变对于二维平面上的坐标(x,y)的影响可以使用如下公式进行表述：<br>$$<br>x_{distorted} = x + 2p_1xy + p_2(r^2+2x^2)<br>\\<br>y_{distorted} = y + p_1(r^2+ 2y^2)+ 2p_2xy<br>$$</p>
-<h3 id="Radial-and-tangential-distortion"><a href="#Radial-and-tangential-distortion" class="headerlink" title="Radial and tangential distortion"></a>Radial and tangential distortion</h3><p>结合上面两种径向畸变和切向畸变的公式，可以得到综合的去畸变公式，也就是说我们通过五个畸变系数就可以确定点在像素平面的正确位置。<br>$$<br>x_{distorted} = x( 1 + k_1 r^2 + k_2 r^4 + k_3 r^6) + 2p_1xy + p_2(r^2+2x^2)<br>\\<br>y_{distorted} = y( 1 + k_1 r^2 + k_2 r^4 + k_3 r^6) + p_1(r^2+ 2y^2)+ 2p_2xy<br>$$</p>
+<p>一般切向畸变对于二维平面上的坐标(x,y)的影响可以使用如下公式进行表述：<br>$$
+x_{distorted} = x + 2p_1xy + p_2(r^2+2x^2)
+\\\\
+y_{distorted} = y + p_1(r^2+ 2y^2)+ 2p_2xy
+$$</p>
+<h3 id="Radial-and-tangential-distortion"><a href="#Radial-and-tangential-distortion" class="headerlink" title="Radial and tangential distortion"></a>Radial and tangential distortion</h3><p>结合上面两种径向畸变和切向畸变的公式，可以得到综合的去畸变公式，也就是说我们通过五个畸变系数就可以确定点在像素平面的正确位置。<br>$$
+x_{distorted} = x( 1 + k_1 r^2 + k_2 r^4 + k_3 r^6) + 2p_1xy + p_2(r^2+2x^2)
+\\\\
+y_{distorted} = y( 1 + k_1 r^2 + k_2 r^4 + k_3 r^6) + p_1(r^2+ 2y^2)+ 2p_2xy
+$$</p>
 
                 
             </div>
@@ -561,6 +585,10 @@ Reading:
                             
                                 <a href="/tags/CS231A/">
                                     <span class="chip bg-color">CS231A</span>
+                                </a>
+                            
+                                <a href="/tags/%E7%9B%B8%E6%9C%BA%E6%A8%A1%E5%9E%8B/">
+                                    <span class="chip bg-color">相机模型</span>
                                 </a>
                             
                         </div>
@@ -783,6 +811,10 @@ Reading:
                         <span class="chip bg-color">CS231A</span>
                     </a>
                     
+                    <a href="/tags/%E7%9B%B8%E6%9C%BA%E6%A0%87%E5%AE%9A/">
+                        <span class="chip bg-color">相机标定</span>
+                    </a>
+                    
                 </div>
                 
             </div>
@@ -817,8 +849,8 @@ Reading:
                             
                             <i class="fas fa-bookmark fa-fw icon-category"></i>
                             
-                            <a href="/categories/Robotics/" class="post-category">
-                                    Robotics
+                            <a href="/categories/%E6%9C%BA%E5%99%A8%E4%BA%BA/" class="post-category">
+                                    机器人
                                 </a>
                             
                             
@@ -828,12 +860,16 @@ Reading:
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/tags/%E9%9A%90%E5%BC%8F%E8%A1%A8%E7%A4%BA/">
-                        <span class="chip bg-color">隐式表示</span>
+                    <a href="/tags/NeRF/">
+                        <span class="chip bg-color">NeRF</span>
                     </a>
                     
                     <a href="/tags/%E8%A7%86%E8%A7%89SLAM/">
                         <span class="chip bg-color">视觉SLAM</span>
+                    </a>
+                    
+                    <a href="/tags/%E9%9A%90%E5%BC%8F%E8%A1%A8%E7%A4%BA/">
+                        <span class="chip bg-color">隐式表示</span>
                     </a>
                     
                 </div>
@@ -873,12 +909,6 @@ Reading:
 
 
     </div>
-    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
-        <div class="toc-widget card" style="background-color: white;">
-            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
-            <div id="toc-content"></div>
-        </div>
-    </div>
 </div>
 
 <!-- TOC 悬浮按钮. -->
@@ -900,6 +930,61 @@ Reading:
             collapseDepth: Number('0'),
             headingSelector: 'h2, h3, h4'
         });
+
+        const tocPanel = document.getElementById('toc-aside');
+        const seriesPane = document.getElementById('series-content');
+        const switchTocTab = function (targetName) {
+            if (!tocPanel) return;
+            tocPanel.querySelectorAll('.toc-tab').forEach(function (btn) {
+                const active = btn.getAttribute('data-toc-tab') === targetName;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            tocPanel.querySelectorAll('.toc-pane').forEach(function (pane) {
+                const active = pane.getAttribute('data-toc-pane') === targetName;
+                pane.classList.toggle('is-active', active);
+                if (active) {
+                    pane.removeAttribute('hidden');
+                } else {
+                    pane.setAttribute('hidden', '');
+                }
+            });
+            if (targetName === 'series' && seriesPane) {
+                const currentItem = seriesPane.querySelector('.toc-series-item.is-current');
+                if (currentItem && typeof currentItem.scrollIntoView === 'function') {
+                    requestAnimationFrame(function () {
+                        currentItem.scrollIntoView({ block: 'nearest' });
+                    });
+                }
+            }
+        };
+
+        if (tocPanel) {
+            tocPanel.querySelectorAll('.toc-tab').forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (!tocPanel.open) {
+                        tocPanel.open = true;
+                        tocPanel.classList.add('is-open');
+                    }
+                    switchTocTab(btn.getAttribute('data-toc-tab'));
+                });
+            });
+        }
+
+        // A post without usable h2/h3/h4 headings should fall back to series tab if available, or hide the empty panel.
+        if (document.querySelectorAll('#toc-content a').length === 0) {
+            if (seriesPane && tocPanel) {
+                const tocTabBtn = tocPanel.querySelector('.toc-tab[data-toc-tab="toc"]');
+                if (tocTabBtn) tocTabBtn.style.display = 'none';
+                switchTocTab('series');
+            } else {
+                let tocBtn = document.getElementById('floating-toc-btn');
+                if (tocPanel) tocPanel.style.display = 'none';
+                if (tocBtn) tocBtn.style.display = 'none';
+            }
+        }
 
         // Set scroll toc fixed.
         let tocHeight = parseInt($(window).height() * 0.4 - 64);
@@ -940,12 +1025,15 @@ Reading:
         let $tocAside = $('#toc-aside');
         let $mainContent = $('#main-content');
         $('#floating-toc-btn .btn-floating').click(function () {
-            if ($tocAside.hasClass(expandedClass)) {
-                $tocAside.removeClass(expandedClass).hide();
-                $mainContent.removeClass('l9');
-            } else {
-                $tocAside.addClass(expandedClass).show();
-                $mainContent.addClass('l9');
+            var tocPanel = document.getElementById('toc-aside');
+            if (tocPanel) {
+                if (tocPanel.classList.contains('is-open')) {
+                    tocPanel.classList.remove('is-open');
+                    tocPanel.removeAttribute('open');
+                } else {
+                    tocPanel.classList.add('is-open');
+                    tocPanel.setAttribute('open', '');
+                }
             }
             fixPostCardWidth('artDetail', 'prenext-posts');
         });
@@ -958,12 +1046,20 @@ Reading:
 </main>
 
 
-<script src="https://cdn.bootcss.com/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-<script>
+<script type="text/x-mathjax-config">
     MathJax.Hub.Config({
-        tex2jax: {inlineMath: [['$', '$'], ['\\(', '\\)']]}
+        tex2jax: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            processEscapes: true
+        },
+        "HTML-CSS": {
+            availableFonts: ["TeX"],
+            preferredFont: "TeX",
+            webFont: "TeX"
+        }
     });
 </script>
+<script src="https://cdn.bootcss.com/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
 
 
@@ -982,7 +1078,7 @@ Reading:
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">275.6k</span>&nbsp;字
+                class="white-color">459.8k</span>&nbsp;字
             
             
             
@@ -1195,10 +1291,19 @@ $(function () {
 <div class="stars-con">
     <div id="stars"></div>
     <div id="stars2"></div>
-    <div id="stars3"></div>  
+    <div id="stars3"></div>
 </div>
 
 <script>
+    function updateStarScale() {
+        // 星点 box-shadow 的坐标场固定为 2000×2000，随视口整体缩放以覆盖宽屏。
+        var scale = Math.max(window.innerWidth, window.innerHeight) / 2000;
+        document.documentElement.style.setProperty('--star-scale', Math.max(scale, 0.1).toFixed(4));
+    }
+
+    updateStarScale();
+    window.addEventListener('resize', updateStarScale);
+
     function switchNightMode() {
         const targetMode = $('body').hasClass('DarkMode') ? 'light' : 'dark';
         const hasGiscus = typeof window.syncGiscusTheme === 'function';

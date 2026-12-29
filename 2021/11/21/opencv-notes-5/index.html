@@ -34,6 +34,7 @@
 <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
 <link rel="stylesheet" type="text/css" href="/css/matery.css">
 <link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/liquid-glass.css">
 <script>
     (function () {
         var darkStyleLink = document.createElement('link');
@@ -73,6 +74,9 @@
 
     <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
 
+    <!-- Liquid Glass: procedural refraction maps + glass interactions -->
+    <script defer src="/js/liquid-glass.js"></script>
+
 <meta name="generator" content="Hexo 5.4.2">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
 <link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
@@ -87,7 +91,7 @@
     </script>
     <header class="navbar-fixed">
     <nav id="headNav" class="bg-color">
-        <div id="navContainer" class="nav-wrapper container">
+        <div id="navContainer" class="nav-wrapper container lg-pill">
             <div class="brand-logo">
                 <a href="/" class="waves-effect waves-light">
                     
@@ -179,21 +183,13 @@
   </li>
 </ul>
 
-
-<div id="mobile-nav" class="side-nav sidenav">
-
-    <div class="mobile-head bg-color">
-        
-        <img src="/medias/logo_color.png" class="logo-img circle responsive-img">
-        
-        <div class="logo-name">所念皆星河</div>
-        <div class="logo-desc">
-            
-            其疾如风，侵掠如火，难知如阴
-            
         </div>
-    </div>
 
+        
+    </nav>
+
+    
+<div id="mobile-nav" class="side-nav sidenav" aria-label="站点导航">
     <ul class="menu-list mobile-menu-list">
         
         <li class="m-nav-item">
@@ -267,11 +263,6 @@
 </div>
 
 
-        </div>
-
-        
-    </nav>
-
 </header>
 
     
@@ -296,11 +287,28 @@
 <main class="post-container content">
 
     
-    <div class="row">
-    <div id="main-content" class="col s12 m12 l9">
+    
+
+<details id="toc-aside" class="toc-panel" open>
+    <summary>
+        
+        <i class="far fa-list-alt" aria-hidden="true"></i>
+        <span>目录</span>
+        
+        <i class="toc-arrow fas fa-chevron-down" aria-hidden="true"></i>
+    </summary>
+    <div class="toc-body">
+        <div id="toc-content" class="toc-pane is-active" data-toc-pane="toc"></div>
+        
+    </div>
+</details>
+
+
+<div class="row">
+    <div id="main-content" class="col s12 m12 l12">
         <!-- 文章内容详情 -->
 <div id="artDetail">
-    <div class="card">
+    <div class="card lg-glass">
         <div class="card-content article-info">
             <div class="row tag-cate">
                 <div class="col s7">
@@ -309,6 +317,14 @@
                         
                             <a href="/tags/OpenCV/">
                                 <span class="chip bg-color">OpenCV</span>
+                            </a>
+                        
+                            <a href="/tags/Harris%E8%A7%92%E7%82%B9/">
+                                <span class="chip bg-color">Harris角点</span>
+                            </a>
+                        
+                            <a href="/tags/%E7%89%B9%E5%BE%81%E6%A3%80%E6%B5%8B/">
+                                <span class="chip bg-color">特征检测</span>
                             </a>
                         
                     </div>
@@ -374,7 +390,9 @@
                 <h1 id="Harris角点检测原理"><a href="#Harris角点检测原理" class="headerlink" title="Harris角点检测原理"></a>Harris角点检测原理</h1><p>Harris角点最早在paper A Combined Corner and Edge Detector中被Chris Harris &amp; Mike Stephens提出。</p>
 <h2 id="0、Harris角点检测的基本思想："><a href="#0、Harris角点检测的基本思想：" class="headerlink" title="0、Harris角点检测的基本思想："></a>0、Harris角点检测的基本思想：</h2><p>算法基本思想是使用一个固定窗口在图像上进行任意方向上的滑动，比较滑动前与滑动后两种情况，窗口中的像素灰度变化程度，如果存在任意方向上的滑动，都有着较大灰度变化，那么我们可以认为该窗口中存在角点。</p>
 <p><img src="/images/OpenCV-Notes/5-01.png"></p>
-<h2 id="1、灰度变化描述"><a href="#1、灰度变化描述" class="headerlink" title="1、灰度变化描述"></a>1、灰度变化描述</h2><p>当窗口发生$ [u,v] $移动时，那么<strong>滑动前与滑动后对应的窗口中的像素点灰度变化</strong>描述如下：<br>$$<br>E(u,v)=\sum\limits_{(x,y)€W}w(x,y)[I(x+u,y+v)-I(x,y)]^2<br>$$<br>其中</p>
+<h2 id="1、灰度变化描述"><a href="#1、灰度变化描述" class="headerlink" title="1、灰度变化描述"></a>1、灰度变化描述</h2><p>当窗口发生$ [u,v] $移动时，那么<strong>滑动前与滑动后对应的窗口中的像素点灰度变化</strong>描述如下：<br>$$
+E(u,v)=\sum\limits_{(x,y)€W}w(x,y)[I(x+u,y+v)-I(x,y)]^2
+$$<br>其中</p>
 <ul>
 <li>$[u,v]$是窗口$W$的偏移量；</li>
 <li>$(x,y)$是窗口$W$所对应的像素坐标位置，窗口有多大，就有多少个位置；</li>
@@ -384,9 +402,19 @@
 </ul>
 <p>根据上述表达式，当窗口在平坦区域上移动灰度不会发生什么变换。如果窗口处在纹理比较丰富的区域上滑动，那么灰度变化会很大。</p>
 <p>算法最终思想就是计算灰度发生较大变化时所对应的位置，当然这个较大是指任意方向上的滑动，并非单指某个方向。</p>
-<h2 id="2、-E-u-v-化简"><a href="#2、-E-u-v-化简" class="headerlink" title="2、 $E(u,v)$化简"></a>2、 $E(u,v)$化简</h2><p>根据泰勒公式:<br>$$<br>f(x+u,y+v)≈f(x,y)+uf_x(x,y)+vf_y(x,y)<br>$$<br>我们可以将上面的公式化简为:<br>$$<br>\sum\limits_{(x,y)€W}w(x,y)[I(x+u,y+v)-I(x,y)]^2\\<br>≈\sum\limits_{(x,y)€W}w(x,y)[I(x,y)+uI_x+vI_y-I(x,y)]^2\\<br>=\sum\limits_{(x,y)€W}w(x,y)[u^2I_x^2+2uvI_xI_y+v^2I_y^2]\\<br>=\sum\limits_{(x,y)€W}w(x,y)\begin{bmatrix}u &amp; v\end{bmatrix}\begin{bmatrix} I_x^2 &amp; I_xIy \   I_xI_y &amp; I_y^2\end{bmatrix}\begin{bmatrix}u \ v\end{bmatrix}\\<br>=\begin{bmatrix}u &amp; v\end{bmatrix}(\sum\limits_{(x,y)€W}w(x,y)\begin{bmatrix} I_x^2 &amp; I_xIy \   I_xI_y &amp; I_y^2\end{bmatrix})\begin{bmatrix}u \ v\end{bmatrix}<br>$$<br>所以$E(u,v)$表达式可以更新为：<br>$$<br>E(u,v)=\begin{bmatrix}u &amp; v\end{bmatrix}M\begin{bmatrix}u \ v\end{bmatrix}<br>$$<br>其中：$M=\sum\limits_{(x,y)€W}w(x,y)\begin{bmatrix} I_x^2 &amp; I_xIy \   I_xI_y &amp; I_y^2\end{bmatrix}$,</p>
+<h2 id="2、-$E(u,v)$化简"><a href="#2、-$E(u,v)$化简" class="headerlink" title="2、 $E(u,v)$化简"></a>2、 $E(u,v)$化简</h2><p>根据泰勒公式:<br>$$
+f(x+u,y+v)≈f(x,y)+uf_x(x,y)+vf_y(x,y)
+$$<br>我们可以将上面的公式化简为:<br>$$
+\sum\limits_{(x,y)€W}w(x,y)[I(x+u,y+v)-I(x,y)]^2\\\\
+≈\sum\limits_{(x,y)€W}w(x,y)[I(x,y)+uI_x+vI_y-I(x,y)]^2\\\\
+=\sum\limits_{(x,y)€W}w(x,y)[u^2I_x^2+2uvI_xI_y+v^2I_y^2]\\\\
+=\sum\limits_{(x,y)€W}w(x,y)\begin{bmatrix}u &amp; v\end{bmatrix}\begin{bmatrix} I_x^2 &amp; I_xIy \\   I_xI_y &amp; I_y^2\end{bmatrix}\begin{bmatrix}u \\ v\end{bmatrix}\\\\
+=\begin{bmatrix}u &amp; v\end{bmatrix}(\sum\limits_{(x,y)€W}w(x,y)\begin{bmatrix} I_x^2 &amp; I_xIy \\   I_xI_y &amp; I_y^2\end{bmatrix})\begin{bmatrix}u \\ v\end{bmatrix}
+$$<br>所以$E(u,v)$表达式可以更新为：<br>$$
+E(u,v)=\begin{bmatrix}u &amp; v\end{bmatrix}M\begin{bmatrix}u \\ v\end{bmatrix}
+$$<br>其中：$M=\sum\limits_{(x,y)€W}w(x,y)\begin{bmatrix} I_x^2 &amp; I_xIy \\   I_xI_y &amp; I_y^2\end{bmatrix}$,</p>
 <p>$I_x$,$I_y$分别为窗口内像素点$(x,y)$在$x$方向上和$y$方向上的梯度值。</p>
-<h2 id="3、矩阵-M-的关键性"><a href="#3、矩阵-M-的关键性" class="headerlink" title="3、矩阵$M$的关键性"></a>3、矩阵$M$的关键性</h2><p>Harris角点检测算法并不是直接根据$E(u,v)$来判断角点的，而是通过对窗口内的每个像素的$x$方向上的梯度与$y$方向上的梯度进行统计分析。假设我们这里以$I_x$和$I_y$为坐标轴，则每个像素的梯度坐标可以表示成$(I_x,I_y)$。</p>
+<h2 id="3、矩阵$M$的关键性"><a href="#3、矩阵$M$的关键性" class="headerlink" title="3、矩阵$M$的关键性"></a>3、矩阵$M$的关键性</h2><p>Harris角点检测算法并不是直接根据$E(u,v)$来判断角点的，而是通过对窗口内的每个像素的$x$方向上的梯度与$y$方向上的梯度进行统计分析。假设我们这里以$I_x$和$I_y$为坐标轴，则每个像素的梯度坐标可以表示成$(I_x,I_y)$。</p>
 <p>针对平坦区域，边缘区域以及角点区域三种情形进行分析：</p>
 <p><img src="/images/OpenCV-Notes/5-02.png"></p>
 <p>下图是对这三种情况窗口中的对应像素的梯度分布进行绘制：</p>
@@ -403,8 +431,18 @@
 </li>
 </ul>
 <p>所以，我们可以尝试利用这些特征来判断哪些区域存在角点。</p>
-<p>之前我们已经计算出了$M$矩阵：<br>$$<br>M=<br>\sum\limits_{(x,y)€W}w(x,y)\begin{bmatrix} I_x^2 &amp; I_xIy \   I_xI_y &amp; I_y^2\end{bmatrix}=<br>\begin{bmatrix} A &amp; C \   C &amp; B \end{bmatrix}<br>$$<br>我们可以把$E(u,v)$近似为二项函数：$E(u,v)=Au^2+2Cuv+Bv^2$</p>
-<p>其中：<br>$$<br>A=\sum\limits_{(x,y)€W}w(x,y)*I_x^2\<br>B=\sum\limits_{(x,y)€W}w(x,y)*I_y^2\<br>C=\sum\limits_{(x,y)€W}w(x,y)*I_xI_y<br>$$<br>二次项函数本质上就是一个椭圆函数。椭圆的长和宽是由$M$的特征值$λ1,λ2$决定的(椭圆的长短轴正是矩阵$M$特征值平方根的倒数)，椭圆的方向是由$M$的特征向量决定的，椭圆方程为：<br>$$<br>\begin{bmatrix} u &amp; v \end{bmatrix}M\begin{bmatrix} u \ v \end{bmatrix}=1<br>$$</p>
+<p>之前我们已经计算出了$M$矩阵：<br>$$
+M=
+\sum\limits_{(x,y)€W}w(x,y)\begin{bmatrix} I_x^2 &amp; I_xIy \\   I_xI_y &amp; I_y^2\end{bmatrix}=
+\begin{bmatrix} A &amp; C \\   C &amp; B \end{bmatrix}
+$$<br>我们可以把$E(u,v)$近似为二项函数：$E(u,v)=Au^2+2Cuv+Bv^2$</p>
+<p>其中：<br>$$
+A=\sum\limits_{(x,y)€W}w(x,y)*I_x^2\\
+B=\sum\limits_{(x,y)€W}w(x,y)*I_y^2\\
+C=\sum\limits_{(x,y)€W}w(x,y)*I_xI_y
+$$<br>二次项函数本质上就是一个椭圆函数。椭圆的长和宽是由$M$的特征值$λ1,λ2$决定的(椭圆的长短轴正是矩阵$M$特征值平方根的倒数)，椭圆的方向是由$M$的特征向量决定的，椭圆方程为：<br>$$
+\begin{bmatrix} u &amp; v \end{bmatrix}M\begin{bmatrix} u \\ v \end{bmatrix}=1
+$$</p>
 <p>如果使用椭圆进行数据集表示，则绘制图示如下：</p>
 <p><img src="/images/OpenCV-Notes/5-04.png"></p>
 <p>从上图中我们可以看出：</p>
@@ -413,7 +451,11 @@
 <li>如果$λ1,λ2$中只有一个值大，那么这只是一个边缘，不是角点</li>
 <li>如果$λ1,λ2$很接近但是数值比较小，那么这里就是一个平坦区域</li>
 </ul>
-<h2 id="4、角点响应的度量"><a href="#4、角点响应的度量" class="headerlink" title="4、角点响应的度量"></a>4、角点响应的度量</h2><p>通常用下面表达式进行度量，对每一个窗口计算得到一个分数$R$，根据$R$的大小来判定窗口内是否存在harris特征角点。分数$R$根据下面公式计算得到：<br>$$<br>R=det(M)-k(trace(M))^2\<br>det(M)=λ_1λ_2\<br>trace(M)=λ_1+λ_2<br>$$<br>这里$λ1,λ2$是矩阵$M$的2个特征值，$k$是一个指定值，这是一个经验参数，需要实验确定它的合适大小，通常它的值在0.04和0.06之间,它的存在只是调节函数的形状而已。</p>
+<h2 id="4、角点响应的度量"><a href="#4、角点响应的度量" class="headerlink" title="4、角点响应的度量"></a>4、角点响应的度量</h2><p>通常用下面表达式进行度量，对每一个窗口计算得到一个分数$R$，根据$R$的大小来判定窗口内是否存在harris特征角点。分数$R$根据下面公式计算得到：<br>$$
+R=det(M)-k(trace(M))^2\\
+det(M)=λ_1λ_2\\
+trace(M)=λ_1+λ_2
+$$<br>这里$λ1,λ2$是矩阵$M$的2个特征值，$k$是一个指定值，这是一个经验参数，需要实验确定它的合适大小，通常它的值在0.04和0.06之间,它的存在只是调节函数的形状而已。</p>
 <p>$R$取决于$M$的特征值，对于角点$|R|$很大，平坦的区域$|R|$很小，边缘的$R$为负值;</p>
 <p><img src="/images/OpenCV-Notes/5-05.png"></p>
 <p>最后设定R的阈值，进行角点判断即可。</p>
@@ -483,6 +525,14 @@
                             
                                 <a href="/tags/OpenCV/">
                                     <span class="chip bg-color">OpenCV</span>
+                                </a>
+                            
+                                <a href="/tags/Harris%E8%A7%92%E7%82%B9/">
+                                    <span class="chip bg-color">Harris角点</span>
+                                </a>
+                            
+                                <a href="/tags/%E7%89%B9%E5%BE%81%E6%A3%80%E6%B5%8B/">
+                                    <span class="chip bg-color">特征检测</span>
                                 </a>
                             
                         </div>
@@ -705,6 +755,10 @@
                         <span class="chip bg-color">C++</span>
                     </a>
                     
+                    <a href="/tags/%E5%A4%B4%E6%96%87%E4%BB%B6/">
+                        <span class="chip bg-color">头文件</span>
+                    </a>
+                    
                 </div>
                 
             </div>
@@ -739,8 +793,8 @@
                             
                             <i class="fas fa-bookmark fa-fw icon-category"></i>
                             
-                            <a href="/categories/%E5%85%B6%E4%BB%96/" class="post-category">
-                                    其他
+                            <a href="/categories/%E6%9C%BA%E5%99%A8%E4%BA%BA/" class="post-category">
+                                    机器人
                                 </a>
                             
                             
@@ -750,16 +804,8 @@
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/tags/PX4/">
-                        <span class="chip bg-color">PX4</span>
-                    </a>
-                    
-                    <a href="/tags/PIXHAWK/">
-                        <span class="chip bg-color">PIXHAWK</span>
-                    </a>
-                    
-                    <a href="/tags/APM/">
-                        <span class="chip bg-color">APM</span>
+                    <a href="/tags/%E6%97%A0%E4%BA%BA%E6%9C%BA/">
+                        <span class="chip bg-color">无人机</span>
                     </a>
                     
                 </div>
@@ -799,12 +845,6 @@
 
 
     </div>
-    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
-        <div class="toc-widget card" style="background-color: white;">
-            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
-            <div id="toc-content"></div>
-        </div>
-    </div>
 </div>
 
 <!-- TOC 悬浮按钮. -->
@@ -826,6 +866,61 @@
             collapseDepth: Number('0'),
             headingSelector: 'h2, h3, h4'
         });
+
+        const tocPanel = document.getElementById('toc-aside');
+        const seriesPane = document.getElementById('series-content');
+        const switchTocTab = function (targetName) {
+            if (!tocPanel) return;
+            tocPanel.querySelectorAll('.toc-tab').forEach(function (btn) {
+                const active = btn.getAttribute('data-toc-tab') === targetName;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            tocPanel.querySelectorAll('.toc-pane').forEach(function (pane) {
+                const active = pane.getAttribute('data-toc-pane') === targetName;
+                pane.classList.toggle('is-active', active);
+                if (active) {
+                    pane.removeAttribute('hidden');
+                } else {
+                    pane.setAttribute('hidden', '');
+                }
+            });
+            if (targetName === 'series' && seriesPane) {
+                const currentItem = seriesPane.querySelector('.toc-series-item.is-current');
+                if (currentItem && typeof currentItem.scrollIntoView === 'function') {
+                    requestAnimationFrame(function () {
+                        currentItem.scrollIntoView({ block: 'nearest' });
+                    });
+                }
+            }
+        };
+
+        if (tocPanel) {
+            tocPanel.querySelectorAll('.toc-tab').forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (!tocPanel.open) {
+                        tocPanel.open = true;
+                        tocPanel.classList.add('is-open');
+                    }
+                    switchTocTab(btn.getAttribute('data-toc-tab'));
+                });
+            });
+        }
+
+        // A post without usable h2/h3/h4 headings should fall back to series tab if available, or hide the empty panel.
+        if (document.querySelectorAll('#toc-content a').length === 0) {
+            if (seriesPane && tocPanel) {
+                const tocTabBtn = tocPanel.querySelector('.toc-tab[data-toc-tab="toc"]');
+                if (tocTabBtn) tocTabBtn.style.display = 'none';
+                switchTocTab('series');
+            } else {
+                let tocBtn = document.getElementById('floating-toc-btn');
+                if (tocPanel) tocPanel.style.display = 'none';
+                if (tocBtn) tocBtn.style.display = 'none';
+            }
+        }
 
         // Set scroll toc fixed.
         let tocHeight = parseInt($(window).height() * 0.4 - 64);
@@ -866,12 +961,15 @@
         let $tocAside = $('#toc-aside');
         let $mainContent = $('#main-content');
         $('#floating-toc-btn .btn-floating').click(function () {
-            if ($tocAside.hasClass(expandedClass)) {
-                $tocAside.removeClass(expandedClass).hide();
-                $mainContent.removeClass('l9');
-            } else {
-                $tocAside.addClass(expandedClass).show();
-                $mainContent.addClass('l9');
+            var tocPanel = document.getElementById('toc-aside');
+            if (tocPanel) {
+                if (tocPanel.classList.contains('is-open')) {
+                    tocPanel.classList.remove('is-open');
+                    tocPanel.removeAttribute('open');
+                } else {
+                    tocPanel.classList.add('is-open');
+                    tocPanel.setAttribute('open', '');
+                }
             }
             fixPostCardWidth('artDetail', 'prenext-posts');
         });
@@ -884,12 +982,20 @@
 </main>
 
 
-<script src="https://cdn.bootcss.com/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-<script>
+<script type="text/x-mathjax-config">
     MathJax.Hub.Config({
-        tex2jax: {inlineMath: [['$', '$'], ['\\(', '\\)']]}
+        tex2jax: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            processEscapes: true
+        },
+        "HTML-CSS": {
+            availableFonts: ["TeX"],
+            preferredFont: "TeX",
+            webFont: "TeX"
+        }
     });
 </script>
+<script src="https://cdn.bootcss.com/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
 
 
@@ -908,7 +1014,7 @@
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">275.6k</span>&nbsp;字
+                class="white-color">459.8k</span>&nbsp;字
             
             
             
@@ -1121,10 +1227,19 @@ $(function () {
 <div class="stars-con">
     <div id="stars"></div>
     <div id="stars2"></div>
-    <div id="stars3"></div>  
+    <div id="stars3"></div>
 </div>
 
 <script>
+    function updateStarScale() {
+        // 星点 box-shadow 的坐标场固定为 2000×2000，随视口整体缩放以覆盖宽屏。
+        var scale = Math.max(window.innerWidth, window.innerHeight) / 2000;
+        document.documentElement.style.setProperty('--star-scale', Math.max(scale, 0.1).toFixed(4));
+    }
+
+    updateStarScale();
+    window.addEventListener('resize', updateStarScale);
+
     function switchNightMode() {
         const targetMode = $('body').hasClass('DarkMode') ? 'light' : 'dark';
         const hasGiscus = typeof window.syncGiscusTheme === 'function';

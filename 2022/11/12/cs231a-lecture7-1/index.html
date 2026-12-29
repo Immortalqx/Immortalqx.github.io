@@ -36,6 +36,7 @@ Reading:
 <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
 <link rel="stylesheet" type="text/css" href="/css/matery.css">
 <link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/liquid-glass.css">
 <script>
     (function () {
         var darkStyleLink = document.createElement('link');
@@ -75,6 +76,9 @@ Reading:
 
     <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
 
+    <!-- Liquid Glass: procedural refraction maps + glass interactions -->
+    <script defer src="/js/liquid-glass.js"></script>
+
 <meta name="generator" content="Hexo 5.4.2">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
 <link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
@@ -89,7 +93,7 @@ Reading:
     </script>
     <header class="navbar-fixed">
     <nav id="headNav" class="bg-color">
-        <div id="navContainer" class="nav-wrapper container">
+        <div id="navContainer" class="nav-wrapper container lg-pill">
             <div class="brand-logo">
                 <a href="/" class="waves-effect waves-light">
                     
@@ -181,21 +185,13 @@ Reading:
   </li>
 </ul>
 
-
-<div id="mobile-nav" class="side-nav sidenav">
-
-    <div class="mobile-head bg-color">
-        
-        <img src="/medias/logo_color.png" class="logo-img circle responsive-img">
-        
-        <div class="logo-name">所念皆星河</div>
-        <div class="logo-desc">
-            
-            其疾如风，侵掠如火，难知如阴
-            
         </div>
-    </div>
 
+        
+    </nav>
+
+    
+<div id="mobile-nav" class="side-nav sidenav" aria-label="站点导航">
     <ul class="menu-list mobile-menu-list">
         
         <li class="m-nav-item">
@@ -269,11 +265,6 @@ Reading:
 </div>
 
 
-        </div>
-
-        
-    </nav>
-
 </header>
 
     
@@ -298,11 +289,28 @@ Reading:
 <main class="post-container content">
 
     
-    <div class="row">
-    <div id="main-content" class="col s12 m12 l9">
+    
+
+<details id="toc-aside" class="toc-panel" open>
+    <summary>
+        
+        <i class="far fa-list-alt" aria-hidden="true"></i>
+        <span>目录</span>
+        
+        <i class="toc-arrow fas fa-chevron-down" aria-hidden="true"></i>
+    </summary>
+    <div class="toc-body">
+        <div id="toc-content" class="toc-pane is-active" data-toc-pane="toc"></div>
+        
+    </div>
+</details>
+
+
+<div class="row">
+    <div id="main-content" class="col s12 m12 l12">
         <!-- 文章内容详情 -->
 <div id="artDetail">
-    <div class="card">
+    <div class="card lg-glass">
         <div class="card-content article-info">
             <div class="row tag-cate">
                 <div class="col s7">
@@ -311,6 +319,10 @@ Reading:
                         
                             <a href="/tags/CS231A/">
                                 <span class="chip bg-color">CS231A</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%A4%9A%E8%A7%86%E5%9B%BE%E5%87%A0%E4%BD%95/">
+                                <span class="chip bg-color">多视图几何</span>
                             </a>
                         
                     </div>
@@ -406,7 +418,7 @@ Reading:
 <p><strong>思考：</strong></p>
 <p>这里乍一看是只知道$x_{ij}$，要求等式右边的三个未知量，看起来解不出来。</p>
 <p>不过把这里的对应关系理清楚就可以理解了，$x_{ij}$是$X_j$在第$i$张图上的投影，而$A_i$和$b_i$是构成对应第$i$张图的投影矩阵$M_i$。</p>
-<p>并且，这里每一个$x_{ij}$能提供2个等式，即$\begin{cases} &amp;m_1X_j = x_{ij}[0] \\ &amp;m_2X_j=x_{ij}[1] \end{cases}$，总共可以有$2m\times n$个等式；</p>
+<p>并且，这里每一个$x_{ij}$能提供2个等式，即$\begin{cases} &amp;m_1X_j = x_{ij}[0] \\\ &amp;m_2X_j=x_{ij}[1] \end{cases}$，总共可以有$2m\times n$个等式；</p>
 <p>而$M_i$有8个未知量，而$X_j$有3个未知量，总共要求解的未知量数目为$8m+3n-8$个。</p>
 <p>因此，这个等式在一定情况下是可以求解的。</p>
 <p><strong>疑问</strong></p>
@@ -455,14 +467,20 @@ Reading:
 <p><strong>Q：关于SVD分解的唯一性讨论</strong></p>
 <p><strong>A：</strong>该部分参考网址：<a target="_blank" rel="noopener" href="http://amsword.is-programmer.com/posts/35966.html">对SVD唯一性的理解</a></p>
 <p><strong>回顾SVD分解的定义：</strong></p>
-<p>对于任何一个$m \times n$的矩阵$A$，都存在这样一个分解<br>$$<br>A=U\Sigma V^T<br>$$<br>其中$U$是$m \times m$的酉矩阵，也就是$UU^* = I$；$V$是一个$n \times n$的酉矩阵；$\Sigma$是一个$m \times n$的矩阵，非对角上的元素都是0，对角线上的元素都是非负的实数，不管$A$是实数矩阵，还是酉空间中的矩阵，或者说有虚数元素。</p>
+<p>对于任何一个$m \times n$的矩阵$A$，都存在这样一个分解<br>$$
+A=U\Sigma V^T
+$$<br>其中$U$是$m \times m$的酉矩阵，也就是$UU^* = I$；$V$是一个$n \times n$的酉矩阵；$\Sigma$是一个$m \times n$的矩阵，非对角上的元素都是0，对角线上的元素都是非负的实数，不管$A$是实数矩阵，还是酉空间中的矩阵，或者说有虚数元素。</p>
 <p><strong>先讨论$\Sigma$的唯一性：</strong></p>
-<p>假设有一个置换矩阵$J$（左乘它是做行交换，右乘它是做列交换，而且$JJ^T=I$，$J_m$表示矩阵大小为$m \times m$），那么仍然有下面的式子成立：<br>$$<br>A=(UJ_m)(J_m\Sigma J_n)(VJ_n)^T<br>$$<br>这说明，<strong>SVD分解是不唯一的</strong>。但是注意到$\Sigma$是对角矩阵，对角线上的元素（奇异值）是由矩阵$A$唯一确定的，上面的变换仅仅是将它对角线上的元素进行了一个重新的排列，我们可以<strong>固定$\Sigma$中元素的排列（比如从大到小排序），这样就可以唯一确定$\Sigma$矩阵。</strong></p>
+<p>假设有一个置换矩阵$J$（左乘它是做行交换，右乘它是做列交换，而且$JJ^T=I$，$J_m$表示矩阵大小为$m \times m$），那么仍然有下面的式子成立：<br>$$
+A=(UJ_m)(J_m\Sigma J_n)(VJ_n)^T
+$$<br>这说明，<strong>SVD分解是不唯一的</strong>。但是注意到$\Sigma$是对角矩阵，对角线上的元素（奇异值）是由矩阵$A$唯一确定的，上面的变换仅仅是将它对角线上的元素进行了一个重新的排列，我们可以<strong>固定$\Sigma$中元素的排列（比如从大到小排序），这样就可以唯一确定$\Sigma$矩阵。</strong></p>
 <p><strong>再讨论$\Sigma$确定时，$U$与$V$的唯一性：</strong></p>
-<p>假设有一个对角方阵$K$（对角线上元素具有$e^{i\phi}$的形式，且$\phi$互不相同，$KK^*=I$，$K_m$表示矩阵大小为$m \times m$），那么仍然有下面的式子成立：<br>$$<br>A = U K_m K_m^* \Sigma K_n (  V K_n^* )^T<br>$$<br>当$K_m$对角线上第$i$个元素和$K_n$对角线上第$i$个元素相同时，有$K_m^*\Sigma K_n = \Sigma$</p>
+<p>假设有一个对角方阵$K$（对角线上元素具有$e^{i\phi}$的形式，且$\phi$互不相同，$KK^*=I$，$K_m$表示矩阵大小为$m \times m$），那么仍然有下面的式子成立：<br>$$
+A = U K_m K_m^* \Sigma K_n (  V K_n^* )^T
+$$<br>当$K_m$对角线上第$i$个元素和$K_n$对角线上第$i$个元素相同时，有$K_m^*\Sigma K_n = \Sigma$</p>
 <p>这说明，<strong>在$\Sigma$确定时，SVD分解得到的$U$与$V$也不是唯一的。</strong></p>
 <h3 id="Affine-Ambiguity"><a href="#Affine-Ambiguity" class="headerlink" title="Affine Ambiguity"></a>Affine Ambiguity</h3><p>我们在上面把Affine SFM问题描述成$D=MS$，其中$D$是$2m \times n$个二维点$x_{ij}$构成的矩阵，$M$是$m$张图像的$A_i$矩阵构成的矩阵，而$S$则是$n$个三维点$X_j$构成的矩阵。</p>
-<p>通过对矩阵$D$做SVD分解，我们可以得到$\begin{cases} &amp;M &amp;\approx U_3 \\ &amp;S &amp;\approx W_3V_3^T \end{cases}$</p>
+<p>通过对矩阵$D$做SVD分解，我们可以得到$\begin{cases} &amp;M &amp;\approx U_3 \\\ &amp;S &amp;\approx W_3V_3^T \end{cases}$</p>
 <img src="/images/cs231a-lecture7-1/image-20221106151611906.png" style="zoom:50%;">
 
 <p>但分解的结果不是唯一的，如下所示。</p>
@@ -543,6 +561,10 @@ Reading:
                             
                                 <a href="/tags/CS231A/">
                                     <span class="chip bg-color">CS231A</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%A4%9A%E8%A7%86%E5%9B%BE%E5%87%A0%E4%BD%95/">
+                                    <span class="chip bg-color">多视图几何</span>
                                 </a>
                             
                         </div>
@@ -765,6 +787,10 @@ Reading:
                         <span class="chip bg-color">CS231A</span>
                     </a>
                     
+                    <a href="/tags/%E5%A4%9A%E8%A7%86%E5%9B%BE%E5%87%A0%E4%BD%95/">
+                        <span class="chip bg-color">多视图几何</span>
+                    </a>
+                    
                 </div>
                 
             </div>
@@ -814,6 +840,10 @@ Reading:
                         <span class="chip bg-color">CS231A</span>
                     </a>
                     
+                    <a href="/tags/%E7%AB%8B%E4%BD%93%E8%A7%86%E8%A7%89/">
+                        <span class="chip bg-color">立体视觉</span>
+                    </a>
+                    
                 </div>
                 
             </div>
@@ -851,12 +881,6 @@ Reading:
 
 
     </div>
-    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
-        <div class="toc-widget card" style="background-color: white;">
-            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
-            <div id="toc-content"></div>
-        </div>
-    </div>
 </div>
 
 <!-- TOC 悬浮按钮. -->
@@ -878,6 +902,61 @@ Reading:
             collapseDepth: Number('0'),
             headingSelector: 'h2, h3, h4'
         });
+
+        const tocPanel = document.getElementById('toc-aside');
+        const seriesPane = document.getElementById('series-content');
+        const switchTocTab = function (targetName) {
+            if (!tocPanel) return;
+            tocPanel.querySelectorAll('.toc-tab').forEach(function (btn) {
+                const active = btn.getAttribute('data-toc-tab') === targetName;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            tocPanel.querySelectorAll('.toc-pane').forEach(function (pane) {
+                const active = pane.getAttribute('data-toc-pane') === targetName;
+                pane.classList.toggle('is-active', active);
+                if (active) {
+                    pane.removeAttribute('hidden');
+                } else {
+                    pane.setAttribute('hidden', '');
+                }
+            });
+            if (targetName === 'series' && seriesPane) {
+                const currentItem = seriesPane.querySelector('.toc-series-item.is-current');
+                if (currentItem && typeof currentItem.scrollIntoView === 'function') {
+                    requestAnimationFrame(function () {
+                        currentItem.scrollIntoView({ block: 'nearest' });
+                    });
+                }
+            }
+        };
+
+        if (tocPanel) {
+            tocPanel.querySelectorAll('.toc-tab').forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (!tocPanel.open) {
+                        tocPanel.open = true;
+                        tocPanel.classList.add('is-open');
+                    }
+                    switchTocTab(btn.getAttribute('data-toc-tab'));
+                });
+            });
+        }
+
+        // A post without usable h2/h3/h4 headings should fall back to series tab if available, or hide the empty panel.
+        if (document.querySelectorAll('#toc-content a').length === 0) {
+            if (seriesPane && tocPanel) {
+                const tocTabBtn = tocPanel.querySelector('.toc-tab[data-toc-tab="toc"]');
+                if (tocTabBtn) tocTabBtn.style.display = 'none';
+                switchTocTab('series');
+            } else {
+                let tocBtn = document.getElementById('floating-toc-btn');
+                if (tocPanel) tocPanel.style.display = 'none';
+                if (tocBtn) tocBtn.style.display = 'none';
+            }
+        }
 
         // Set scroll toc fixed.
         let tocHeight = parseInt($(window).height() * 0.4 - 64);
@@ -918,12 +997,15 @@ Reading:
         let $tocAside = $('#toc-aside');
         let $mainContent = $('#main-content');
         $('#floating-toc-btn .btn-floating').click(function () {
-            if ($tocAside.hasClass(expandedClass)) {
-                $tocAside.removeClass(expandedClass).hide();
-                $mainContent.removeClass('l9');
-            } else {
-                $tocAside.addClass(expandedClass).show();
-                $mainContent.addClass('l9');
+            var tocPanel = document.getElementById('toc-aside');
+            if (tocPanel) {
+                if (tocPanel.classList.contains('is-open')) {
+                    tocPanel.classList.remove('is-open');
+                    tocPanel.removeAttribute('open');
+                } else {
+                    tocPanel.classList.add('is-open');
+                    tocPanel.setAttribute('open', '');
+                }
             }
             fixPostCardWidth('artDetail', 'prenext-posts');
         });
@@ -936,12 +1018,20 @@ Reading:
 </main>
 
 
-<script src="https://cdn.bootcss.com/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-<script>
+<script type="text/x-mathjax-config">
     MathJax.Hub.Config({
-        tex2jax: {inlineMath: [['$', '$'], ['\\(', '\\)']]}
+        tex2jax: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            processEscapes: true
+        },
+        "HTML-CSS": {
+            availableFonts: ["TeX"],
+            preferredFont: "TeX",
+            webFont: "TeX"
+        }
     });
 </script>
+<script src="https://cdn.bootcss.com/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
 
 
@@ -960,7 +1050,7 @@ Reading:
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">275.6k</span>&nbsp;字
+                class="white-color">459.8k</span>&nbsp;字
             
             
             
@@ -1173,10 +1263,19 @@ $(function () {
 <div class="stars-con">
     <div id="stars"></div>
     <div id="stars2"></div>
-    <div id="stars3"></div>  
+    <div id="stars3"></div>
 </div>
 
 <script>
+    function updateStarScale() {
+        // 星点 box-shadow 的坐标场固定为 2000×2000，随视口整体缩放以覆盖宽屏。
+        var scale = Math.max(window.innerWidth, window.innerHeight) / 2000;
+        document.documentElement.style.setProperty('--star-scale', Math.max(scale, 0.1).toFixed(4));
+    }
+
+    updateStarScale();
+    window.addEventListener('resize', updateStarScale);
+
     function switchNightMode() {
         const targetMode = $('body').hasClass('DarkMode') ? 'light' : 'dark';
         const hasGiscus = typeof window.syncGiscusTheme === 'function';

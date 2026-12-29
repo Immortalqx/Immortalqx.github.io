@@ -35,6 +35,7 @@ However, VGGT is limited in the number of frames th">
 <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
 <link rel="stylesheet" type="text/css" href="/css/matery.css">
 <link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/liquid-glass.css">
 <script>
     (function () {
         var darkStyleLink = document.createElement('link');
@@ -74,6 +75,9 @@ However, VGGT is limited in the number of frames th">
 
     <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
 
+    <!-- Liquid Glass: procedural refraction maps + glass interactions -->
+    <script defer src="/js/liquid-glass.js"></script>
+
 <meta name="generator" content="Hexo 5.4.2">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
 <link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
@@ -88,7 +92,7 @@ However, VGGT is limited in the number of frames th">
     </script>
     <header class="navbar-fixed">
     <nav id="headNav" class="bg-color">
-        <div id="navContainer" class="nav-wrapper container">
+        <div id="navContainer" class="nav-wrapper container lg-pill">
             <div class="brand-logo">
                 <a href="/" class="waves-effect waves-light">
                     
@@ -180,21 +184,13 @@ However, VGGT is limited in the number of frames th">
   </li>
 </ul>
 
-
-<div id="mobile-nav" class="side-nav sidenav">
-
-    <div class="mobile-head bg-color">
-        
-        <img src="/medias/logo_color.png" class="logo-img circle responsive-img">
-        
-        <div class="logo-name">所念皆星河</div>
-        <div class="logo-desc">
-            
-            其疾如风，侵掠如火，难知如阴
-            
         </div>
-    </div>
 
+        
+    </nav>
+
+    
+<div id="mobile-nav" class="side-nav sidenav" aria-label="站点导航">
     <ul class="menu-list mobile-menu-list">
         
         <li class="m-nav-item">
@@ -268,11 +264,6 @@ However, VGGT is limited in the number of frames th">
 </div>
 
 
-        </div>
-
-        
-    </nav>
-
 </header>
 
     
@@ -297,23 +288,44 @@ However, VGGT is limited in the number of frames th">
 <main class="post-container content">
 
     
-    <div class="row">
-    <div id="main-content" class="col s12 m12 l9">
+    
+
+<details id="toc-aside" class="toc-panel" open>
+    <summary>
+        
+        <i class="far fa-list-alt" aria-hidden="true"></i>
+        <span>目录</span>
+        
+        <i class="toc-arrow fas fa-chevron-down" aria-hidden="true"></i>
+    </summary>
+    <div class="toc-body">
+        <div id="toc-content" class="toc-pane is-active" data-toc-pane="toc"></div>
+        
+    </div>
+</details>
+
+
+<div class="row">
+    <div id="main-content" class="col s12 m12 l12">
         <!-- 文章内容详情 -->
 <div id="artDetail">
-    <div class="card">
+    <div class="card lg-glass">
         <div class="card-content article-info">
             <div class="row tag-cate">
                 <div class="col s7">
                     
                     <div class="article-tag">
                         
-                            <a href="/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/">
-                                <span class="chip bg-color">大模型</span>
-                            </a>
-                        
                             <a href="/tags/%E8%A7%86%E8%A7%89SLAM/">
                                 <span class="chip bg-color">视觉SLAM</span>
+                            </a>
+                        
+                            <a href="/tags/3D-Foundation-Model/">
+                                <span class="chip bg-color">3D Foundation Model</span>
+                            </a>
+                        
+                            <a href="/tags/VGGT/">
+                                <span class="chip bg-color">VGGT</span>
                             </a>
                         
                     </div>
@@ -324,8 +336,8 @@ However, VGGT is limited in the number of frames th">
                     <div class="post-cate">
                         <i class="fas fa-bookmark fa-fw icon-category"></i>
                         
-                            <a href="/categories/Robotics/" class="post-category">
-                                Robotics
+                            <a href="/categories/%E6%9C%BA%E5%99%A8%E4%BA%BA/" class="post-category">
+                                机器人
                             </a>
                         
                     </div>
@@ -504,15 +516,40 @@ However, VGGT is limited in the number of frames th">
 <p>从<a target="_blank" rel="noopener" href="https://docs.opencv.org/4.x/d9/dab/tutorial_homography.html">opencv文档</a>中找一张图来举例，二维的单应变换是将一个平面内的点映射到另一个平面内的二维投影变换，描述了三维空间平面上的点，投影到不同平面上，这些平面之间的点坐标是什么关系。</p>
 <p><img src="/images/paper-reading-vggt-slam/homography_transformation_example2.jpg"></p>
 <p>给定了三维空间的坐标系，我们可以通过匹配点求R和t，以及平面方程$n^TP+d =0$。</p>
-<p>这样，整个过程可以描述为：<br>$$<br>\begin{align*}<br>s_1p_1 &amp;= KP \\<br>s_2p_2 &amp;= K(RP + t) \\<br>n^T P + d &amp;= 0 \quad \Rightarrow \quad -\frac{n^T P}{d} = 1 \\<br>s_2p_2 &amp;= K(RP + t \cdot 1) = K\left(RP - \frac{tn^T}{d}P\right) \\<br>&amp;= K\left(R - \frac{tn^T}{d}\right)P = s_1 K\left(R - \frac{tn^T}{d}\right) K^{-1} p_1 \\<br>m &amp;= \frac{s_1}{s_2} \\<br>p_2 &amp;= m K\left(R - \frac{tn^T}{d}\right) K^{-1} p_1 = m H p_1 \\<br>H &amp;= K\left(R - \frac{tn^T}{d}\right) K^{-1}<br>\end{align*}<br>$$<br>这个二维的单应变换矩阵H包含了相机内参、旋转、平移、平面方程。比如在相机标定的时候，我们拿着相机绕着标定板移动，可以通过求解H矩阵，得到相机的内参。由于p1和p2都是齐次坐标，因此H矩阵第三列最后一项h9是可以被另外两个数表示的，这导致H矩阵只有8个自由度，而且第三列与p1相乘的结果是尺度因子，后面也会被消掉。</p>
+<p>这样，整个过程可以描述为：<br>$$
+\begin{align*}
+s_1p_1 &amp;= KP \\\\
+s_2p_2 &amp;= K(RP + t) \\\\
+n^T P + d &amp;= 0 \quad \Rightarrow \quad -\frac{n^T P}{d} = 1 \\\\
+s_2p_2 &amp;= K(RP + t \cdot 1) = K\left(RP - \frac{tn^T}{d}P\right) \\\\
+&amp;= K\left(R - \frac{tn^T}{d}\right)P = s_1 K\left(R - \frac{tn^T}{d}\right) K^{-1} p_1 \\\\
+m &amp;= \frac{s_1}{s_2} \\\\
+p_2 &amp;= m K\left(R - \frac{tn^T}{d}\right) K^{-1} p_1 = m H p_1 \\\\
+H &amp;= K\left(R - \frac{tn^T}{d}\right) K^{-1}
+\end{align*}
+$$<br>这个二维的单应变换矩阵H包含了相机内参、旋转、平移、平面方程。比如在相机标定的时候，我们拿着相机绕着标定板移动，可以通过求解H矩阵，得到相机的内参。由于p1和p2都是齐次坐标，因此H矩阵第三列最后一项h9是可以被另外两个数表示的，这导致H矩阵只有8个自由度，而且第三列与p1相乘的结果是尺度因子，后面也会被消掉。</p>
 <p><strong>关于三维空间的单应变换</strong></p>
 <p>回顾相机标定的例子，这是一个利用二维平面的单应变换求相机内参的过程，这有个前提——我们知道标定板的参数。假如我们并不知道标定板的参数，那这个过程是有歧义的，$\frac{t n^T}{d}$ 无法确定，导致 $H = K \left( R - \frac{t n^T}{d} \right) K^{-1}$ 中的 $R - \frac{t n^T}{d}$ 不唯一，从而相机内参也不唯一。这进一步导致，我们恢复出来的三维坐标具有不确定性，这种不确定性可能表现为坐标系的某种变换，例如缩放、旋转或畸变。恢复出的三维坐标可能在比例上不准确，或者点之间的相对位置关系失真，无法反映标定板在真实世界中的实际几何结构。</p>
 <p>现在，我们抛开标定板，我们来审视三维空间中任意物体的重建，我们并不知道三维空间中物体的边长等相关的信息，也不知道相机的内参。这样的话，重建出来的点云和恢复的相机内参并不是唯一的，他们都会包含一个unknown projective transformation。</p>
 <p>回顾课程<a target="_blank" rel="noopener" href="http://web.stanford.edu/class/cs231a/">CS231A: Computer Vision, From 3D Perception to 3D Reconstruction and beyond</a>的透视投影矩阵(Perspective Projection Matrices)M。</p>
 <img src="/images/paper-reading-vggt-slam/image-20221012165344068.png" style="zoom:50%;">
 
-<p>我们可以把二维平面的单应变换推广到三维空间中的单应变换：<br>$$<br>\begin{align*}<br>p_1 &amp;= H_{2d} p_2 \\<br>p_1 &amp;= M_1 P_1, \quad p_2 = M_2 P_2 \\<br>M_1 P_1 &amp;= H_{2d} M_2 P_2 \quad \Rightarrow \quad P_1 = M_1^+ H_{2d} M_2 P_2 \\<br>M_1^{+} &amp;= \left( M_1^T M_1 \right)^{-1} M_1^T \\<br>P_1 &amp;= H_{3d} P_2<br>\end{align*}<br>$$<br>这里的H矩阵是一个非奇异的4x4矩阵，表示齐次坐标之间的映射关系。</p>
-<p>利用这个关系很容易看出，我们并不知道三维空间中物体的边长等相关的信息，也不知道相机的内参的时候，我们只能给定对应的图像坐标xij，这样的话透视投影矩阵Pi和三维点Xj不是唯一的，他们是多解的。<br>$$<br>\begin{align*}<br>x_{ij} &amp;= P_iX_j \\<br>&amp;= (P_iH^{-1})(HX_j) \\<br>&amp;= P_i’X_j’<br>\end{align*}<br>$$<br>事实上，存在一个完整的解集，表示所有可能的矩阵 H的选择。所有这些解通过投影变换相互关联，因此称为投影等价解。一个特定的解，由满足 $x_{ij} = P_iX_j$ 的相机矩阵 Pi 和点 Xj 组成，被称为场景的投影重建，它是通过给定的对应图像点计算得到的。</p>
+<p>我们可以把二维平面的单应变换推广到三维空间中的单应变换：<br>$$
+\begin{align*}
+p_1 &amp;= H_{2d} p_2 \\\\
+p_1 &amp;= M_1 P_1, \quad p_2 = M_2 P_2 \\\\
+M_1 P_1 &amp;= H_{2d} M_2 P_2 \quad \Rightarrow \quad P_1 = M_1^+ H_{2d} M_2 P_2 \\\\
+M_1^{+} &amp;= \left( M_1^T M_1 \right)^{-1} M_1^T \\\\
+P_1 &amp;= H_{3d} P_2
+\end{align*}
+$$<br>这里的H矩阵是一个非奇异的4x4矩阵，表示齐次坐标之间的映射关系。</p>
+<p>利用这个关系很容易看出，我们并不知道三维空间中物体的边长等相关的信息，也不知道相机的内参的时候，我们只能给定对应的图像坐标xij，这样的话透视投影矩阵Pi和三维点Xj不是唯一的，他们是多解的。<br>$$
+\begin{align*}
+x_{ij} &amp;= P_iX_j \\\\
+&amp;= (P_iH^{-1})(HX_j) \\\\
+&amp;= P_i'X_j'
+\end{align*}
+$$<br>事实上，存在一个完整的解集，表示所有可能的矩阵 H的选择。所有这些解通过投影变换相互关联，因此称为投影等价解。一个特定的解，由满足 $x_{ij} = P_iX_j$ 的相机矩阵 Pi 和点 Xj 组成，被称为场景的投影重建，它是通过给定的对应图像点计算得到的。</p>
 <p><img src="/images/paper-reading-vggt-slam/image-20250529193426020.png"></p>
 <p>这里我们介绍<strong>投影重建定理</strong>（The projective reconstruction theorem）：在重建问题中，之前提到过投影等价解的问题，即通过不同的投影变换可能会得到不同的解。换句话说，从二维图像中的对应点出发，我们可能会得到多组不同的三维重建解，它们彼此通过投影变换关联。但是，如果有足够多的对应点（至少8个），并且这些点不处于某些特殊的退化配置中（例如，所有点都在同一直线上，或者在同一平面内等），那么从这些点出发<strong>得到的三维重建解是唯一的，且这些解只会在投影变换下发生变化</strong>。即，<strong>虽然通过不同的投影变换可以得到不同的解，但它们代表的是同一物理场景</strong>。</p>
 <p>也就是说，<strong>如果我们不知道相机内参，我们三维重建出来的结果，和真实的场景会相差一个投影变换。即，存在projective ambiguity。</strong></p>
@@ -621,12 +658,16 @@ However, VGGT is limited in the number of frames th">
                     
                         <div class="article-tag">
                             
-                                <a href="/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/">
-                                    <span class="chip bg-color">大模型</span>
-                                </a>
-                            
                                 <a href="/tags/%E8%A7%86%E8%A7%89SLAM/">
                                     <span class="chip bg-color">视觉SLAM</span>
+                                </a>
+                            
+                                <a href="/tags/3D-Foundation-Model/">
+                                    <span class="chip bg-color">3D Foundation Model</span>
+                                </a>
+                            
+                                <a href="/tags/VGGT/">
+                                    <span class="chip bg-color">VGGT</span>
                                 </a>
                             
                         </div>
@@ -834,8 +875,8 @@ However, VGGT is limited in the number of frames th">
                             
                             <i class="fas fa-bookmark fa-fw icon-category"></i>
                             
-                            <a href="/categories/%E5%85%B6%E4%BB%96/" class="post-category">
-                                    其他
+                            <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" class="post-category">
+                                    人工智能
                                 </a>
                             
                             
@@ -845,8 +886,16 @@ However, VGGT is limited in the number of frames th">
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/tags/%E7%BB%8F%E9%AA%8C%E5%88%86%E4%BA%AB/">
-                        <span class="chip bg-color">经验分享</span>
+                    <a href="/tags/Agent/">
+                        <span class="chip bg-color">Agent</span>
+                    </a>
+                    
+                    <a href="/tags/Agent-Skill/">
+                        <span class="chip bg-color">Agent Skill</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%B7%A5%E5%85%B7%E6%B5%81/">
+                        <span class="chip bg-color">工具流</span>
                     </a>
                     
                 </div>
@@ -898,8 +947,8 @@ However, VGGT is limited in the number of frames th">
                         <span class="chip bg-color">三维重建</span>
                     </a>
                     
-                    <a href="/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/">
-                        <span class="chip bg-color">大模型</span>
+                    <a href="/tags/3D-Foundation-Model/">
+                        <span class="chip bg-color">3D Foundation Model</span>
                     </a>
                     
                 </div>
@@ -939,12 +988,6 @@ However, VGGT is limited in the number of frames th">
 
 
     </div>
-    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
-        <div class="toc-widget card" style="background-color: white;">
-            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
-            <div id="toc-content"></div>
-        </div>
-    </div>
 </div>
 
 <!-- TOC 悬浮按钮. -->
@@ -966,6 +1009,61 @@ However, VGGT is limited in the number of frames th">
             collapseDepth: Number('0'),
             headingSelector: 'h2, h3, h4'
         });
+
+        const tocPanel = document.getElementById('toc-aside');
+        const seriesPane = document.getElementById('series-content');
+        const switchTocTab = function (targetName) {
+            if (!tocPanel) return;
+            tocPanel.querySelectorAll('.toc-tab').forEach(function (btn) {
+                const active = btn.getAttribute('data-toc-tab') === targetName;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            tocPanel.querySelectorAll('.toc-pane').forEach(function (pane) {
+                const active = pane.getAttribute('data-toc-pane') === targetName;
+                pane.classList.toggle('is-active', active);
+                if (active) {
+                    pane.removeAttribute('hidden');
+                } else {
+                    pane.setAttribute('hidden', '');
+                }
+            });
+            if (targetName === 'series' && seriesPane) {
+                const currentItem = seriesPane.querySelector('.toc-series-item.is-current');
+                if (currentItem && typeof currentItem.scrollIntoView === 'function') {
+                    requestAnimationFrame(function () {
+                        currentItem.scrollIntoView({ block: 'nearest' });
+                    });
+                }
+            }
+        };
+
+        if (tocPanel) {
+            tocPanel.querySelectorAll('.toc-tab').forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (!tocPanel.open) {
+                        tocPanel.open = true;
+                        tocPanel.classList.add('is-open');
+                    }
+                    switchTocTab(btn.getAttribute('data-toc-tab'));
+                });
+            });
+        }
+
+        // A post without usable h2/h3/h4 headings should fall back to series tab if available, or hide the empty panel.
+        if (document.querySelectorAll('#toc-content a').length === 0) {
+            if (seriesPane && tocPanel) {
+                const tocTabBtn = tocPanel.querySelector('.toc-tab[data-toc-tab="toc"]');
+                if (tocTabBtn) tocTabBtn.style.display = 'none';
+                switchTocTab('series');
+            } else {
+                let tocBtn = document.getElementById('floating-toc-btn');
+                if (tocPanel) tocPanel.style.display = 'none';
+                if (tocBtn) tocBtn.style.display = 'none';
+            }
+        }
 
         // Set scroll toc fixed.
         let tocHeight = parseInt($(window).height() * 0.4 - 64);
@@ -1006,12 +1104,15 @@ However, VGGT is limited in the number of frames th">
         let $tocAside = $('#toc-aside');
         let $mainContent = $('#main-content');
         $('#floating-toc-btn .btn-floating').click(function () {
-            if ($tocAside.hasClass(expandedClass)) {
-                $tocAside.removeClass(expandedClass).hide();
-                $mainContent.removeClass('l9');
-            } else {
-                $tocAside.addClass(expandedClass).show();
-                $mainContent.addClass('l9');
+            var tocPanel = document.getElementById('toc-aside');
+            if (tocPanel) {
+                if (tocPanel.classList.contains('is-open')) {
+                    tocPanel.classList.remove('is-open');
+                    tocPanel.removeAttribute('open');
+                } else {
+                    tocPanel.classList.add('is-open');
+                    tocPanel.setAttribute('open', '');
+                }
             }
             fixPostCardWidth('artDetail', 'prenext-posts');
         });
@@ -1024,12 +1125,20 @@ However, VGGT is limited in the number of frames th">
 </main>
 
 
-<script src="https://cdn.bootcss.com/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-<script>
+<script type="text/x-mathjax-config">
     MathJax.Hub.Config({
-        tex2jax: {inlineMath: [['$', '$'], ['\\(', '\\)']]}
+        tex2jax: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            processEscapes: true
+        },
+        "HTML-CSS": {
+            availableFonts: ["TeX"],
+            preferredFont: "TeX",
+            webFont: "TeX"
+        }
     });
 </script>
+<script src="https://cdn.bootcss.com/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
 
 
@@ -1048,7 +1157,7 @@ However, VGGT is limited in the number of frames th">
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">275.6k</span>&nbsp;字
+                class="white-color">459.8k</span>&nbsp;字
             
             
             
@@ -1261,10 +1370,19 @@ $(function () {
 <div class="stars-con">
     <div id="stars"></div>
     <div id="stars2"></div>
-    <div id="stars3"></div>  
+    <div id="stars3"></div>
 </div>
 
 <script>
+    function updateStarScale() {
+        // 星点 box-shadow 的坐标场固定为 2000×2000，随视口整体缩放以覆盖宽屏。
+        var scale = Math.max(window.innerWidth, window.innerHeight) / 2000;
+        document.documentElement.style.setProperty('--star-scale', Math.max(scale, 0.1).toFixed(4));
+    }
+
+    updateStarScale();
+    window.addEventListener('resize', updateStarScale);
+
     function switchNightMode() {
         const targetMode = $('body').hasClass('DarkMode') ? 'light' : 'dark';
         const hasGiscus = typeof window.syncGiscusTheme === 'function';

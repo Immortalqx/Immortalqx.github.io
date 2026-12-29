@@ -34,6 +34,7 @@
 <link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
 <link rel="stylesheet" type="text/css" href="/css/matery.css">
 <link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/liquid-glass.css">
 <script>
     (function () {
         var darkStyleLink = document.createElement('link');
@@ -73,6 +74,9 @@
 
     <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
 
+    <!-- Liquid Glass: procedural refraction maps + glass interactions -->
+    <script defer src="/js/liquid-glass.js"></script>
+
 <meta name="generator" content="Hexo 5.4.2">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
 <link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
@@ -87,7 +91,7 @@
     </script>
     <header class="navbar-fixed">
     <nav id="headNav" class="bg-color">
-        <div id="navContainer" class="nav-wrapper container">
+        <div id="navContainer" class="nav-wrapper container lg-pill">
             <div class="brand-logo">
                 <a href="/" class="waves-effect waves-light">
                     
@@ -179,21 +183,13 @@
   </li>
 </ul>
 
-
-<div id="mobile-nav" class="side-nav sidenav">
-
-    <div class="mobile-head bg-color">
-        
-        <img src="/medias/logo_color.png" class="logo-img circle responsive-img">
-        
-        <div class="logo-name">所念皆星河</div>
-        <div class="logo-desc">
-            
-            其疾如风，侵掠如火，难知如阴
-            
         </div>
-    </div>
 
+        
+    </nav>
+
+    
+<div id="mobile-nav" class="side-nav sidenav" aria-label="站点导航">
     <ul class="menu-list mobile-menu-list">
         
         <li class="m-nav-item">
@@ -267,11 +263,6 @@
 </div>
 
 
-        </div>
-
-        
-    </nav>
-
 </header>
 
     
@@ -296,23 +287,40 @@
 <main class="post-container content">
 
     
-    <div class="row">
-    <div id="main-content" class="col s12 m12 l9">
+    
+
+<details id="toc-aside" class="toc-panel" open>
+    <summary>
+        
+        <i class="far fa-list-alt" aria-hidden="true"></i>
+        <span>目录</span>
+        
+        <i class="toc-arrow fas fa-chevron-down" aria-hidden="true"></i>
+    </summary>
+    <div class="toc-body">
+        <div id="toc-content" class="toc-pane is-active" data-toc-pane="toc"></div>
+        
+    </div>
+</details>
+
+
+<div class="row">
+    <div id="main-content" class="col s12 m12 l12">
         <!-- 文章内容详情 -->
 <div id="artDetail">
-    <div class="card">
+    <div class="card lg-glass">
         <div class="card-content article-info">
             <div class="row tag-cate">
                 <div class="col s7">
                     
                     <div class="article-tag">
                         
-                            <a href="/tags/%E9%9A%90%E5%BC%8F%E8%A1%A8%E7%A4%BA/">
-                                <span class="chip bg-color">隐式表示</span>
-                            </a>
-                        
                             <a href="/tags/%E8%A7%86%E8%A7%89SLAM/">
                                 <span class="chip bg-color">视觉SLAM</span>
+                            </a>
+                        
+                            <a href="/tags/%E9%9A%90%E5%BC%8F%E8%A1%A8%E7%A4%BA/">
+                                <span class="chip bg-color">隐式表示</span>
                             </a>
                         
                     </div>
@@ -323,8 +331,8 @@
                     <div class="post-cate">
                         <i class="fas fa-bookmark fa-fw icon-category"></i>
                         
-                            <a href="/categories/Robotics/" class="post-category">
-                                Robotics
+                            <a href="/categories/%E6%9C%BA%E5%99%A8%E4%BA%BA/" class="post-category">
+                                机器人
                             </a>
                         
                     </div>
@@ -390,7 +398,7 @@
 <p><strong>神经隐式表示</strong>。最近，神经隐式表示在对象几何表示、场景补全、新视图合成还有生成模型方面显示出了很好的结果。最近的几篇论文试图用RGB-(D)输入来预测场景级的几何形状，但它们都假设了给定的相机姿态。另一组工作解决了相机姿态优化的问题，但它们需要一个相当长的优化过程，这并<strong>不适合实时应用</strong>。与我们的方法最相关的工作是<strong>iMAP</strong>。给定一个RGB-D序列，他们引入了一个实时稠密SLAM系统，该系统使用一个单一的多层感知器(MLP)来紧凑地表示完整的场景。然而，由于<strong>单个MLP多层感知机模型容量有限，iMAP不能产生详细的场景几何形状和精确的摄像机跟踪，特别是对于较大的场景</strong>。相比之下，我们提供了一个类似于iMAP的可扩展的解决方案，它结合了可学习的潜在嵌入和一个预先训练的连续隐式解码器。通过这种方式，我们的方法可以重建复杂的几何形状和为更大的室内场景预测详细的纹理，同时保持更少的计算和更快的收敛。值得注意的是，有的工作还将传统的网格结构与学习到的特征表示结合起来，以实现可扩展性，但它们都不是实时的。此外，DI-Fusion也优化了给定RGB-D序列的特征网格，但它们的重建通常包含孔洞，它们的相机跟踪对纯表面渲染损失没有鲁棒性。</p>
 <h2 id="3-方法"><a href="#3-方法" class="headerlink" title="3. 方法"></a>3. 方法</h2><p>我们在图2中概述了我们的方法。我们使用四个特征网格及其相应的解码器来表示场景几何结构和外观（第3.1节）。我们使用估计的cam-era校准来跟踪每个像素的观察光线。通过沿观察光线采样点并查询网络，我们可以渲染该光线的深度和颜色值（第3.2节）。通过最小化深度和颜色的重新渲染损失，我们能够以交替方式（第3.3节）优化选定关键帧（第3-4节）的相机姿态和场景几何体。</p>
 <p><img src="/images/paper-reading-nice-slam/image-20220830095757113.png" alt="图2. 系统概述。方法以RGB-D图像流作为输入，并输出相机姿态和学习到的分层特征网格形式的场景表示。从右到左的pipeline可解释为一个生成模型，它从给定的场景表示和相机姿态中呈现深度和彩色图像。在测试时，我们通过通过可微分渲染器（从左到右）反向传播图像和深度重建损失，通过求解逆问题来估计场景表示和相机姿态。这两个实体都在交替优化中进行估计：映射：反向传播仅更新分层场景表示；跟踪：反向传播仅更新相机姿势。为了更好的可读性，我们将几何编码的精细比例网格与大小相同的颜色网格连接起来，并将其显示为具有两个属性（红色和橙色）的一个网格。"></p>
-<h3 id="3-1-分层场景表示-Hierarchical-Scene-Representation"><a href="#3-1-分层场景表示-Hierarchical-Scene-Representation" class="headerlink" title="3.1 分层场景表示 Hierarchical Scene Representation"></a>3.1 分层场景表示 Hierarchical Scene Representation</h3><p>我们现在介绍了我们的分层场景表示，它结合了多层次网格特征和预先训练的解码器的占用预测。该几何图形被编码到三个特征网格$\phi_\theta^l$中，对应的MLP多层感知机解码 $f^l $，其中$ l \in  \{ 0 , 1 , 2  \}  $指的是<strong>粗糙层（coarse）、中间层（mid-level）以及精细层（fine-level）</strong>场景细节。此外，我们也有一个单独的特征网格$ \psi_\omega $以及解码器$ g_\omega $去建模场景外观。这里$ \theta $和$ \omega $分别指的是几何和颜色的优化参数，比如，网格中的特征以及颜色解码器中的权重。</p>
+<h3 id="3-1-分层场景表示-Hierarchical-Scene-Representation"><a href="#3-1-分层场景表示-Hierarchical-Scene-Representation" class="headerlink" title="3.1 分层场景表示 Hierarchical Scene Representation"></a>3.1 分层场景表示 Hierarchical Scene Representation</h3><p>我们现在介绍了我们的分层场景表示，它结合了多层次网格特征和预先训练的解码器的占用预测。该几何图形被编码到三个特征网格$\phi_\theta^l$中，对应的MLP多层感知机解码 $f^l $，其中$ l \in  \\{ 0 , 1 , 2  \\}  $指的是<strong>粗糙层（coarse）、中间层（mid-level）以及精细层（fine-level）</strong>场景细节。此外，我们也有一个单独的特征网格$ \psi_\omega $以及解码器$ g_\omega $去建模场景外观。这里$ \theta $和$ \omega $分别指的是几何和颜色的优化参数，比如，网格中的特征以及颜色解码器中的权重。</p>
 <p><strong>中间层（Mid-level）和精细层( Fine-level )几何表示</strong>。观测的场景几何是表示在中间层和精细层特征网格中的。在重建过程中，我们以一种从粗到细的方式使用这两个网格，首先通过优化中层特征网格来重建几何结构，然后使用精细级进行细化。在实现中，我们使用边长分别为32cm和16cm的体素网格，除了TUM RGBD（16cm和8cm）外。对于中间层几何表示，这些特征被使用相关的MLP多层感知机直接解码为占用概率值$ f^1 $。对于任何点$ \mathrm p \in \mathbb{R}^3 $，我们可以得到占用概率值为</p>
 <p><img src="/images/paper-reading-nice-slam/image-20220830103457027.png"></p>
 <p>其中$ \phi_\theta^1(\mathrm p) $表示特征网格在点$ \mathrm p $处进行<strong>三线性插值（tri-linearly interpolated）</strong>。相对低的分辨率允许我们高效的优化网格特征去拟合观测值。为了在场景几何图形中捕捉更小的高频细节，我们以<strong>残差（residual）</strong>的方式添加到<strong>精细层fine-level</strong>的特征中。特别地，精细层特征解码器将相应的中间层特征和精细层特征作为输入，并输出一个来自中间层占用的偏移量，比如：</p>
@@ -408,7 +416,7 @@
 <p>其中，$ \omega $表示在优化过程中的可学习参数，不同于具有较强先验信息的几何结构，我们发现，联合优化颜色特征$ \psi_\omega $和解码器$ g_\omega $可以提高跟踪性能，如表5所示。请注意，与iMAP类似，这可能会导致遗忘问题，而且颜色只在局部保持一致。如果我们想可视化整个场景的颜色，它可以进行全局优化作为后处理步骤。</p>
 <p><strong>网络设计（Network Design）</strong>。对于所有的MLP多层感知机解码器，我们使用了32个和5个全连接块的隐藏特征维度。除了粗糙层的几何表示外，作为MLP解码器的输入之前，我们在点$ \mathrm{p} $处应用了一个可学习的高斯位置编码。我们观察到，这允许发现几何形状和外观的高频细节。</p>
 <h3 id="3-2-深度和颜色渲染-Depth-and-Color-Rendering"><a href="#3-2-深度和颜色渲染-Depth-and-Color-Rendering" class="headerlink" title="3.2 深度和颜色渲染 Depth and Color Rendering"></a>3.2 深度和颜色渲染 Depth and Color Rendering</h3><p>最近受神经辐射场NeRF中体积渲染成功的启发，我们还建议使用一个可微渲染过程，该过程集成了来自3.1小节我们的场景表示中预测占用率和颜色。</p>
-<p>给定相机内参和当前相机的位姿，我们可以计算一个像素坐标的视线朝向。我们首先沿着射线上的$ N_{strat} $个点进行分层采样，并且在深度值附近均匀采样$ N_{imp} $个点，每条射线共采样$  N=N_{strat}+N_{imp} $个点。更正式一点，令$  \mathrm{p}_i  =  \mathrm{o}  + d_i\mathrm{r}  ,  i   \in  \{ 1 , … , N \}  $表示给定相机原点$ \mathrm{o} $的射线$ \mathrm{r} $上的采样点，$ d_i $对应于沿该射线上点$ \mathrm p_i $的深度值。</p>
+<p>给定相机内参和当前相机的位姿，我们可以计算一个像素坐标的视线朝向。我们首先沿着射线上的$ N_{strat} $个点进行分层采样，并且在深度值附近均匀采样$ N_{imp} $个点，每条射线共采样$  N=N_{strat}+N_{imp} $个点。更正式一点，令$  \mathrm{p}_i  =  \mathrm{o}  + d_i\mathrm{r}  ,  i   \in  \\{ 1 , … , N \\}  $表示给定相机原点$ \mathrm{o} $的射线$ \mathrm{r} $上的采样点，$ d_i $对应于沿该射线上点$ \mathrm p_i $的深度值。</p>
 <p>对于每个点$ \mathrm p_i $，采用公式(4)、公式（3）、公式（5），我们能分别计算出粗糙层的占用概率值$ o_{\mathrm p_i}^0 $，精细层占用概率值$ o_{\mathrm p_i} $，以及颜色值$ c_{\mathrm p_i} $。我们在点$\mathrm p_i$上建模射线的<strong>终止概率（termination probability）</strong>，在粗糙层上：$\omega_i^c = o_{\mathrm p_i}^0  \prod_{ j = 1 }^{ i - 1 } (1 - o_{\mathrm p_j}^0 ) $，在精细层上：$\omega_i^f = o_{\mathrm p_i}  \prod_{j = 1}^{i - 1} (1 - o_{\mathrm p_j}) $ 。</p>
 <p>最后，对于每条射线，粗糙层和精细层的深度和颜色都可以渲染为：</p>
 <p><img src="/images/paper-reading-nice-slam/image-20220830105607305.png"></p>
@@ -420,7 +428,7 @@
 <p><img src="/images/paper-reading-nice-slam/image-20220830110038114.png"></p>
 <p><strong>光度损失</strong>是$M$个采样像素点上渲染颜色和观测颜色值之间的一个$L_1$损失：</p>
 <p><img src="/images/paper-reading-nice-slam/image-20220830110106917.png"></p>
-<p>在第一阶段，我们只使用公式（8）中的几何损失$ \mathcal L_g^f $来优化中间层的特征网格 $\phi_\theta^1$。接下来，我们共同优化了中间层和精细层的 $\phi_\theta^1$，$\phi_\theta^2$特征，具有相同的精细层的深度损失$ \mathcal L_g^f $。最后，我们进行<strong>局部BA优化，共同优化所有层次的特征网格、颜色解码器以及$K$个选定关键帧的相机外参</strong>$ {\mathrm R_i,\mathrm t_i} $。</p>
+<p>在第一阶段，我们只使用公式（8）中的几何损失$ \mathcal L_g^f $来优化中间层的特征网格 $\phi_\theta^1$。接下来，我们共同优化了中间层和精细层的 $\phi_\theta^1$，$\phi_\theta^2$特征，具有相同的精细层的深度损失$ \mathcal L_g^f $。最后，我们进行<strong>局部BA优化，共同优化所有层次的特征网格、颜色解码器以及$K$个选定关键帧的相机外参</strong>$ \{\mathrm R_i,\mathrm t_i\} $。</p>
 <p><img src="/images/paper-reading-nice-slam/image-20220830110419117.png"></p>
 <p>其中，$ \lambda_p$是损失权重因子。</p>
 <p>这种多阶段优化方案可以更好地收敛，因为更高分辨率的外观和精细层特征可以依赖于来自中间层特征网格的已经细化的几何形状。</p>
@@ -530,12 +538,12 @@
                     
                         <div class="article-tag">
                             
-                                <a href="/tags/%E9%9A%90%E5%BC%8F%E8%A1%A8%E7%A4%BA/">
-                                    <span class="chip bg-color">隐式表示</span>
-                                </a>
-                            
                                 <a href="/tags/%E8%A7%86%E8%A7%89SLAM/">
                                     <span class="chip bg-color">视觉SLAM</span>
+                                </a>
+                            
+                                <a href="/tags/%E9%9A%90%E5%BC%8F%E8%A1%A8%E7%A4%BA/">
+                                    <span class="chip bg-color">隐式表示</span>
                                 </a>
                             
                         </div>
@@ -743,8 +751,8 @@
                             
                             <i class="fas fa-bookmark fa-fw icon-category"></i>
                             
-                            <a href="/categories/Robotics/" class="post-category">
-                                    Robotics
+                            <a href="/categories/%E6%9C%BA%E5%99%A8%E4%BA%BA/" class="post-category">
+                                    机器人
                                 </a>
                             
                             
@@ -754,12 +762,16 @@
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/tags/%E9%9A%90%E5%BC%8F%E8%A1%A8%E7%A4%BA/">
-                        <span class="chip bg-color">隐式表示</span>
+                    <a href="/tags/NeRF/">
+                        <span class="chip bg-color">NeRF</span>
                     </a>
                     
                     <a href="/tags/%E8%A7%86%E8%A7%89SLAM/">
                         <span class="chip bg-color">视觉SLAM</span>
+                    </a>
+                    
+                    <a href="/tags/%E9%9A%90%E5%BC%8F%E8%A1%A8%E7%A4%BA/">
+                        <span class="chip bg-color">隐式表示</span>
                     </a>
                     
                 </div>
@@ -796,8 +808,8 @@
                             
                             <i class="fas fa-bookmark fa-fw icon-category"></i>
                             
-                            <a href="/categories/%E5%85%B6%E4%BB%96/" class="post-category">
-                                    其他
+                            <a href="/categories/%E9%9A%8F%E7%AC%94%E6%9D%82%E8%AE%B0/" class="post-category">
+                                    随笔杂记
                                 </a>
                             
                             
@@ -809,6 +821,10 @@
                     
                     <a href="/tags/%E7%BB%8F%E9%AA%8C%E5%88%86%E4%BA%AB/">
                         <span class="chip bg-color">经验分享</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%86%99%E4%BD%9C/">
+                        <span class="chip bg-color">写作</span>
                     </a>
                     
                 </div>
@@ -848,12 +864,6 @@
 
 
     </div>
-    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
-        <div class="toc-widget card" style="background-color: white;">
-            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
-            <div id="toc-content"></div>
-        </div>
-    </div>
 </div>
 
 <!-- TOC 悬浮按钮. -->
@@ -875,6 +885,61 @@
             collapseDepth: Number('0'),
             headingSelector: 'h2, h3, h4'
         });
+
+        const tocPanel = document.getElementById('toc-aside');
+        const seriesPane = document.getElementById('series-content');
+        const switchTocTab = function (targetName) {
+            if (!tocPanel) return;
+            tocPanel.querySelectorAll('.toc-tab').forEach(function (btn) {
+                const active = btn.getAttribute('data-toc-tab') === targetName;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            tocPanel.querySelectorAll('.toc-pane').forEach(function (pane) {
+                const active = pane.getAttribute('data-toc-pane') === targetName;
+                pane.classList.toggle('is-active', active);
+                if (active) {
+                    pane.removeAttribute('hidden');
+                } else {
+                    pane.setAttribute('hidden', '');
+                }
+            });
+            if (targetName === 'series' && seriesPane) {
+                const currentItem = seriesPane.querySelector('.toc-series-item.is-current');
+                if (currentItem && typeof currentItem.scrollIntoView === 'function') {
+                    requestAnimationFrame(function () {
+                        currentItem.scrollIntoView({ block: 'nearest' });
+                    });
+                }
+            }
+        };
+
+        if (tocPanel) {
+            tocPanel.querySelectorAll('.toc-tab').forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (!tocPanel.open) {
+                        tocPanel.open = true;
+                        tocPanel.classList.add('is-open');
+                    }
+                    switchTocTab(btn.getAttribute('data-toc-tab'));
+                });
+            });
+        }
+
+        // A post without usable h2/h3/h4 headings should fall back to series tab if available, or hide the empty panel.
+        if (document.querySelectorAll('#toc-content a').length === 0) {
+            if (seriesPane && tocPanel) {
+                const tocTabBtn = tocPanel.querySelector('.toc-tab[data-toc-tab="toc"]');
+                if (tocTabBtn) tocTabBtn.style.display = 'none';
+                switchTocTab('series');
+            } else {
+                let tocBtn = document.getElementById('floating-toc-btn');
+                if (tocPanel) tocPanel.style.display = 'none';
+                if (tocBtn) tocBtn.style.display = 'none';
+            }
+        }
 
         // Set scroll toc fixed.
         let tocHeight = parseInt($(window).height() * 0.4 - 64);
@@ -915,12 +980,15 @@
         let $tocAside = $('#toc-aside');
         let $mainContent = $('#main-content');
         $('#floating-toc-btn .btn-floating').click(function () {
-            if ($tocAside.hasClass(expandedClass)) {
-                $tocAside.removeClass(expandedClass).hide();
-                $mainContent.removeClass('l9');
-            } else {
-                $tocAside.addClass(expandedClass).show();
-                $mainContent.addClass('l9');
+            var tocPanel = document.getElementById('toc-aside');
+            if (tocPanel) {
+                if (tocPanel.classList.contains('is-open')) {
+                    tocPanel.classList.remove('is-open');
+                    tocPanel.removeAttribute('open');
+                } else {
+                    tocPanel.classList.add('is-open');
+                    tocPanel.setAttribute('open', '');
+                }
             }
             fixPostCardWidth('artDetail', 'prenext-posts');
         });
@@ -933,12 +1001,20 @@
 </main>
 
 
-<script src="https://cdn.bootcss.com/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-<script>
+<script type="text/x-mathjax-config">
     MathJax.Hub.Config({
-        tex2jax: {inlineMath: [['$', '$'], ['\\(', '\\)']]}
+        tex2jax: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            processEscapes: true
+        },
+        "HTML-CSS": {
+            availableFonts: ["TeX"],
+            preferredFont: "TeX",
+            webFont: "TeX"
+        }
     });
 </script>
+<script src="https://cdn.bootcss.com/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
 
 
@@ -957,7 +1033,7 @@
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">275.6k</span>&nbsp;字
+                class="white-color">459.8k</span>&nbsp;字
             
             
             
@@ -1170,10 +1246,19 @@ $(function () {
 <div class="stars-con">
     <div id="stars"></div>
     <div id="stars2"></div>
-    <div id="stars3"></div>  
+    <div id="stars3"></div>
 </div>
 
 <script>
+    function updateStarScale() {
+        // 星点 box-shadow 的坐标场固定为 2000×2000，随视口整体缩放以覆盖宽屏。
+        var scale = Math.max(window.innerWidth, window.innerHeight) / 2000;
+        document.documentElement.style.setProperty('--star-scale', Math.max(scale, 0.1).toFixed(4));
+    }
+
+    updateStarScale();
+    window.addEventListener('resize', updateStarScale);
+
     function switchNightMode() {
         const targetMode = $('body').hasClass('DarkMode') ? 'light' : 'dark';
         const hasGiscus = typeof window.syncGiscusTheme === 'function';

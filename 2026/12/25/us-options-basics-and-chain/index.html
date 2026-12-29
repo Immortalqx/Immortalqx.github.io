@@ -1,0 +1,1566 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="keywords" content="期权入门：合约要素、买卖方视角与期权链, 所念皆星河">
+    <meta name="description" content="期权入门：合约要素、买卖方视角与期权链前面三个模块我们一直在正股的世界里打转：看好一家公司就买入股票，看空就融券做空，盈亏几乎沿着股价呈一条直线展开。迈入美股期权（Options）市场后，交易的维度会突然从一维变成三维——除了押注价格涨跌，">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="renderer" content="webkit|ie-stand|ie-comp">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+    <title>期权入门：合约要素、买卖方视角与期权链 | 所念皆星河</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+
+
+    <!-- bg-cover style     -->
+
+
+
+<link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/materialize/materialize.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/aos/aos.css">
+<link rel="stylesheet" type="text/css" href="/libs/animate/animate.min.css">
+<link rel="stylesheet" type="text/css" href="/libs/lightGallery/css/lightgallery.min.css">
+<link rel="stylesheet" type="text/css" href="/css/matery.css">
+<link rel="stylesheet" type="text/css" href="/css/my.css">
+<link rel="stylesheet" type="text/css" href="/css/liquid-glass.css">
+<script>
+    (function () {
+        var darkStyleLink = document.createElement('link');
+        darkStyleLink.rel = 'stylesheet';
+        darkStyleLink.type = 'text/css';
+        darkStyleLink.href = '/css/dark.css';
+
+        if (localStorage.getItem('isDark') === '1') {
+            darkStyleLink.media = 'all';
+        } else {
+            darkStyleLink.media = 'none';
+            darkStyleLink.onload = function () {
+                if (darkStyleLink.media !== 'all') {
+                    darkStyleLink.media = 'all';
+                }
+            };
+        }
+
+        document.head.appendChild(darkStyleLink);
+    })();
+</script>
+
+
+
+
+    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
+    <link rel="stylesheet" href="/css/post.css">
+
+
+
+
+    
+        <link rel="stylesheet" type="text/css" href="/css/reward.css">
+    
+
+
+
+    <script src="/libs/jquery/jquery-3.6.0.min.js"></script>
+
+    <!-- Liquid Glass: procedural refraction maps + glass interactions -->
+    <script defer src="/js/liquid-glass.js"></script>
+
+<meta name="generator" content="Hexo 5.4.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
+</head>
+
+
+<body>
+    <script>
+        if (localStorage.getItem('isDark') === '1') {
+            document.body.classList.add('DarkMode');
+        }
+    </script>
+    <header class="navbar-fixed">
+    <nav id="headNav" class="bg-color">
+        <div id="navContainer" class="nav-wrapper container lg-pill">
+            <div class="brand-logo">
+                <a href="/" class="waves-effect waves-light">
+                    
+                    <img src="/medias/logo_color.png" class="logo-img" alt="LOGO">
+                    
+                    <span class="logo-span">所念皆星河</span>
+                </a>
+            </div>
+            
+
+<a href="#" data-target="mobile-nav" class="sidenav-trigger button-collapse"><i class="fas fa-bars"></i></a>
+<ul class="right nav-menu">
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/" class="waves-effect waves-light">
+      
+      <i class="fas fa-home" style="zoom: 0.6;"></i>
+      
+      <span>首页</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/tags" class="waves-effect waves-light">
+      
+      <i class="fas fa-tags" style="zoom: 0.6;"></i>
+      
+      <span>标签</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/categories" class="waves-effect waves-light">
+      
+      <i class="fas fa-bookmark" style="zoom: 0.6;"></i>
+      
+      <span>分类</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/archives" class="waves-effect waves-light">
+      
+      <i class="fas fa-archive" style="zoom: 0.6;"></i>
+      
+      <span>归档</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/about" class="waves-effect waves-light">
+      
+      <i class="fas fa-user-circle" style="zoom: 0.6;"></i>
+      
+      <span>关于</span>
+    </a>
+    
+  </li>
+  
+  <li class="hide-on-med-and-down nav-item">
+    
+    <a href="/homepage" class="waves-effect waves-light">
+      
+      <i class="fas fa-award" style="zoom: 0.6;"></i>
+      
+      <span>Homepage</span>
+    </a>
+    
+  </li>
+  
+  <li>
+    <a href="#searchModal" class="modal-trigger waves-effect waves-light">
+      <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+  <li>
+    <a href="javascript:;" class="waves-effect waves-light" onclick="switchNightMode()" title="深色/浅色模式" >
+      <i id="sum-moon-icon" class="fas fa-sun" style="zoom: 0.85;"></i>
+    </a>
+  </li>
+</ul>
+
+        </div>
+
+        
+    </nav>
+
+    
+<div id="mobile-nav" class="side-nav sidenav" aria-label="站点导航">
+    <ul class="menu-list mobile-menu-list">
+        
+        <li class="m-nav-item">
+	  
+		<a href="/" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-home"></i>
+			
+			首页
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/tags" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-tags"></i>
+			
+			标签
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/categories" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-bookmark"></i>
+			
+			分类
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/archives" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-archive"></i>
+			
+			归档
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/about" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-user-circle"></i>
+			
+			关于
+		</a>
+          
+        </li>
+        
+        <li class="m-nav-item">
+	  
+		<a href="/homepage" class="waves-effect waves-light">
+			
+			    <i class="fa-fw fas fa-award"></i>
+			
+			Homepage
+		</a>
+          
+        </li>
+        
+        
+    </ul>
+</div>
+
+
+</header>
+
+    
+
+
+
+<div class="bg-cover pd-header post-cover" style="background-image: url('/medias/featureimages/11.jpg')">
+    <div class="container" style="right: 0px;left: 0px;">
+        <div class="row">
+            <div class="col s12 m12 l12">
+                <div class="brand">
+                    <h1 class="description center-align post-title">期权入门：合约要素、买卖方视角与期权链</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<main class="post-container content">
+
+    
+    
+
+<details id="toc-aside" class="toc-panel has-series" open>
+    <summary>
+        
+        <div class="toc-tabs" role="tablist" aria-label="目录 / 系列">
+            <button type="button" class="toc-tab is-active" role="tab" aria-selected="true" data-toc-tab="toc">
+                <i class="far fa-list-alt" aria-hidden="true"></i>
+                <span>目录</span>
+            </button>
+            <button type="button" class="toc-tab" role="tab" aria-selected="false" data-toc-tab="series">
+                <i class="fas fa-layer-group" aria-hidden="true"></i>
+                <span>系列</span>
+            </button>
+        </div>
+        
+        <i class="toc-arrow fas fa-chevron-down" aria-hidden="true"></i>
+    </summary>
+    <div class="toc-body">
+        <div id="toc-content" class="toc-pane is-active" data-toc-pane="toc"></div>
+        
+        <div id="series-content" class="toc-pane" data-toc-pane="series" hidden>
+            <div class="toc-series-header">
+                <span class="toc-series-name">美股交易笔记</span>
+                <span class="toc-series-count">12 / 20</span>
+            </div>
+            <ol class="toc-series-list">
+                
+                <li class="toc-series-item">
+                    <a href="/2026/12/21/us-market-overview/">
+                        <span class="toc-series-index">01.</span>
+                        <span class="toc-series-title">美股全景：交易所、主要指数与 ETF 体系</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2026/12/21/us-sessions-orders-execution/">
+                        <span class="toc-series-index">02.</span>
+                        <span class="toc-series-title">交易时段、订单类型与成交机制</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2026/12/21/us-accounts-margin-shorting/">
+                        <span class="toc-series-index">03.</span>
+                        <span class="toc-series-title">账户类型、保证金、做空与交易成本</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2026/12/22/us-macro-drivers/">
+                        <span class="toc-series-index">04.</span>
+                        <span class="toc-series-title">宏观变量如何驱动美股：利率、通胀与美债</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2026/12/22/us-reading-sec-filings/">
+                        <span class="toc-series-index">05.</span>
+                        <span class="toc-series-title">读懂一家美股公司：商业模式与 SEC 文件实战</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2026/12/23/us-financial-statements-quality/">
+                        <span class="toc-series-index">06.</span>
+                        <span class="toc-series-title">财务报表与盈利质量</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2026/12/23/us-valuation-and-capital-allocation/">
+                        <span class="toc-series-index">07.</span>
+                        <span class="toc-series-title">估值框架与资本配置：回购、分红与股权稀释</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2026/12/24/us-earnings-and-expectations/">
+                        <span class="toc-series-index">08.</span>
+                        <span class="toc-series-title">财报季与预期差</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2026/12/24/us-price-action-and-gaps/">
+                        <span class="toc-series-index">09.</span>
+                        <span class="toc-series-title">K 线、趋势结构与跳空缺口</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2026/12/25/us-volume-ma-vwap/">
+                        <span class="toc-series-index">10.</span>
+                        <span class="toc-series-title">成交量、均线与日内机构锚点 VWAP</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2026/12/25/us-technical-indicators-limits/">
+                        <span class="toc-series-index">11.</span>
+                        <span class="toc-series-title">经典技术指标的本质与失效边界</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item is-current">
+                    <a href="/2026/12/25/us-options-basics-and-chain/" aria-current="page">
+                        <span class="toc-series-index">12.</span>
+                        <span class="toc-series-title">期权入门：合约要素、买卖方视角与期权链</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2026/12/26/us-iv-and-greeks/">
+                        <span class="toc-series-index">13.</span>
+                        <span class="toc-series-title">隐含波动率（IV）与 Greeks</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2026/12/26/us-options-strategies/">
+                        <span class="toc-series-index">14.</span>
+                        <span class="toc-series-title">常见期权策略与适用场景</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2026/12/27/us-0dte-options/">
+                        <span class="toc-series-index">15.</span>
+                        <span class="toc-series-title">0DTE 末日期权：日内机制、事件日与风险</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2026/12/27/us-index-futures-basics/">
+                        <span class="toc-series-index">16.</span>
+                        <span class="toc-series-title">股指期货基础：ES、NQ 与微型合约</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2026/12/28/us-futures-margin-basis-rollover/">
+                        <span class="toc-series-index">17.</span>
+                        <span class="toc-series-title">期货保证金、每日盯市、升贴水与换月展期</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2026/12/28/us-cross-market-dynamics/">
+                        <span class="toc-series-index">18.</span>
+                        <span class="toc-series-title">期货、现货与期权的跨市场联动</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2026/12/29/us-trading-styles-and-strategies/">
+                        <span class="toc-series-index">19.</span>
+                        <span class="toc-series-title">主流交易风格与策略逻辑</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2026/12/29/us-risk-management-and-review/">
+                        <span class="toc-series-index">20.</span>
+                        <span class="toc-series-title">仓位管理、风控底线与有效复盘</span>
+                    </a>
+                </li>
+                
+            </ol>
+        </div>
+        
+    </div>
+</details>
+
+
+<div class="row">
+    <div id="main-content" class="col s12 m12 l12">
+        <!-- 文章内容详情 -->
+<div id="artDetail">
+    <div class="card lg-glass">
+        <div class="card-content article-info">
+            <div class="row tag-cate">
+                <div class="col s7">
+                    
+                    <div class="article-tag">
+                        
+                            <a href="/tags/%E7%BE%8E%E8%82%A1/">
+                                <span class="chip bg-color">美股</span>
+                            </a>
+                        
+                            <a href="/tags/%E6%9C%9F%E6%9D%83/">
+                                <span class="chip bg-color">期权</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%B8%82%E5%9C%BA%E7%BB%93%E6%9E%84/">
+                                <span class="chip bg-color">市场结构</span>
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+                <div class="col s5 right-align">
+                    
+                    <div class="post-cate">
+                        <i class="fas fa-bookmark fa-fw icon-category"></i>
+                        
+                            <a href="/categories/%E9%87%8F%E5%8C%96%E4%BA%A4%E6%98%93/" class="post-category">
+                                量化交易
+                            </a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="post-info">
+                
+                <div class="post-date info-break-policy">
+                    <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
+                    2026-12-25
+                </div>
+                
+
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
+                    4.1k
+                </div>
+                
+
+                
+                <div class="info-break-policy">
+                    <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
+                    14 分
+                </div>
+                
+
+                
+                    <div id="busuanzi_container_page_pv" class="info-break-policy">
+                        <i class="far fa-eye fa-fw"></i>阅读次数:&nbsp;&nbsp;
+                        <span id="busuanzi_value_page_pv"></span>
+                    </div>
+				
+            </div>
+        </div>
+        <hr class="clearfix">
+
+        
+        <!-- 是否加载使用自带的 prismjs. -->
+        <link rel="stylesheet" href="/libs/prism/prism.min.css">
+        
+
+        
+
+        <div class="card-content article-card-content">
+            <div id="articleContent">
+                <h1 id="期权入门：合约要素、买卖方视角与期权链"><a href="#期权入门：合约要素、买卖方视角与期权链" class="headerlink" title="期权入门：合约要素、买卖方视角与期权链"></a>期权入门：合约要素、买卖方视角与期权链</h1><p>前面三个模块我们一直在正股的世界里打转：看好一家公司就买入股票，看空就融券做空，盈亏几乎沿着股价呈一条直线展开。迈入美股期权（Options）市场后，交易的维度会突然从一维变成三维——除了押注价格涨跌，还可以对“涨跌幅度、发生时间以及波动剧烈程度”分别定价。据芝加哥期权交易所（Cboe）统计，2025 年全美挂牌期权年成交量已突破 152 亿张，日均约 6,100 万张，期权早就成了美股机构对冲与个人交易的核心工具。</p>
+<p>第一次点开看盘软件里的“期权链”，满屏的到期日、行权价、买一卖一和英文缩写往往让人望而却步。其实只要先理顺<strong>权利与义务的不对称性</strong>、<strong>标准合约的五个要素</strong>，再对照一张期权链把权利金拆成内在价值与时间价值，整套规则很快就能贯通。</p>
+<h2 id="一、期权的底层逻辑与买卖方视角"><a href="#一、期权的底层逻辑与买卖方视角" class="headerlink" title="一、期权的底层逻辑与买卖方视角"></a>一、期权的底层逻辑与买卖方视角</h2><p>根据美国期权清算公司（OCC）的官方定义，期权是一份标准化的金融合约：它赋予<strong>买方（Holder）</strong>在约定日期或之前，以约定价格买入或卖出一定数量标的资产的<strong>权利</strong>，但不强迫其必须执行；作为交换，买方需要向<strong>卖方（Writer）</strong>支付一笔不可退还的费用，称为<strong>权利金（Premium）</strong>。一旦买方决定行权，卖方则负有必须按约定价格履约交割的<strong>义务</strong>。</p>
+<p>期权按交易方向分为两种基本合约：</p>
+<ul>
+<li><strong>看涨期权（Call Option）</strong>：赋予买方按约定价格<strong>买入</strong>标的股票的权利（卖方负有按该价卖出股票的义务）。</li>
+<li><strong>看跌期权（Put Option）</strong>：赋予买方按约定价格<strong>卖出</strong>标的股票的权利（卖方负有按该价买入股票的义务）。</li>
+</ul>
+<p>把“看涨 / 看跌”与“买入 / 卖出”两两组合，就构成了期权交易最底层的四个基本角色：</p>
+<ol>
+<li><strong>买入看涨（Long Call）</strong>：看大涨。最大亏损锁定在付出的权利金，股价上涨时收益理论上没有上限。</li>
+<li><strong>买入看跌（Long Put）</strong>：看大跌，或给手里的正股买一份“下跌保险”。最大亏损同样封顶于权利金，股价越跌收益越大。</li>
+<li><strong>卖出看涨（Short Call）</strong>：判断股价涨不到行权价（横盘、小涨或下跌）。先赚一笔权利金，但如果手里没有对应正股做掩护（即裸卖看涨），股价一旦暴涨，潜在亏损理论上无上限。</li>
+<li><strong>卖出看跌（Short Put）</strong>：判断股价跌不破行权价，或愿意以更低价格接手正股。先收权利金，最坏情况是股价跌向零时按行权价接盘，最大亏损为 <code>行权价 × 100 - 权利金</code>。</li>
+</ol>
+<p>理解期权最关键的一道门槛，是看清<strong>买方与卖方的不对称博弈</strong>：</p>
+<ul>
+<li><strong>买方视角</strong>：用有限的本金去换取非线性的爆发赔率，风险天然封顶，没有追加保证金的烦恼。但买方有两个硬敌——方向必须看对，而且必须在到期前走出足够大的幅度，因为<strong>时间流逝每天都在侵蚀期权价值</strong>。</li>
+<li><strong>卖方视角</strong>：角色类似保险公司。卖方赚的是高胜率、有上限的“时间租金”（权利金），只要到期前股价不突破行权价，时间流逝本身就能让卖方稳稳落袋。但卖方必须面对“小赚大亏”的尾部风险，且必须准备足额保证金或正股以应对随时可能发生的被指派（Assignment）。</li>
+</ul>
+<p><img src="/images/us-options-basics-and-chain/options-four-quadrants.png" alt="期权买卖双方权利与义务四象限"></p>
+<h2 id="二、标准合约要素与行权交割机制"><a href="#二、标准合约要素与行权交割机制" class="headerlink" title="二、标准合约要素与行权交割机制"></a>二、标准合约要素与行权交割机制</h2><p>打开任意一份美股期权报价，例如 SEC 投资者指南里的经典格式 <code>ABC Dec 70 Call $2.20</code>，背后其实精确锚定了五个标准化要素：</p>
+<ol>
+<li><strong>标的资产（Underlying）</strong>：如 <code>ABC</code>、<code>NVDA</code>、<code>QQQ</code> 或标普 500 指数 <code>SPX</code>。</li>
+<li><strong>到期日（Expiration Date）</strong>：合约失效的最后一天。标准月度期权固定在到期月的<strong>第三个周五</strong>到期。</li>
+<li><strong>行权价（Strike Price）</strong>：未来买入或卖出标的的约定成交价（如 <code>$70</code>）。</li>
+<li><strong>合约类型（Type）</strong>：<code>Call</code>（看涨）或 <code>Put</code>（看跌）。</li>
+<li><strong>权利金与合约乘数（Premium &amp; Multiplier）</strong>：美股标准股票期权 <strong>1 张合约对应 100 股正股</strong>（除非经历特殊拆股或并购产生了调整合约）。因此屏幕上报价 <code>$2.20</code>，代表每股权利金 <code>$2.20</code>，买入 1 张合约实际需要支付：</li>
+</ol>
+<p>$$
+\text{单张合约总金额} = \text{权利金报价} \times 100 = \$2.20 \times 100 = \$220
+$$</p>
+<p>美股期权交易还必须区分两组极易踩坑的底层制度：<strong>美式 vs 欧式</strong>，以及<strong>实物交割 vs 现金交割</strong>。</p>
+<ul>
+<li><strong>美式期权（American-Style）与实物交割</strong>：绝大多数美股个股期权与 ETF 期权（如 <code>AAPL</code>、<code>NVDA</code>、<code>SPY</code>、<code>QQQ</code>）均采用美式行权与实物交割。美式意味着买方在<strong>到期日及之前的任意交易日</strong>都可以随时申请行权；实物交割意味着行权后会真实买入或卖出 100 股正股，并按照美股现行制度在行权后的 <strong>T+1 个交易日</strong>完成股票与资金交收。对卖方而言，持有实值美式看涨空头时尤其要注意<strong>除息日前的提前指派风险（Dividend Risk）</strong>：平时买方提前行权会白白丢掉剩余时间价值，一般会直接在二级市场平仓；但赶上股票即将派发高额现金股息、且股息高于剩余时间价值时，买方就会在除息日前提前行权拿走正股（美式期权提前行权边界与数值定价方法可参见前文<a href="/2026/12/20/us-equity-options-notes/">《合约基础、末日期权与定价模型》</a>）。</li>
+<li><strong>欧式期权（European-Style）与现金交割</strong>：主流宽基指数期权（如标普 500 指数期权 <code>SPX</code>、纳指 100 指数期权 <code>NDX</code>）通常采用欧式行权与现金交割。欧式意味着<strong>只能在到期时行权</strong>，卖方完全不必担心盘中被提前指派；现金交割意味着到期后直接按结算价与行权价的差额乘以 100 结算现金，不会在账户里突然多出一堆股票头寸。</li>
+</ul>
+<p>另一个新手常忽略的致命规则是 OCC Rule 805 的<strong>自动行权机制（Exercise-by-Exception）</strong>。根据 OCC 与 FINRA 公告，在到期日收盘时，任何处于实值状态达到或超过 <strong><code>$0.01</code></strong> 的美股标准股票期权，除非持有人在美东时间 <strong>17:30 ET</strong>（各券商内部截止时间通常会更早）之前主动提交放弃行权指令（Do Not Exercise），否则 OCC 都会自动执行行权。这会带来两类实操后果：如果买方账户资金不足以买下 100 股正股，券商往往会在到期日下午提前强平你的期权；如果收盘时刚好处在行权价附近，盘后股价波动还可能引发“收盘看似虚值、盘后被人手动行权”的指派风险（Pin Risk）。正因如此，真实市场中绝大多数期权交易者并不会持有到最后交割，而是通过<strong>在二级市场反向平仓</strong>来直接锁定权利金差价。</p>
+<h2 id="三、读懂期权链与权利金结构"><a href="#三、读懂期权链与权利金结构" class="headerlink" title="三、读懂期权链与权利金结构"></a>三、读懂期权链与权利金结构</h2><p>交易软件里的<strong>期权链（Option Chain）</strong>通常采用经典的 T 型镜像排版：正中间竖列是从低到高排列的<strong>行权价（Strike）</strong>，左侧全部是看涨期权（Call），右侧全部是看跌期权（Put），两侧对称展示买卖报价（Bid / Ask）、最新价、成交量（Volume）与未平仓合约（OI）。</p>
+<p>判断一条期权处于什么价位状态，只需把<strong>行权价（$K$）</strong>与<strong>标的当前股价（$S$）</strong>做比较，就能分成三类：</p>
+<ul>
+<li><strong>实值（In-the-Money, ITM）</strong>：立刻行权就能产生正收益的合约。对 Call 而言是 $S &gt; K$（能用更低的价格买股票）；对 Put 而言是 $S &lt; K$（能用更高的价格卖股票）。</li>
+<li><strong>平值（At-the-Money, ATM）</strong>：行权价最接近当前股价的合约（$S \approx K$）。</li>
+<li><strong>虚值（Out-of-the-Money, OTM）</strong>：立刻行权毫无意义（亏钱）的合约。对 Call 而言是 $S &lt; K$；对 Put 而言是 $S &gt; K$。</li>
+</ul>
+<p>任何一份期权的权利金，都可以精确拆成两部分——<strong>内在价值（Intrinsic Value）</strong>与<strong>时间价值（Time Value，也称外在价值 Extrinsic Value）</strong>：</p>
+<p>$$
+\text{期权权利金} = \text{内在价值} + \text{时间价值}
+$$</p>
+<p>其中，看涨与看跌期权的内在价值分别由标的现价 $S$ 与行权价 $K$ 决定，且最低为零：</p>
+<p>$$
+\text{内在价值}_{\mathrm{Call}} = \max(S - K,\; 0), \qquad \text{内在价值}_{\mathrm{Put}} = \max(K - S,\; 0)
+$$</p>
+<p>剩下的差额全部归入时间价值，它代表市场愿意为“到期前股价还有可能朝有利方向波动”所支付的溢价（受剩余期限、隐含波动率、利率与股息共同影响）：</p>
+<p>$$
+\text{时间价值} = \text{期权权利金} - \text{内在价值}
+$$</p>
+<p>下面这张教学整数示例图把上述逻辑直接映射到一条现货 <code>$100</code>、30 天到期的镜像期权链上。可以看到两条非常直观的规律：第一，<strong>所有虚值期权的内在价值都是 <code>$0</code></strong>，你花 <code>$1.60</code>（即 <code>$160</code>）买一张 <code>$105 Call</code>，买到的 100% 都是时间价值，只要到期收盘股价没超过 <code>$105</code>，这笔钱就会彻底归零；第二，<strong>平值期权（<code>$100</code>）的时间价值最高（<code>$3.50</code>）</strong>，因为平值附近不确定性最大，股价稍微一动就会跨越盈亏边界，而深度实值或深度虚值合约的命运相对明朗，时间价值反而更薄。</p>
+<p><img src="/images/us-options-basics-and-chain/option-chain-anatomy.png" alt="镜像期权链读盘指南与内在价值 / 时间价值拆解"></p>
+<p>实战挑选合约时，除了看行权价和权利金，第一眼还要扫一下 <strong>Bid / Ask 买卖价差</strong>。平值与浅虚值附近的合约通常是流动性最密集的区域，价差往往只有几美分；而深度实值或远月冷门行权价的价差可能高达 10% 以上，下单时务必使用限价单从中间价（Mid Price）附近试探，切忌直接点市价单把利润白白送给做市商。</p>
+<h2 id="四、到期周期谱系与未平仓合约"><a href="#四、到期周期谱系与未平仓合约" class="headerlink" title="四、到期周期谱系与未平仓合约"></a>四、到期周期谱系与未平仓合约</h2><p>选完行权价之后，紧接着要决定买“多久到期”的合约。按照 Cboe 与 OIC 的挂牌日历，美股期权从超短到超长大致排成四个梯队：</p>
+<ul>
+<li><strong>0DTE（当日到期期权）</strong>：剩余寿命不足一个交易日，目前 <code>SPX</code>、<code>SPY</code>、<code>QQQ</code> 等核心大盘指数与 ETF 已经实现<strong>每个交易日都有到期合约</strong>。价格最便宜、日内弹性极大，但尾盘时间衰减与波动极度剧烈（将在<a href="/2026/12/27/us-0dte-options/">第 15 篇</a>专篇拆解）。</li>
+<li><strong>Weeklys（周度期权）</strong>：每周五收盘到期，覆盖主流科技股与活跃 ETF，适合围绕单次财报、CPI 或议息会议做短期博弈。</li>
+<li><strong>Monthlys（月度标准期权）</strong>：每月第三个周五到期，是全市场机构资金沉淀最深、流动性最好、价差最窄的主战场，也是新手起步最稳妥的选择。</li>
+<li><strong>LEAPS（长期期权）</strong>：全称 Long-Term Equity Anticipation Securities，挂牌期限最长可达 <strong>39 个月</strong>（个股 LEAPS 固定在每年 1 月到期，指数 LEAPS 覆盖 12 月、1 月与 6 月）。权利金绝对值较高，但每天流失的时间价值最慢，常被用来做中长线低资金占用的正股替代。</li>
+</ul>
+<p>为什么期限选择如此关键？因为平值期权的时间价值并非按天数匀速消耗，在固定波动率假设下，它近似正比于<strong>剩余时间的平方根</strong>（$\propto \sqrt{T}$）。以一张 120 天到期的平值合约为例：走完前一半时间（从 120 天走到 60 天），时间价值大约只掉去 29%；而走完最后 30 天，剩下的整整 50% 时间价值会呈断崖式加速归零。对买方来说，挑太短的合约往往还没等到趋势启动，时间损耗就已经吃掉大半本金；对卖方而言，30 至 45 天到期窗口则是兼顾权利金厚度与加速衰减的经典区间。</p>
+<p>最后看一眼期权链最外侧的两个数字——<strong>成交量（Volume）</strong>与<strong>未平仓合约（Open Interest, OI）</strong>。OIC 用一个非常贴切的对比来区分它们：<strong>成交量是当天的“流量”</strong>，每成交一笔就实时累加，次日开盘清零重算；<strong>未平仓量是市场里的“存量”</strong>，记录当前所有尚未平仓、尚未行权也尚未到期的有效合约总数，由 OCC 在每日收盘清算完成后统一更新一次（因此盘中看到的 OI 其实是昨日收盘存量）。</p>
+<p>每笔期权成交都有买方和卖方，双方各自既可能是“开新仓（Open）”也可能是“平旧仓（Close）”，因此成交量增加 $N$ 张时，次日 OI 只有三种变化可能：</p>
+<ol>
+<li><strong>双开（买开 + 卖开）</strong>：市场新诞生 $N$ 张合约，次日 <strong>OI 增加 $N$</strong>。</li>
+<li><strong>换手（一方开仓 + 一方平仓）</strong>：老合约转手给新参与者，次日 <strong>OI 保持不变</strong>。</li>
+<li><strong>双平（买平 + 卖平）</strong>：双方同时了结离场，次日 <strong>OI 减少 $N$</strong>。</li>
+</ol>
+<p>读 OI 时要避开两个常见误区：第一，<strong>OI 本身不带多空方向</strong>，因为每一张未平仓合约背后都同时站着一个买方和一个卖方，高 OI 只说明该行权价筹码密集，绝不等于“机构都在看涨”；第二，<strong>高 OI 不自动等于当下好成交</strong>，如果某个历史大仓位今天根本没人交易，盘口价差依然可能很宽，判断流动性永远要把 <strong>实时 Bid/Ask 价差 + 当日成交量 + OI</strong> 三者合在一起看。</p>
+<p><img src="/images/us-options-basics-and-chain/options-expiration-spectrum.png" alt="美股期权到期周期谱系与时间价值衰减规律"></p>
+<p><strong>表 1：美股标准股票期权与主流指数期权核心规格速查</strong></p>
+<table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>股票 / ETF 期权（如 NVDA、SPY、QQQ）</th>
+<th>宽基指数期权（如 SPX、NDX）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>合约乘数</td>
+<td>1 张 = 100 股标的（特殊公司行动调整除外）</td>
+<td>1 张 = 指数点位 × <code>$100</code></td>
+</tr>
+<tr>
+<td>行权方式</td>
+<td>美式（到期日及之前任意交易日可行权）</td>
+<td>欧式（仅限到期时行权，无提前指派风险）</td>
+</tr>
+<tr>
+<td>交割方式</td>
+<td>实物交割（行权后 T+1 交付 100 股正股）</td>
+<td>现金交割（直接按差额结算现金）</td>
+</tr>
+<tr>
+<td>自动行权规则</td>
+<td>收盘实值 <code>≥ $0.01</code> 自动行权（OCC Rule 805）</td>
+<td>到期实值自动按结算价现金差额结算</td>
+</tr>
+<tr>
+<td>典型到期周期</td>
+<td>月度（第三周五）、周度、LEAPS（SPY/QQQ 含 0DTE）</td>
+<td>月度、季末、月末、周度及每个交易日 0DTE</td>
+</tr>
+</tbody></table>
+<p>理清合约要素与期权链之后，下一个自然浮现的问题是：同样 30 天到期、同样 <code>$100</code> 平值，为什么有的股票期权只卖 <code>$3.50</code>，有的却卖 <code>$12.00</code>？这背后正是期权定价的灵魂——隐含波动率（IV）与四大 Greeks，我们将在<a href="/2026/12/26/us-iv-and-greeks/">第 13 篇</a>展开。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><ul>
+<li>The Options Clearing Corporation (OCC) — <em>Equity Options Product Specifications</em>：<a target="_blank" rel="noopener" href="https://www.theocc.com/clearance-and-settlement/clearing/equity-options-product-specifications">https://www.theocc.com/clearance-and-settlement/clearing/equity-options-product-specifications</a></li>
+<li>The Options Clearing Corporation (OCC) — *Characteristics and Risks of Standardized Options (ODD)*：<a target="_blank" rel="noopener" href="https://www.theocc.com/getcontentasset/a151a9ae-d784-4a15-bdeb-23a029f50b70/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/riskstoc.pdf">https://www.theocc.com/getcontentasset/a151a9ae-d784-4a15-bdeb-23a029f50b70/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/riskstoc.pdf</a></li>
+<li>FINRA — *Exercise Cut-Off Time for Expiring Options (Information Notice 02/03/21, OCC Rule 805)*：<a target="_blank" rel="noopener" href="https://www.finra.org/rules-guidance/notices/information-notice-020321">https://www.finra.org/rules-guidance/notices/information-notice-020321</a></li>
+<li>U.S. Securities and Exchange Commission (SEC) Investor.gov — <em>An Introduction to Options – Investor Bulletin</em>：<a target="_blank" rel="noopener" href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-63">https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-63</a></li>
+<li>Cboe Global Markets — <em>Equity LEAPS® Options Product Specifications</em> &amp; <em>2026 Options Expiration Calendar</em>：<a target="_blank" rel="noopener" href="https://www.cboe.com/tradable_products/equity_indices/leaps_options/specifications/">https://www.cboe.com/tradable_products/equity_indices/leaps_options/specifications/</a> ；<a target="_blank" rel="noopener" href="https://cdn.cboe.com/resources/options/Cboe2026OPTIONSCalendar.pdf">https://cdn.cboe.com/resources/options/Cboe2026OPTIONSCalendar.pdf</a></li>
+<li>The Options Industry Council (OIC) — <em>Options Expiration Calendar</em>：<a target="_blank" rel="noopener" href="https://www.optionseducation.org/referencelibrary/expiration-calendar">https://www.optionseducation.org/referencelibrary/expiration-calendar</a></li>
+<li>Merrill Edge — <em>Understanding Option Pricing: Intrinsic &amp; Time Value</em>：<a target="_blank" rel="noopener" href="https://www.merrilledge.com/investment-products/options/options-pricing-valuation">https://www.merrilledge.com/investment-products/options/options-pricing-valuation</a></li>
+<li>VistaShares (citing OIC &amp; Cboe) — *What Is Open Interest in Options vs Volume?*：<a target="_blank" rel="noopener" href="https://www.vistashares.com/what-is-open-interest/">https://www.vistashares.com/what-is-open-interest/</a></li>
+</ul>
+<blockquote>
+<p>本文为个人学习笔记，不构成投资建议。</p>
+</blockquote>
+
+                
+            </div>
+            <hr/>
+
+            
+
+    <div class="reprint" id="reprint-statement">
+        
+            <div class="reprint__author">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-user">
+                        文章作者:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="/about" rel="external nofollow noreferrer">Immortalqx</a>
+                </span>
+            </div>
+            <div class="reprint__type">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-link">
+                        文章链接:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    <a href="http://Immortalqx.github.io/2026/12/25/us-options-basics-and-chain/">http://Immortalqx.github.io/2026/12/25/us-options-basics-and-chain/</a>
+                </span>
+            </div>
+            <div class="reprint__notice">
+                <span class="reprint-meta" style="font-weight: bold;">
+                    <i class="fas fa-copyright">
+                        版权声明:
+                    </i>
+                </span>
+                <span class="reprint-info">
+                    本博客所有文章除特別声明外，均采用
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="external nofollow noreferrer" target="_blank">CC BY 4.0</a>
+                    许可协议。转载请注明来源
+                    <a href="/about" target="_blank">Immortalqx</a>
+                    !
+                </span>
+            </div>
+        
+    </div>
+
+    <script async defer>
+      document.addEventListener("copy", function (e) {
+        let toastHTML = '<span>复制成功，请遵循本文的转载规则</span><button class="btn-flat toast-action" onclick="navToReprintStatement()" style="font-size: smaller">查看</a>';
+        M.toast({html: toastHTML})
+      });
+
+      function navToReprintStatement() {
+        $("html, body").animate({scrollTop: $("#reprint-statement").offset().top - 80}, 800);
+      }
+    </script>
+
+
+
+            <div class="tag_share" style="display: block;">
+                <div class="post-meta__tag-list" style="display: inline-block;">
+                    
+                        <div class="article-tag">
+                            
+                                <a href="/tags/%E7%BE%8E%E8%82%A1/">
+                                    <span class="chip bg-color">美股</span>
+                                </a>
+                            
+                                <a href="/tags/%E6%9C%9F%E6%9D%83/">
+                                    <span class="chip bg-color">期权</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%B8%82%E5%9C%BA%E7%BB%93%E6%9E%84/">
+                                    <span class="chip bg-color">市场结构</span>
+                                </a>
+                            
+                        </div>
+                    
+                </div>
+                <div class="post_share" style="zoom: 80%; width: fit-content; display: inline-block; float: right; margin: -0.15rem 0;">
+                    <link rel="stylesheet" type="text/css" href="/libs/share/css/share.min.css">
+<div id="article-share">
+
+    
+    <div class="social-share" data-sites="qq,qzone,wechat,weibo,douban,google,linkedin,twitter,facebook" data-wechat-qrcode-helper="<p>微信扫一扫即可分享！</p>"></div>
+    <script src="/libs/share/js/social-share.min.js"></script>
+    
+
+    
+
+</div>
+
+                </div>
+            </div>
+            
+                <div id="reward">
+    <a href="#rewardModal" class="reward-link modal-trigger btn-floating btn-medium waves-effect waves-light red">赏</a>
+
+    <!-- Modal Structure -->
+    <div id="rewardModal" class="modal">
+        <div class="modal-content">
+            <a class="close modal-close"><i class="fas fa-times"></i></a>
+            <h4 class="reward-title">你的赏识是我前进的动力</h4>
+            <div class="reward-content">
+                <div class="reward-tabs">
+                    <ul class="tabs row">
+                        <li class="tab col s6 alipay-tab waves-effect waves-light"><a href="#alipay">支付宝</a></li>
+                        <li class="tab col s6 wechat-tab waves-effect waves-light"><a href="#wechat">微 信</a></li>
+                    </ul>
+                    <div id="alipay">
+                        <img src="/medias/reward/alipay.jpg" class="reward-img" alt="支付宝打赏二维码">
+                    </div>
+                    <div id="wechat">
+                        <img src="/medias/reward/wechat.png" class="reward-img" alt="微信打赏二维码">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('.tabs').tabs();
+    });
+</script>
+
+            
+        </div>
+    </div>
+
+    
+        <style>
+    .giscus-card .card-content {
+        padding-top: 0;
+        display: grid;
+    }
+
+    .giscus,
+    .giscus-frame {
+        width: 100%;
+    }
+
+    .giscus-frame {
+        border: none;
+    }
+</style>
+
+<div class="card giscus-card" data-aos="fade-up">
+    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
+        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
+        <span>评论</span>
+    </div>
+    <div class="card-content">
+        <div class="giscus"></div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        const giscusThemeConfig = {
+            light: 'light',
+            dark: 'dark'
+        };
+
+        function getGiscusTheme(mode) {
+            if (mode === 'dark') {
+                return giscusThemeConfig.dark;
+            }
+
+            if (mode === 'light') {
+                return giscusThemeConfig.light;
+            }
+
+            const isDark = localStorage.getItem('isDark') === '1' || document.body.classList.contains('DarkMode');
+            return isDark ? giscusThemeConfig.dark : giscusThemeConfig.light;
+        }
+
+        function syncGiscusTheme(mode) {
+            const iframe = document.querySelector('iframe.giscus-frame');
+            if (!iframe) {
+                return;
+            }
+
+            iframe.contentWindow.postMessage(
+                {
+                    giscus: {
+                        setConfig: {
+                            theme: getGiscusTheme(mode)
+                        }
+                    }
+                },
+                'https://giscus.app'
+            );
+        }
+
+        function observeGiscusFrame() {
+            const container = document.querySelector('.giscus');
+            if (!container || typeof MutationObserver === 'undefined') {
+                return;
+            }
+
+            const observer = new MutationObserver(function () {
+                if (document.querySelector('iframe.giscus-frame')) {
+                    syncGiscusTheme();
+                    observer.disconnect();
+                }
+            });
+
+            observer.observe(container, {
+                childList: true,
+                subtree: true
+            });
+        }
+
+        function mountGiscus() {
+            if (document.querySelector('script[data-giscus="mounted"]')) {
+                return;
+            }
+
+            const script = document.createElement('script');
+            script.src = 'https://giscus.app/client.js';
+            script.async = true;
+            script.crossOrigin = 'anonymous';
+            script.setAttribute('data-giscus', 'mounted');
+            script.setAttribute('data-repo', 'Immortalqx/blog-comments');
+            script.setAttribute('data-repo-id', 'R_kgDOSLuCmA');
+            script.setAttribute('data-category', 'Announcements');
+            script.setAttribute('data-category-id', 'DIC_kwDOSLuCmM4C7njA');
+            script.setAttribute('data-mapping', 'pathname');
+            script.setAttribute('data-strict', '0');
+            script.setAttribute('data-reactions-enabled', '1');
+            script.setAttribute('data-emit-metadata', '0');
+            script.setAttribute('data-input-position', 'bottom');
+            script.setAttribute('data-theme', getGiscusTheme());
+            script.setAttribute('data-lang', 'zh-CN');
+            script.setAttribute('data-loading', 'lazy');
+            document.body.appendChild(script);
+        }
+
+        window.syncGiscusTheme = syncGiscusTheme;
+
+        observeGiscusFrame();
+        mountGiscus();
+    })();
+</script>
+
+    
+
+    
+
+<article id="prenext-posts" class="prev-next articles">
+    <div class="row article-row">
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge left-badge text-color">
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+            <div class="card">
+                <a href="/2026/12/26/us-iv-and-greeks/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/8.jpg" class="responsive-img" alt="隐含波动率（IV）与 Greeks">
+                        
+                        <span class="card-title">隐含波动率（IV）与 Greeks</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                        <span class="publish-date">
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-12-26
+                        </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E9%87%8F%E5%8C%96%E4%BA%A4%E6%98%93/" class="post-category">
+                                    量化交易
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E7%BE%8E%E8%82%A1/">
+                        <span class="chip bg-color">美股</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%9C%9F%E6%9D%83/">
+                        <span class="chip bg-color">期权</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%B3%A2%E5%8A%A8%E7%8E%87/">
+                        <span class="chip bg-color">波动率</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+        
+        <div class="article col s12 m6" data-aos="fade-up">
+            <div class="article-badge right-badge text-color">
+                下一篇&nbsp;<i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="card">
+                <a href="/2026/12/25/us-technical-indicators-limits/">
+                    <div class="card-image">
+                        
+                        
+                        <img src="/medias/featureimages/61.jpg" class="responsive-img" alt="经典技术指标的本质与失效边界">
+                        
+                        <span class="card-title">经典技术指标的本质与失效边界</span>
+                    </div>
+                </a>
+                <div class="card-content article-content">
+                    <div class="summary block-with-text">
+                        
+                            
+                        
+                    </div>
+                    <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-25
+                            </span>
+                        <span class="publish-author">
+                            
+                            <i class="fas fa-bookmark fa-fw icon-category"></i>
+                            
+                            <a href="/categories/%E9%87%8F%E5%8C%96%E4%BA%A4%E6%98%93/" class="post-category">
+                                    量化交易
+                                </a>
+                            
+                            
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-action article-tags">
+                    
+                    <a href="/tags/%E7%BE%8E%E8%82%A1/">
+                        <span class="chip bg-color">美股</span>
+                    </a>
+                    
+                    <a href="/tags/%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90/">
+                        <span class="chip bg-color">技术分析</span>
+                    </a>
+                    
+                    <a href="/tags/NVDA/">
+                        <span class="chip bg-color">NVDA</span>
+                    </a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</article>
+
+</div>
+
+
+
+<!-- 代码块功能依赖 -->
+<script type="text/javascript" src="/libs/codeBlock/codeBlockFuction.js"></script>
+
+
+  <!-- 是否加载使用自带的 prismjs. -->
+  <script type="text/javascript" src="/libs/prism/prism.min.js"></script>
+
+
+<!-- 代码语言 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeLang.js"></script>
+
+
+<!-- 代码块复制 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeCopy.js"></script>
+
+
+<!-- 代码块收缩 -->
+
+<script type="text/javascript" src="/libs/codeBlock/codeShrink.js"></script>
+
+
+
+    </div>
+</div>
+
+<!-- TOC 悬浮按钮. -->
+
+<div id="floating-toc-btn" class="hide-on-med-and-down">
+    <a class="btn-floating btn-large bg-color">
+        <i class="fas fa-list-ul"></i>
+    </a>
+</div>
+
+
+<script src="/libs/tocbot/tocbot.min.js"></script>
+<script>
+    $(function () {
+        tocbot.init({
+            tocSelector: '#toc-content',
+            contentSelector: '#articleContent',
+            headingsOffset: -($(window).height() * 0.4 - 45),
+            collapseDepth: Number('0'),
+            headingSelector: 'h2, h3, h4'
+        });
+
+        const tocPanel = document.getElementById('toc-aside');
+        const seriesPane = document.getElementById('series-content');
+        const switchTocTab = function (targetName) {
+            if (!tocPanel) return;
+            tocPanel.querySelectorAll('.toc-tab').forEach(function (btn) {
+                const active = btn.getAttribute('data-toc-tab') === targetName;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            tocPanel.querySelectorAll('.toc-pane').forEach(function (pane) {
+                const active = pane.getAttribute('data-toc-pane') === targetName;
+                pane.classList.toggle('is-active', active);
+                if (active) {
+                    pane.removeAttribute('hidden');
+                } else {
+                    pane.setAttribute('hidden', '');
+                }
+            });
+            if (targetName === 'series' && seriesPane) {
+                const currentItem = seriesPane.querySelector('.toc-series-item.is-current');
+                if (currentItem && typeof currentItem.scrollIntoView === 'function') {
+                    requestAnimationFrame(function () {
+                        currentItem.scrollIntoView({ block: 'nearest' });
+                    });
+                }
+            }
+        };
+
+        if (tocPanel) {
+            tocPanel.querySelectorAll('.toc-tab').forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (!tocPanel.open) {
+                        tocPanel.open = true;
+                        tocPanel.classList.add('is-open');
+                    }
+                    switchTocTab(btn.getAttribute('data-toc-tab'));
+                });
+            });
+        }
+
+        // A post without usable h2/h3/h4 headings should fall back to series tab if available, or hide the empty panel.
+        if (document.querySelectorAll('#toc-content a').length === 0) {
+            if (seriesPane && tocPanel) {
+                const tocTabBtn = tocPanel.querySelector('.toc-tab[data-toc-tab="toc"]');
+                if (tocTabBtn) tocTabBtn.style.display = 'none';
+                switchTocTab('series');
+            } else {
+                let tocBtn = document.getElementById('floating-toc-btn');
+                if (tocPanel) tocPanel.style.display = 'none';
+                if (tocBtn) tocBtn.style.display = 'none';
+            }
+        }
+
+        // Set scroll toc fixed.
+        let tocHeight = parseInt($(window).height() * 0.4 - 64);
+        let $tocWidget = $('.toc-widget');
+        $(window).scroll(function () {
+            let scroll = $(window).scrollTop();
+            /* add post toc fixed. */
+            if (scroll > tocHeight) {
+                $tocWidget.addClass('toc-fixed');
+            } else {
+                $tocWidget.removeClass('toc-fixed');
+            }
+        });
+
+        
+        /* 修复文章卡片 div 的宽度. */
+        let fixPostCardWidth = function (srcId, targetId) {
+            let srcDiv = $('#' + srcId);
+            if (srcDiv.length === 0) {
+                return;
+            }
+
+            let w = srcDiv.width();
+            if (w >= 450) {
+                w = w + 21;
+            } else if (w >= 350 && w < 450) {
+                w = w + 18;
+            } else if (w >= 300 && w < 350) {
+                w = w + 16;
+            } else {
+                w = w + 14;
+            }
+            $('#' + targetId).width(w);
+        };
+
+        // 切换TOC目录展开收缩的相关操作.
+        const expandedClass = 'expanded';
+        let $tocAside = $('#toc-aside');
+        let $mainContent = $('#main-content');
+        $('#floating-toc-btn .btn-floating').click(function () {
+            var tocPanel = document.getElementById('toc-aside');
+            if (tocPanel) {
+                if (tocPanel.classList.contains('is-open')) {
+                    tocPanel.classList.remove('is-open');
+                    tocPanel.removeAttribute('open');
+                } else {
+                    tocPanel.classList.add('is-open');
+                    tocPanel.setAttribute('open', '');
+                }
+            }
+            fixPostCardWidth('artDetail', 'prenext-posts');
+        });
+        
+    });
+</script>
+
+    
+
+</main>
+
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            processEscapes: true
+        },
+        "HTML-CSS": {
+            availableFonts: ["TeX"],
+            preferredFont: "TeX",
+            webFont: "TeX"
+        }
+    });
+</script>
+<script src="https://cdn.bootcss.com/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
+
+
+    <footer class="page-footer bg-color">
+    
+    <div class="container row center-align" style="margin-bottom: 15px !important;">
+        <div class="col s12 m8 l8 copy-right">
+            Copyright&nbsp;&copy;
+            
+                <span id="year">2021-2026</span>
+            
+            <a href="/about" target="_blank">Immortalqx</a>
+            |&nbsp;Powered by&nbsp;<a href="https://hexo.io/" target="_blank">Hexo</a>
+            |&nbsp;Theme&nbsp;<a href="https://github.com/blinkfox/hexo-theme-matery" target="_blank">Matery</a>
+            
+            <br>
+            
+            &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
+                class="white-color">459.8k</span>&nbsp;字
+            
+            
+            
+            
+            
+            
+            <span id="busuanzi_container_site_pv">
+                |&nbsp;<i class="far fa-eye"></i>&nbsp;总访问量:&nbsp;<span id="busuanzi_value_site_pv"
+                    class="white-color"></span>&nbsp;次
+            </span>
+            
+            
+            <span id="busuanzi_container_site_uv">
+                |&nbsp;<i class="fas fa-users"></i>&nbsp;总访问人数:&nbsp;<span id="busuanzi_value_site_uv"
+                    class="white-color"></span>&nbsp;人
+            </span>
+            
+            <br>
+            
+            <span id="sitetime">载入运行时间...</span>
+            <script>
+                function siteTime() {
+                    var seconds = 1000;
+                    var minutes = seconds * 60;
+                    var hours = minutes * 60;
+                    var days = hours * 24;
+                    var years = days * 365;
+                    var today = new Date();
+                    var startYear = "2021";
+                    var startMonth = "2";
+                    var startDate = "1";
+                    var startHour = "0";
+                    var startMinute = "0";
+                    var startSecond = "0";
+                    var todayYear = today.getFullYear();
+                    var todayMonth = today.getMonth() + 1;
+                    var todayDate = today.getDate();
+                    var todayHour = today.getHours();
+                    var todayMinute = today.getMinutes();
+                    var todaySecond = today.getSeconds();
+                    var t1 = Date.UTC(startYear, startMonth, startDate, startHour, startMinute, startSecond);
+                    var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
+                    var diff = t2 - t1;
+                    var diffYears = Math.floor(diff / years);
+                    var diffDays = Math.floor((diff / days) - diffYears * 365);
+                    var diffHours = Math.floor((diff - (diffYears * 365 + diffDays) * days) / hours);
+                    var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) /
+                        minutes);
+                    var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours -
+                        diffMinutes * minutes) / seconds);
+                    if (startYear == todayYear) {
+                        document.getElementById("year").innerHTML = todayYear;
+                        document.getElementById("sitetime").innerHTML = "本站已安全运行 " + diffDays + " 天 " + diffHours +
+                            " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+                    } else {
+                        document.getElementById("year").innerHTML = startYear + " - " + todayYear;
+                        document.getElementById("sitetime").innerHTML = "本站已安全运行 " + diffYears + " 年 " + diffDays +
+                            " 天 " + diffHours + " 小时 " + diffMinutes + " 分钟 " + diffSeconds + " 秒";
+                    }
+                }
+                setInterval(siteTime, 1000);
+            </script>
+            
+            <br>
+            
+        </div>
+        <div class="col s12 m4 l4 social-link social-statis">
+    <a href="https://github.com/Immortalqx" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+        <i class="fab fa-github"></i>
+    </a>
+
+
+
+    <a href="mailto:immortalqx@gmail.com" class="tooltipped" target="_blank" data-tooltip="邮件联系我" data-position="top" data-delay="50">
+        <i class="fas fa-envelope-open"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="tencent://AddContact/?fromId=50&fromSubId=1&subcmd=all&uin=1727854434" class="tooltipped" target="_blank" data-tooltip="QQ联系我: 1727854434" data-position="top" data-delay="50">
+        <i class="fab fa-qq"></i>
+    </a>
+
+
+
+
+
+
+
+    <a href="/atom.xml" class="tooltipped" target="_blank" data-tooltip="RSS 订阅" data-position="top" data-delay="50">
+        <i class="fas fa-rss"></i>
+    </a>
+
+</div>
+    </div>
+</footer>
+
+<div class="progress-bar"></div>
+
+
+    <!-- 搜索遮罩框 -->
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <div class="search-header">
+            <span class="title"><i class="fas fa-search"></i>&nbsp;&nbsp;搜索</span>
+            <input type="search" id="searchInput" name="s" placeholder="请输入搜索的关键字"
+                   class="search-input">
+        </div>
+        <div id="searchResult"></div>
+    </div>
+</div>
+
+<script type="text/javascript">
+$(function () {
+    var searchFunc = function (path, search_id, content_id) {
+        'use strict';
+        $.ajax({
+            url: path,
+            dataType: "xml",
+            success: function (xmlResponse) {
+                // get the contents from search data
+                var datas = $("entry", xmlResponse).map(function () {
+                    return {
+                        title: $("title", this).text(),
+                        content: $("content", this).text(),
+                        url: $("url", this).text()
+                    };
+                }).get();
+                var $input = document.getElementById(search_id);
+                var $resultContent = document.getElementById(content_id);
+                $input.addEventListener('input', function () {
+                    var str = '<ul class=\"search-result-list\">';
+                    var keywords = this.value.trim().toLowerCase().split(/[\s\-]+/);
+                    $resultContent.innerHTML = "";
+                    if (this.value.trim().length <= 0) {
+                        return;
+                    }
+                    // perform local searching
+                    datas.forEach(function (data) {
+                        var isMatch = true;
+                        var data_title = data.title.trim().toLowerCase();
+                        var data_content = data.content.trim().replace(/<[^>]+>/g, "").toLowerCase();
+                        var data_url = data.url;
+                        data_url = data_url.indexOf('/') === 0 ? data.url : '/' + data_url;
+                        var index_title = -1;
+                        var index_content = -1;
+                        var first_occur = -1;
+                        // only match artiles with not empty titles and contents
+                        if (data_title !== '' && data_content !== '') {
+                            keywords.forEach(function (keyword, i) {
+                                index_title = data_title.indexOf(keyword);
+                                index_content = data_content.indexOf(keyword);
+                                if (index_title < 0 && index_content < 0) {
+                                    isMatch = false;
+                                } else {
+                                    if (index_content < 0) {
+                                        index_content = 0;
+                                    }
+                                    if (i === 0) {
+                                        first_occur = index_content;
+                                    }
+                                }
+                            });
+                        }
+                        // show search results
+                        if (isMatch) {
+                            str += "<li><a href='" + data_url + "' class='search-result-title'>" + data_title + "</a>";
+                            var content = data.content.trim().replace(/<[^>]+>/g, "");
+                            if (first_occur >= 0) {
+                                // cut out 100 characters
+                                var start = first_occur - 20;
+                                var end = first_occur + 80;
+                                if (start < 0) {
+                                    start = 0;
+                                }
+                                if (start === 0) {
+                                    end = 100;
+                                }
+                                if (end > content.length) {
+                                    end = content.length;
+                                }
+                                var match_content = content.substr(start, end);
+                                // highlight all keywords
+                                keywords.forEach(function (keyword) {
+                                    var regS = new RegExp(keyword, "gi");
+                                    match_content = match_content.replace(regS, "<em class=\"search-keyword\">" + keyword + "</em>");
+                                });
+
+                                str += "<p class=\"search-result\">" + match_content + "...</p>"
+                            }
+                            str += "</li>";
+                        }
+                    });
+                    str += "</ul>";
+                    $resultContent.innerHTML = str;
+                });
+            }
+        });
+    };
+
+    searchFunc('/search.xml', 'searchInput', 'searchResult');
+});
+</script>
+
+    <!-- 白天和黑夜主题 -->
+<div class="stars-con">
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+</div>
+
+<script>
+    function updateStarScale() {
+        // 星点 box-shadow 的坐标场固定为 2000×2000，随视口整体缩放以覆盖宽屏。
+        var scale = Math.max(window.innerWidth, window.innerHeight) / 2000;
+        document.documentElement.style.setProperty('--star-scale', Math.max(scale, 0.1).toFixed(4));
+    }
+
+    updateStarScale();
+    window.addEventListener('resize', updateStarScale);
+
+    function switchNightMode() {
+        const targetMode = $('body').hasClass('DarkMode') ? 'light' : 'dark';
+        const hasGiscus = typeof window.syncGiscusTheme === 'function';
+
+        if (hasGiscus) {
+            window.syncGiscusTheme(targetMode);
+        }
+
+        const applyNightMode = function () {
+            if (targetMode === 'dark') {
+                $('body').addClass('DarkMode');
+                localStorage.setItem('isDark', '1');
+                $('#sum-moon-icon').addClass('fa-sun').removeClass('fa-moon');
+            } else {
+                $('body').removeClass('DarkMode');
+                localStorage.setItem('isDark', '0');
+                $('#sum-moon-icon').removeClass('fa-sun').addClass('fa-moon');
+            }
+
+            if (hasGiscus) {
+                window.syncGiscusTheme(targetMode);
+            }
+        };
+
+        setTimeout(applyNightMode, hasGiscus ? 50 : 0);
+    }
+</script>
+
+    <!-- 回到顶部按钮 -->
+<div id="backTop" class="top-scroll">
+    <a class="btn-floating btn-large waves-effect waves-light" href="#!">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</div>
+
+
+    <script src="/libs/materialize/materialize.min.js"></script>
+    <script src="/libs/masonry/masonry.pkgd.min.js"></script>
+    <script src="/libs/aos/aos.js"></script>
+    <script src="/libs/scrollprogress/scrollProgress.min.js"></script>
+    <script src="/libs/lightGallery/js/lightgallery-all.min.js"></script>
+    <script src="/js/matery.js"></script>
+
+    
+
+    
+    
+    
+
+    <!-- 雪花特效 -->
+    
+
+    <!-- 鼠标星星特效 -->
+    
+
+    
+
+    <!-- Baidu Analytics -->
+
+    <!-- Baidu Push -->
+
+<script>
+    (function () {
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        } else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+</script>
+
+    
+    
+    <script async src="/libs/others/busuanzi.pure.mini.js"></script>
+    
+
+    
+
+    
+
+    <!--腾讯兔小巢-->
+    
+    
+
+    
+
+    
+
+    
+    <script src="/libs/instantpage/instantpage.js" type="module"></script>
+    
+
+    <script src="/js/FunnyTitle.js"></script>
+    <!--script src="/live2d/autoload.js"></script-->
+</body>
+
+</html>
