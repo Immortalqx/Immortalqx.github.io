@@ -141,6 +141,15 @@ html.lg-svg-refract #artDetail .waline-card {
   backdrop-filter: blur(10px) saturate(150%) !important;
 }
 
+/* out-of-process PDF / plugin surfaces (<object>, <embed>) inside a
+   backdrop-filtered card trigger a Chromium Viz/SkiaRenderer bug that smears
+   the SVG refraction + blur pass over the card's own foreground */
+#artDetail .card:has(object, embed, iframe[src*=".pdf"]),
+html.lg-svg-refract #artDetail .card:has(object, embed, iframe[src*=".pdf"]) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
 /* -------------------------------------------------------------------------
  *  5. Hover feedback
  * ---------------------------------------------------------------------- */
