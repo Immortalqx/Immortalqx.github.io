@@ -82,9 +82,7 @@
     <!-- Liquid Glass: procedural refraction maps + glass interactions -->
     <script defer src="/js/liquid-glass.js"></script>
 
-<meta name="generator" content="Hexo 5.4.2">
-<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
+<meta name="generator" content="Hexo 5.4.2"><link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
 </head>
 
 
@@ -478,7 +476,7 @@
 <p>FashionMNIST 的大小、格式和训练集/测试集划分与原始的 MNIST 完全一致。60000/10000 的训练测试数据划分，28x28 的灰度图片。你可以直接用它来测试你的机器学习和深度学习算法性能，且不需要改动任何的代码。</p>
 </li>
 <li><p>这个数据集的样子大致如下（每个类别占三行）：</p>
-<img src="/images/machine-learning-7/fashion-mnist.jpg" style="zoom: 67%;">
+<img src="/images/machine-learning-7/fashion-mnist.jpg" style="zoom: 67%;" />
 
 </li>
 </ul>
@@ -702,10 +700,10 @@ labels_list <span class="token operator">=</span> <span class="token punctuation
             accuracy_list<span class="token punctuation">.</span>append<span class="token punctuation">(</span>accuracy<span class="token punctuation">)</span>
 
         <span class="token keyword">if</span> <span class="token keyword">not</span> <span class="token punctuation">(</span>count <span class="token operator">%</span> <span class="token number">500</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
-            <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"Iteration: {}, Loss: {}, Accuracy: {}%"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>count<span class="token punctuation">,</span> loss<span class="token punctuation">.</span>data<span class="token punctuation">,</span> accuracy<span class="token punctuation">)</span><span class="token punctuation">)</span>
+            <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"Iteration: &#123;&#125;, Loss: &#123;&#125;, Accuracy: &#123;&#125;%"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>count<span class="token punctuation">,</span> loss<span class="token punctuation">.</span>data<span class="token punctuation">,</span> accuracy<span class="token punctuation">)</span><span class="token punctuation">)</span>
 
         <span class="token comment"># 一般可以默认验证集的损失函数值由下降转向上升（即最小值）处，模型的泛化能力最好。</span>
-        <span class="token keyword">if</span> epoch <span class="token operator">&gt;=</span> min_epochs <span class="token keyword">and</span> loss<span class="token punctuation">.</span>data <span class="token operator">&lt;=</span> min_loss<span class="token punctuation">:</span>
+        <span class="token keyword">if</span> epoch <span class="token operator">>=</span> min_epochs <span class="token keyword">and</span> loss<span class="token punctuation">.</span>data <span class="token operator">&lt;=</span> min_loss<span class="token punctuation">:</span>
             <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"update best model"</span><span class="token punctuation">)</span>
             min_loss <span class="token operator">=</span> loss<span class="token punctuation">.</span>data
             best_model <span class="token operator">=</span> copy<span class="token punctuation">.</span>deepcopy<span class="token punctuation">(</span>model<span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
@@ -779,7 +777,7 @@ plt<span class="token punctuation">.</span>show<span class="token punctuation">(
 
 
 <span class="token keyword">def</span> <span class="token function">get_label</span><span class="token punctuation">(</span>index<span class="token punctuation">)</span><span class="token punctuation">:</span>
-    output_mapping <span class="token operator">=</span> <span class="token punctuation">{</span>
+    output_mapping <span class="token operator">=</span> <span class="token punctuation">&#123;</span>
         <span class="token number">0</span><span class="token punctuation">:</span> <span class="token string">"T-shirt"</span><span class="token punctuation">,</span>
         <span class="token number">1</span><span class="token punctuation">:</span> <span class="token string">"Trouser"</span><span class="token punctuation">,</span>
         <span class="token number">2</span><span class="token punctuation">:</span> <span class="token string">"Pullover"</span><span class="token punctuation">,</span>
@@ -790,7 +788,7 @@ plt<span class="token punctuation">.</span>show<span class="token punctuation">(
         <span class="token number">7</span><span class="token punctuation">:</span> <span class="token string">"Sneaker"</span><span class="token punctuation">,</span>
         <span class="token number">8</span><span class="token punctuation">:</span> <span class="token string">"Bag"</span><span class="token punctuation">,</span>
         <span class="token number">9</span><span class="token punctuation">:</span> <span class="token string">"Ankle Boot"</span>
-    <span class="token punctuation">}</span>
+    <span class="token punctuation">&#125;</span>
     <span class="token keyword">return</span> output_mapping<span class="token punctuation">[</span>index<span class="token punctuation">]</span>
 
 
@@ -798,15 +796,15 @@ plt<span class="token punctuation">.</span>show<span class="token punctuation">(
     <span class="token comment"># UA 伪装：当前爬取信息伪装成浏览器</span>
     <span class="token comment"># 将 User-Agent 封装到一个字典中</span>
     <span class="token comment"># 【（网页右键 → 审查元素）或者 F12】 → 【Network】 → 【Ctrl+R】 → 左边选一项，右边在 【Response Hearders】 里查找</span>
-    header <span class="token operator">=</span> <span class="token punctuation">{</span>
+    header <span class="token operator">=</span> <span class="token punctuation">&#123;</span>
         <span class="token string">'User-Agent'</span><span class="token punctuation">:</span> <span class="token string">'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) '</span>
-                      <span class="token string">'Chrome/78.0.3904.108 Safari/537.36'</span><span class="token punctuation">}</span>
+                      <span class="token string">'Chrome/78.0.3904.108 Safari/537.36'</span><span class="token punctuation">&#125;</span>
     <span class="token comment"># 请求的 url</span>
     url <span class="token operator">=</span> <span class="token string">'https://image.baidu.com/search/acjson?'</span>
     n <span class="token operator">=</span> <span class="token number">0</span>
     <span class="token keyword">for</span> pn <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">30</span> <span class="token operator">*</span> page_num<span class="token punctuation">,</span> <span class="token number">30</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
         <span class="token comment"># 请求参数</span>
-        param <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">'tn'</span><span class="token punctuation">:</span> <span class="token string">'resultjson_com'</span><span class="token punctuation">,</span>
+        param <span class="token operator">=</span> <span class="token punctuation">&#123;</span><span class="token string">'tn'</span><span class="token punctuation">:</span> <span class="token string">'resultjson_com'</span><span class="token punctuation">,</span>
                  <span class="token comment"># 'logid': '7603311155072595725',</span>
                  <span class="token string">'ipn'</span><span class="token punctuation">:</span> <span class="token string">'rj'</span><span class="token punctuation">,</span>
                  <span class="token string">'ct'</span><span class="token punctuation">:</span> <span class="token number">201326592</span><span class="token punctuation">,</span>
@@ -842,7 +840,7 @@ plt<span class="token punctuation">.</span>show<span class="token punctuation">(
                  <span class="token string">'rn'</span><span class="token punctuation">:</span> <span class="token string">'30'</span><span class="token punctuation">,</span>  <span class="token comment"># 每页显示 30 条</span>
                  <span class="token string">'gsm'</span><span class="token punctuation">:</span> <span class="token string">'1e'</span><span class="token punctuation">,</span>
                  <span class="token string">'1618827096642'</span><span class="token punctuation">:</span> <span class="token string">''</span>
-                 <span class="token punctuation">}</span>
+                 <span class="token punctuation">&#125;</span>
         request <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>url<span class="token operator">=</span>url<span class="token punctuation">,</span> headers<span class="token operator">=</span>header<span class="token punctuation">,</span> params<span class="token operator">=</span>param<span class="token punctuation">)</span>
         <span class="token keyword">if</span> request<span class="token punctuation">.</span>status_code <span class="token operator">==</span> <span class="token number">200</span><span class="token punctuation">:</span>
             <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">'Request success.'</span><span class="token punctuation">)</span>
@@ -865,7 +863,7 @@ plt<span class="token punctuation">.</span>show<span class="token punctuation">(
 
         <span class="token keyword">for</span> image_url <span class="token keyword">in</span> image_url_list<span class="token punctuation">:</span>
             image_data <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>url<span class="token operator">=</span>image_url<span class="token punctuation">,</span> headers<span class="token operator">=</span>header<span class="token punctuation">)</span><span class="token punctuation">.</span>content
-            <span class="token keyword">with</span> <span class="token builtin">open</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span>path<span class="token punctuation">.</span>join<span class="token punctuation">(</span>save_dir<span class="token punctuation">,</span> <span class="token string-interpolation"><span class="token string">f'</span><span class="token interpolation"><span class="token punctuation">{</span>n<span class="token punctuation">:</span><span class="token format-spec">06d</span><span class="token punctuation">}</span></span><span class="token string">.jpg'</span></span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token string">'wb'</span><span class="token punctuation">)</span> <span class="token keyword">as</span> fp<span class="token punctuation">:</span>
+            <span class="token keyword">with</span> <span class="token builtin">open</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span>path<span class="token punctuation">.</span>join<span class="token punctuation">(</span>save_dir<span class="token punctuation">,</span> <span class="token string-interpolation"><span class="token string">f'</span><span class="token interpolation"><span class="token punctuation">&#123;</span>n<span class="token punctuation">:</span><span class="token format-spec">06d</span><span class="token punctuation">&#125;</span></span><span class="token string">.jpg'</span></span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token string">'wb'</span><span class="token punctuation">)</span> <span class="token keyword">as</span> fp<span class="token punctuation">:</span>
                 fp<span class="token punctuation">.</span>write<span class="token punctuation">(</span>image_data<span class="token punctuation">)</span>
             n <span class="token operator">=</span> n <span class="token operator">+</span> <span class="token number">1</span>
 
@@ -1025,8 +1023,8 @@ predictions <span class="token operator">=</span> <span class="token boolean">No
 
 accuracy <span class="token operator">=</span> correct <span class="token operator">*</span> <span class="token number">100</span> <span class="token operator">/</span> total
 
-<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"Accuracy: {}%"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>accuracy<span class="token punctuation">)</span><span class="token punctuation">)</span>
-<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"不支持类别个数: {}"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>out_liner<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"Accuracy: &#123;&#125;%"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>accuracy<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"不支持类别个数: &#123;&#125;"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>out_liner<span class="token punctuation">)</span><span class="token punctuation">)</span>
 
 <span class="token keyword">if</span> display<span class="token punctuation">:</span>
     display_result<span class="token punctuation">(</span>test_images<span class="token punctuation">.</span>view<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">28</span><span class="token punctuation">,</span> <span class="token number">28</span><span class="token punctuation">)</span><span class="token punctuation">.</span>cpu<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>detach<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>numpy<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> test_labels<span class="token punctuation">.</span>cpu<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>detach<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>numpy<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
@@ -1090,8 +1088,8 @@ predictions <span class="token operator">=</span> <span class="token boolean">No
     total <span class="token operator">+=</span> <span class="token builtin">len</span><span class="token punctuation">(</span>test_labels<span class="token punctuation">)</span>
 
 accuracy <span class="token operator">=</span> correct <span class="token operator">*</span> <span class="token number">100</span> <span class="token operator">/</span> total
-<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"Accuracy: {}%"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>accuracy<span class="token punctuation">)</span><span class="token punctuation">)</span>
-<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"不支持类别个数: {}"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>out_liner<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"Accuracy: &#123;&#125;%"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>accuracy<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"不支持类别个数: &#123;&#125;"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>out_liner<span class="token punctuation">)</span><span class="token punctuation">)</span>
 
 <span class="token keyword">if</span> display<span class="token punctuation">:</span>
     display_result<span class="token punctuation">(</span>test_images<span class="token punctuation">.</span>view<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">28</span><span class="token punctuation">,</span> <span class="token number">28</span><span class="token punctuation">)</span><span class="token punctuation">.</span>cpu<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>detach<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>numpy<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> test_labels<span class="token punctuation">.</span>cpu<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>detach<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span>numpy<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
@@ -1671,7 +1669,7 @@ accuracy <span class="token operator">=</span> correct <span class="token operat
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">467.9k</span>&nbsp;字
+                class="white-color">469.4k</span>&nbsp;字
             
             
             

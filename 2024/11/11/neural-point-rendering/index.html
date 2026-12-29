@@ -77,9 +77,7 @@
     <!-- Liquid Glass: procedural refraction maps + glass interactions -->
     <script defer src="/js/liquid-glass.js"></script>
 
-<meta name="generator" content="Hexo 5.4.2">
-<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
+<meta name="generator" content="Hexo 5.4.2"><link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
 </head>
 
 
@@ -444,12 +442,12 @@ $$<br><strong>Per-point processing</strong>：对于相邻点的neural feature v
 f_{i,x} = F(f_i,x-p_i)
 $$</p>
 <p><strong>View-dependent radiance regression</strong>：Point-NeRF使用逆距离加权来得到位置$x$处的neural feature vector。</p>
-<img src="/images/neural-point-rendering/image-20241107210554355.png" style="zoom: 50%;">
+<img src="/images/neural-point-rendering/image-20241107210554355.png" style="zoom: 50%;" />
 
 <p>之后通过一个MLP网络$R$根据特征$f_x$和观察方向$d$回归得到位置$x$的radiance $r$。<br>$$
 r = R(f_x,d)
 $$<br><strong>Density regression</strong>：和上面的过程类似，不过是先计算每个相邻点的体密度，再通过逆距离加权来得到最终的体密度。</p>
-<img src="/images/neural-point-rendering/image-20241107211223065.png" style="zoom:67%;">
+<img src="/images/neural-point-rendering/image-20241107211223065.png" style="zoom:67%;" />
 
 <h4 id="Point-NeRF-Reconstruction"><a href="#Point-NeRF-Reconstruction" class="headerlink" title="Point-NeRF Reconstruction"></a>Point-NeRF Reconstruction</h4><p><img src="/images/neural-point-rendering/image-20241107211447810.png"></p>
 <h5 id="初始化：Generating-initial-point-based-radiance-fields"><a href="#初始化：Generating-initial-point-based-radiance-fields" class="headerlink" title="初始化：Generating initial point-based radiance fields"></a>初始化：Generating initial point-based radiance fields</h5><p>论文提到完全从头开始训练随机初始化的neural feature和MLP可能会非常慢，因此他们设计了这个初始化的模块。这里放一个哔哩哔哩UP主<a target="_blank" rel="noopener" href="https://space.bilibili.com/355024665">意の茗</a>的总结：</p>
@@ -461,13 +459,13 @@ $$<br><strong>Density regression</strong>：和上面的过程类似，不过是
 <p><strong>Point pruning</strong></p>
 <p>每个neural point都保存了自己的置信度$\gamma$，这个置信度表示该点是否靠近场景的表面。Point-NeRF利用这些置信度来修剪异常点，置信度低说明该点附近的区域可能是空的。因此Point-NeRF每10k次迭代就修剪掉那些$\gamma &lt; 0.1$的点。</p>
 <p>针对每个点的置信度，论文设计了一个sparsity loss，这个损失函数会强迫每个点的置信度接近0或1。</p>
-<img src="/images/neural-point-rendering/image-20241107221339051.png" style="zoom: 33%;">
+<img src="/images/neural-point-rendering/image-20241107221339051.png" style="zoom: 33%;" />
 
 <p>论文作者认为这种剪枝技术可以去除异常点，减少相应的伪影。</p>
 <p><strong>Point growing</strong></p>
 <p>Point growing的目的是在不存在点的空白区域恢复信息，核心思路是逐步增长在点云边界附近的点。</p>
 <p>具体的思路是，把每次沿着射线采样的点作为新的候选点，计算这条射线不透明度最高的位置$x_{jg}$，以及该位置到最近neural point的距离。</p>
-<img src="/images/neural-point-rendering/image-20241107222828251.png" style="zoom:50%;">
+<img src="/images/neural-point-rendering/image-20241107222828251.png" style="zoom:50%;" />
 
 <p>如果不透明度$\alpha_j$和最近neural point的距离都大于设定的阈值，就说明位置$x_{jg}$位于场景的表面附近，但是这个位置附近又缺少neural point，Point-NeRF就会在位置$x_{jg}$新增一个neural point。</p>
 <p>通过重复这种生长策略，Point-NeRF可以逐渐扩展并覆盖初始点云中缺失的区域，比如下图这种比较极端的情况，也可以通过该策略逐步增长新的neural point，从而覆盖整个物体表面。</p>
@@ -481,7 +479,7 @@ $$<br><strong>Density regression</strong>：和上面的过程类似，不过是
 <blockquote>
 <p>也许因为本质上还是走的体渲染流程，初始化的点全部在表面上，采样不了几个点，所以论文P&amp;G其实主要是在物体内部疯狂生成新的点？或者在表面附近生成很多个点？</p>
 </blockquote>
-<img src="/images/neural-point-rendering/image-20241107224306676.png" style="zoom: 67%;">
+<img src="/images/neural-point-rendering/image-20241107224306676.png" style="zoom: 67%;" />
 
 <h4 id="局限性-1"><a href="#局限性-1" class="headerlink" title="局限性"></a>局限性</h4><ul>
 <li><p>查询MLP的次数和原版NeRF差不多，渲染速度上没有提升</p>
@@ -525,14 +523,14 @@ $$<br><strong>Density regression</strong>：和上面的过程类似，不过是
 </blockquote>
 <p><strong>初始化</strong>：使用3D体素网格初始化概率场，稀疏八叉树的初始叶节点概率设置为1。也可以将点云作为先验来计算初始叶节点的概率。</p>
 <p><strong>概率更新</strong>：叶节点的概率表示相对于其他的叶节点，场景几何占据它体积的多少。论文对此设计了一种更新策略，通过如下的公式更新所有叶节点的概率。</p>
-<img src="/images/neural-point-rendering/image-20241111150018808.png" style="zoom: 50%;">
+<img src="/images/neural-point-rendering/image-20241111150018808.png" style="zoom: 50%;" />
 
 <p>其中$\{b_0,...,b_n\}$是使用第$i$个叶节点生成的所有点的$\alpha \text{-blending}$权重的集合，而$\lambda_u$是超参数，论文设置为0.9968。</p>
 <p><strong>叶节点细分</strong>：上面的概率更新公式，会使得只有一部分被场景占据的叶子节点获得比较高的概率。论文的策略是对概率大于设定阈值的所有叶节点进行细分，并且叶子节点总数不能超过$256^3$。</p>
 <p><strong>剪枝</strong>：通过上面的概率更新公式，没有覆盖到场景的叶子节点概率会指数衰减到0，删除小于指定阈值的叶子节点即可实现剪枝。</p>
 <h4 id="Point-Sampling-Strategies"><a href="#Point-Sampling-Strategies" class="headerlink" title="Point Sampling Strategies"></a>Point Sampling Strategies</h4><p>该部分的核心思路是对Sparse Point Probability Octree进行采样，论文设计了两种采样策略：基于特定视角的采样方案（Viewpoint-Specific Sampling）和独立于视角的采样方案（Viewpoint-Independent Sampling）。对于训练，可以生成特定视角下的点云；而全局的、独立于视角的点云可以增加时间稳定性和渲染的性能，不需要对隐式的点云进行逐帧采样。</p>
 <p><strong>Viewpoint-Specific Sampling</strong>：针对特定视角的加权方案主要考虑以下三点：1）不能在相机视锥体外采样；2）远离相机的区域少采样；3）具有较高细分级别的叶子，即代表较小体积的叶子，需要少采样。对应的公式如下：</p>
-<img src="/images/neural-point-rendering/image-20241111152706562.png" style="zoom: 50%;">
+<img src="/images/neural-point-rendering/image-20241111152706562.png" style="zoom: 50%;" />
 
 <p>其中$\mathbb{1}_{visible}$是一个指示函数，可见叶子节点返回1，不可见叶子节点返回0。$\lambda_l$表示应该采样多少较小的体素，论文设置为0.5，$d_i$表示叶子中心到图像平面之间的距离。</p>
 <p><strong>Viewpoint-Independent Sampling</strong>：作者观察到在推理的过程中，点云采样占用了一半以上的时间，因此作者希望为所有的视角预先提取一个全局点云。这里仍然是使用上面Viewpoint-Specific Sampling的公式，不过忽略了$\mathbb{1}_{visible}$和$d_i$。</p>
@@ -549,7 +547,7 @@ $$<br>这种方法可以让每个点能根据它们投影的位置被正确加�
 <p>这种双线性喷溅方法有三个优点：(1)可以获得更鲁棒的梯度，(2)提高渲染的时间稳定性，(3)栅格化后的图像包含的孔洞更少，这使得填充孔洞的CNN工作更容易。</p>
 <h4 id="Post-Processing-amp-Optimization-Loss"><a href="#Post-Processing-amp-Optimization-Loss" class="headerlink" title="Post-Processing &amp; Optimization Loss"></a>Post-Processing &amp; Optimization Loss</h4><p>这篇工作使用U-Net架构的网络进行解码，得到最终渲染的图像。</p>
 <p>受到Plenoptic-points和3DGS的启发，这篇工作结合了逐像素损失和两个图像控件的损失函数：</p>
-<img src="/images/neural-point-rendering/image-20241111165553227.png" style="zoom:50%;">
+<img src="/images/neural-point-rendering/image-20241111165553227.png" style="zoom:50%;" />
 
 <h4 id="实验部分-2"><a href="#实验部分-2" class="headerlink" title="实验部分"></a>实验部分</h4><blockquote>
 <p>只写几个个人感兴趣的实验，其他部分看原论文吧~</p>
@@ -1146,7 +1144,7 @@ $$<br>这种方法可以让每个点能根据它们投影的位置被正确加�
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">467.9k</span>&nbsp;字
+                class="white-color">469.4k</span>&nbsp;字
             
             
             

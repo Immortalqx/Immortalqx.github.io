@@ -79,9 +79,7 @@
     <!-- Liquid Glass: procedural refraction maps + glass interactions -->
     <script defer src="/js/liquid-glass.js"></script>
 
-<meta name="generator" content="Hexo 5.4.2">
-<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
+<meta name="generator" content="Hexo 5.4.2"><link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
 </head>
 
 
@@ -435,14 +433,14 @@
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    5.8k
+                    6k
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    26 分
+                    27 分
                 </div>
                 
 
@@ -492,7 +490,7 @@
 <p>CNN做数独的时候是一次性得到完整的解决方案，但我们做数独的时候，实际上是一步一步进行的：我们每次填入一个数字，然后观察这个数字带来的影响。所以数独的解决可以认为是一系列互相依赖的关系推理任务。</p>
 <p>因此对于数独问题，循环网络的效果可能比卷积网络要好。按照上面的分析，循环关系网络（RRN）会比较适合数独问题。</p>
 <h3 id="解决思路"><a href="#解决思路" class="headerlink" title="解决思路"></a>解决思路</h3><p>根据上面的分析，我打算自己实现CNN网络解决数独问题，同时参考网上的资料尝试一下其他的方法，再把这些方法进行对比。</p>
-<p>由于没有找到RRN处理数独问题的相关资料，所以我打算尝试一下用RNN解决数独问题，这个部分主要是参照<a target="_blank" rel="noopener" href="https://www.toutiao.com/i6640028992575373828/?tt_from=mobile_qq&amp;utm_campaign=client_share&amp;timestamp=1552006941&amp;app=news_article&amp;utm_source=mobile_qq&amp;iid=65267103732&amp;utm_medium=toutiao_ios&amp;group_id=6640028992575373828&amp;wid=1638801556273">PyTorch中的数独RNN</a>。</p>
+<p>由于没有找到RRN处理数独问题的相关资料，所以我打算尝试一下用RNN解决数独问题，这个部分主要是参照<a target="_blank" rel="noopener" href="https://www.toutiao.com/i6640028992575373828/?tt_from=mobile_qq&utm_campaign=client_share&timestamp=1552006941&app=news_article&utm_source=mobile_qq&iid=65267103732&utm_medium=toutiao_ios&group_id=6640028992575373828&wid=1638801556273">PyTorch中的数独RNN</a>。</p>
 <h2 id="数据处理"><a href="#数据处理" class="headerlink" title="数据处理"></a>数据处理</h2><p>下面是数据处理的相关代码。</p>
 <p>这里我利用pandas来读取和处理数据，利用torch.utils.data来打包数据，这样处理后面就可以用DataLoader来加载数据，比较方便。</p>
 <p>由于这里我需要同时满足CNN与RNN网络输入输出的要求（其实可以改成同样的，但是RNN部分只是看的差不多懂了，还不太会改，改了就出问题），所以我设置了一个one_hot参数，如果是RNN就使用one hot编码，如果是CNN就直接编码成一个9*9的矩阵。</p>
@@ -516,7 +514,7 @@
     <span class="token keyword">def</span> <span class="token function">one_hot_encode</span><span class="token punctuation">(</span>s<span class="token punctuation">)</span><span class="token punctuation">:</span>
         zeros <span class="token operator">=</span> torch<span class="token punctuation">.</span>zeros<span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">81</span><span class="token punctuation">,</span> <span class="token number">9</span><span class="token punctuation">)</span><span class="token punctuation">,</span> dtype<span class="token operator">=</span>torch<span class="token punctuation">.</span><span class="token builtin">float</span><span class="token punctuation">)</span>
         <span class="token keyword">for</span> a <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token number">81</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
-            zeros<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">,</span> a<span class="token punctuation">,</span> <span class="token builtin">int</span><span class="token punctuation">(</span>s<span class="token punctuation">[</span>a<span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token number">1</span> <span class="token keyword">if</span> <span class="token builtin">int</span><span class="token punctuation">(</span>s<span class="token punctuation">[</span>a<span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token operator">&gt;</span> <span class="token number">0</span> <span class="token keyword">else</span> <span class="token number">0</span>
+            zeros<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">,</span> a<span class="token punctuation">,</span> <span class="token builtin">int</span><span class="token punctuation">(</span>s<span class="token punctuation">[</span>a<span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token number">1</span> <span class="token keyword">if</span> <span class="token builtin">int</span><span class="token punctuation">(</span>s<span class="token punctuation">[</span>a<span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token operator">></span> <span class="token number">0</span> <span class="token keyword">else</span> <span class="token number">0</span>
         <span class="token keyword">return</span> zeros
 
     <span class="token comment"># 给每一个数独题信息进行编码</span>
@@ -736,7 +734,7 @@ accuracy_list <span class="token operator">=</span> <span class="token punctuati
 
         count <span class="token operator">+=</span> <span class="token number">1</span>
 
-        <span class="token comment"># print('Epoch: {}, Batch: {}, Avg. Loss: {}'.format(epoch, count, loss_function.item()))</span>
+        <span class="token comment"># print('Epoch: &#123;&#125;, Batch: &#123;&#125;, Avg. Loss: &#123;&#125;'.format(epoch, count, loss_function.item()))</span>
 
         <span class="token comment"># Testing the model</span>
         <span class="token keyword">if</span> <span class="token keyword">not</span> <span class="token punctuation">(</span>count <span class="token operator">%</span> <span class="token number">50</span><span class="token punctuation">)</span><span class="token punctuation">:</span>  <span class="token comment"># It's same as "if count % 50 == 0"</span>
@@ -762,7 +760,7 @@ accuracy_list <span class="token operator">=</span> <span class="token punctuati
             accuracy_list<span class="token punctuation">.</span>append<span class="token punctuation">(</span>accuracy<span class="token punctuation">)</span>
 
         <span class="token keyword">if</span> <span class="token keyword">not</span> <span class="token punctuation">(</span>count <span class="token operator">%</span> <span class="token number">100</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
-            <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"Iteration: {}, Loss: {}, Accuracy: {}%"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>count<span class="token punctuation">,</span> loss<span class="token punctuation">.</span>data<span class="token punctuation">,</span> accuracy<span class="token punctuation">)</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+            <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"Iteration: &#123;&#125;, Loss: &#123;&#125;, Accuracy: &#123;&#125;%"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>count<span class="token punctuation">,</span> loss<span class="token punctuation">.</span>data<span class="token punctuation">,</span> accuracy<span class="token punctuation">)</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
 <p>运行输出：</p>
 <pre class="line-numbers language-none"><code class="language-none">Iteration: 100, Loss: 2.154716968536377, Accuracy: 17.909875869750977%
@@ -787,7 +785,7 @@ Iteration: 17500, Loss: 1.4205855131149292, Accuracy: 71.94963073730469%<span ar
 <p><strong>这里主要是因为自己对交叉熵损失函数的具体实现过程不太了解，同时对pytorch处理tensor的一些常用手法不太熟练。</strong></p>
 <p>一开始我是用one hot编码在这里训练和测试，但是交叉熵损失函数并不支持one hot编码，并且它还会报错，报错内容大概是“multi target”相关的，这导致我一开始没有精准的定位问题所在，然后我尝试了其他的损失函数，有的可以用但可能因为我<strong>当时的数据格式处理本身有问题</strong>，最后的结果不收敛。所以后面我专门去学习了pytorch中的损失函数，并且也知道了<strong>交叉熵损失函数是不支持one hot编码的。</strong></p>
 <p>之后我就修改了处理数据的代码，让CNN得到9*9的数据，而RNN继续使用one hot编码。但是因为我的网络计算出来的是batch*81*9的，并且标签也是batch*81的，这样在CrossEntropyLoss函数里面还是会报错，报错内容大概是“期望 batch*9 但是得到了 batch*81”。（batch是数据批数）</p>
-<p>这里的报错其实也很奇怪，上网查了比较久也没解决这个问题。后面我好好想了一下，*<em><font color="red">这个数独问题可以理解为一个特殊的分类问题，我们对每一个格子进行分类，判断它是什么数字类型。</font>**这样的话，就很自然的想到要把预测结果和标签都展开，预测结果展开为[(batch\</em>81), 9]的二维矩阵，而标签就展开为[batch*81]的向量。</p>
+<p>这里的报错其实也很奇怪，上网查了比较久也没解决这个问题。后面我好好想了一下，*<em><font color=red>这个数独问题可以理解为一个特殊的分类问题，我们对每一个格子进行分类，判断它是什么数字类型。</font>**这样的话，就很自然的想到要把预测结果和标签都展开，预测结果展开为[(batch\</em>81), 9]的二维矩阵，而标签就展开为[batch*81]的向量。</p>
 <p>通过这样的处理方式，我终于能够开始训练这个CNN网络了。（上面找问题找了四五天，不过解决其实就花了一个下午，感觉定位问题的位置很关键！）</p>
 <h4 id="一个样例"><a href="#一个样例" class="headerlink" title="一个样例"></a>一个样例</h4><p>这里是一个样例代码，我在这个过程中犯的错误用比较简单的形式给再现了出来。</p>
 <p>首先定义好各种变量。</p>
@@ -828,14 +826,14 @@ true_y_2 <span class="token operator">=</span> torch<span class="token punctuati
 
 RuntimeError                              Traceback <span class="token punctuation">(</span>most recent call last<span class="token punctuation">)</span>
 
-<span class="token operator">&lt;</span>ipython-input-32-64c355d4eafe<span class="token operator">&gt;</span> <span class="token keyword">in</span> <span class="token operator">&lt;</span>module<span class="token operator">&gt;</span>
-----<span class="token operator">&gt;</span> <span class="token number">1</span> loss <span class="token operator">=</span> F.cross_entropy<span class="token punctuation">(</span>pred_y, true_y_one_hot<span class="token punctuation">)</span>
+<span class="token operator">&lt;</span>ipython-input-32-64c355d4eafe<span class="token operator">></span> <span class="token keyword">in</span> <span class="token operator">&lt;</span>module<span class="token operator">></span>
+----<span class="token operator">></span> <span class="token number">1</span> loss <span class="token operator">=</span> F.cross_entropy<span class="token punctuation">(</span>pred_y, true_y_one_hot<span class="token punctuation">)</span>
       <span class="token number">2</span> print<span class="token punctuation">(</span>loss<span class="token punctuation">)</span>
 
 ~/.local/lib/python3.6/site-packages/torch/nn/functional.py <span class="token keyword">in</span> cross_entropy<span class="token punctuation">(</span>input, target, weight, size_average, ignore_index, reduce, reduction<span class="token punctuation">)</span>
    <span class="token number">2822</span>     <span class="token keyword">if</span> size_average is not None or reduce is not None:
    <span class="token number">2823</span>         reduction <span class="token operator">=</span> _Reduction.legacy_get_string<span class="token punctuation">(</span>size_average, reduce<span class="token punctuation">)</span>
--<span class="token operator">&gt;</span> <span class="token number">2824</span>     <span class="token builtin class-name">return</span> torch._C._nn.cross_entropy_loss<span class="token punctuation">(</span>input, target, weight, _Reduction.get_enum<span class="token punctuation">(</span>reduction<span class="token punctuation">)</span>, ignore_index<span class="token punctuation">)</span>
+-<span class="token operator">></span> <span class="token number">2824</span>     <span class="token builtin class-name">return</span> torch._C._nn.cross_entropy_loss<span class="token punctuation">(</span>input, target, weight, _Reduction.get_enum<span class="token punctuation">(</span>reduction<span class="token punctuation">)</span>, ignore_index<span class="token punctuation">)</span>
    <span class="token number">2825</span> 
    <span class="token number">2826</span> 
    
@@ -850,14 +848,14 @@ RuntimeError: 1D target tensor expected, multi-target not supported<span aria-hi
 
 IndexError                                Traceback <span class="token punctuation">(</span>most recent call last<span class="token punctuation">)</span>
 
-<span class="token operator">&lt;</span>ipython-input-33-a6c07789433b<span class="token operator">&gt;</span> <span class="token keyword">in</span> <span class="token operator">&lt;</span>module<span class="token operator">&gt;</span>
-----<span class="token operator">&gt;</span> <span class="token number">1</span> loss <span class="token operator">=</span> F.cross_entropy<span class="token punctuation">(</span>pred_y, true_y_2<span class="token punctuation">)</span>
+<span class="token operator">&lt;</span>ipython-input-33-a6c07789433b<span class="token operator">></span> <span class="token keyword">in</span> <span class="token operator">&lt;</span>module<span class="token operator">></span>
+----<span class="token operator">></span> <span class="token number">1</span> loss <span class="token operator">=</span> F.cross_entropy<span class="token punctuation">(</span>pred_y, true_y_2<span class="token punctuation">)</span>
       <span class="token number">2</span> print<span class="token punctuation">(</span>loss<span class="token punctuation">)</span>
 
 ~/.local/lib/python3.6/site-packages/torch/nn/functional.py <span class="token keyword">in</span> cross_entropy<span class="token punctuation">(</span>input, target, weight, size_average, ignore_index, reduce, reduction<span class="token punctuation">)</span>
    <span class="token number">2822</span>     <span class="token keyword">if</span> size_average is not None or reduce is not None:
    <span class="token number">2823</span>         reduction <span class="token operator">=</span> _Reduction.legacy_get_string<span class="token punctuation">(</span>size_average, reduce<span class="token punctuation">)</span>
--<span class="token operator">&gt;</span> <span class="token number">2824</span>     <span class="token builtin class-name">return</span> torch._C._nn.cross_entropy_loss<span class="token punctuation">(</span>input, target, weight, _Reduction.get_enum<span class="token punctuation">(</span>reduction<span class="token punctuation">)</span>, ignore_index<span class="token punctuation">)</span>
+-<span class="token operator">></span> <span class="token number">2824</span>     <span class="token builtin class-name">return</span> torch._C._nn.cross_entropy_loss<span class="token punctuation">(</span>input, target, weight, _Reduction.get_enum<span class="token punctuation">(</span>reduction<span class="token punctuation">)</span>, ignore_index<span class="token punctuation">)</span>
    <span class="token number">2825</span> 
    <span class="token number">2826</span> 
 
@@ -886,7 +884,7 @@ IndexError: Target <span class="token number">3</span> is out of bounds.<span ar
 
 accuracy <span class="token operator">=</span> correct <span class="token operator">*</span> <span class="token number">100</span> <span class="token operator">/</span> total
 
-<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"Test Accuracy: {}%"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>accuracy<span class="token punctuation">)</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"Test Accuracy: &#123;&#125;%"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>accuracy<span class="token punctuation">)</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
 <p>运行输出：</p>
 <pre class="line-numbers language-none"><code class="language-none">Test Accuracy: 71.94963073730469%<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
@@ -910,7 +908,7 @@ plt<span class="token punctuation">.</span>show<span class="token punctuation">(
 <p>运行输出：</p>
 <p><img src="/images/machine-learning-8/output_28_0.png"></p>
 <p><img src="/images/machine-learning-8/output_28_1.png"></p>
-<h2 id="尝试使用RNN模型"><a href="#尝试使用RNN模型" class="headerlink" title="尝试使用RNN模型"></a>尝试使用RNN模型</h2><p>在一开始做这个项目的时候，我查了很多关于CNN解决数独问题的资料，期间偶然了解到数独用循环网络做的效果会比较好，同时又找到一篇<a target="_blank" rel="noopener" href="https://www.toutiao.com/i6640028992575373828/?tt_from=mobile_qq&amp;utm_campaign=client_share&amp;timestamp=1552006941&amp;app=news_article&amp;utm_source=mobile_qq&amp;iid=65267103732&amp;utm_medium=toutiao_ios&amp;group_id=6640028992575373828&amp;wid=1638801556273">PyTorch中的数独RNN</a>的文章，所以我打算尝试一下RNN模型做数独问题。</p>
+<h2 id="尝试使用RNN模型"><a href="#尝试使用RNN模型" class="headerlink" title="尝试使用RNN模型"></a>尝试使用RNN模型</h2><p>在一开始做这个项目的时候，我查了很多关于CNN解决数独问题的资料，期间偶然了解到数独用循环网络做的效果会比较好，同时又找到一篇<a target="_blank" rel="noopener" href="https://www.toutiao.com/i6640028992575373828/?tt_from=mobile_qq&utm_campaign=client_share&timestamp=1552006941&app=news_article&utm_source=mobile_qq&iid=65267103732&utm_medium=toutiao_ios&group_id=6640028992575373828&wid=1638801556273">PyTorch中的数独RNN</a>的文章，所以我打算尝试一下RNN模型做数独问题。</p>
 <p>在这个环节中，RNN模型是从这篇文章里面搬运过来的，而训练过程有参考这篇文章，但为了和CNN进行对比也做了不少修改。</p>
 <h3 id="搭建RNN模型"><a href="#搭建RNN模型" class="headerlink" title="搭建RNN模型"></a>搭建RNN模型</h3><p>下面是搭建的RNN模型。</p>
 <pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> torch
@@ -1060,7 +1058,7 @@ accuracy <span class="token operator">=</span> <span class="token number">0</spa
             <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"error in cells: "</span><span class="token punctuation">,</span> total <span class="token operator">-</span> correct<span class="token punctuation">)</span>
 
         <span class="token keyword">if</span> <span class="token keyword">not</span> <span class="token punctuation">(</span>count <span class="token operator">%</span> <span class="token number">5</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
-            <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"Iteration: {}, Loss: {}, Accuracy: {}"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>count<span class="token punctuation">,</span> loss<span class="token punctuation">.</span>item<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> accuracy<span class="token punctuation">)</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+            <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"Iteration: &#123;&#125;, Loss: &#123;&#125;, Accuracy: &#123;&#125;"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>count<span class="token punctuation">,</span> loss<span class="token punctuation">.</span>item<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> accuracy<span class="token punctuation">)</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
 <p>运行输出：</p>
 <pre class="line-numbers language-none"><code class="language-none">ACC:  0.6399711934156379
@@ -1152,18 +1150,18 @@ end <span class="token operator">=</span> time<span class="token punctuation">.<
     
 accuracy <span class="token operator">=</span> correct <span class="token operator">*</span> <span class="token number">100</span> <span class="token operator">/</span> total
 
-<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"SudokuCNN accuracy: {}%"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>accuracy<span class="token punctuation">)</span><span class="token punctuation">)</span>
-<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"SudokuCNN cells in error: {}"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>total <span class="token operator">-</span> correct<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"SudokuCNN accuracy: &#123;&#125;%"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>accuracy<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"SudokuCNN cells in error: &#123;&#125;"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>total <span class="token operator">-</span> correct<span class="token punctuation">)</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"SudokuCNN time = %s"</span> <span class="token operator">%</span> <span class="token builtin">str</span><span class="token punctuation">(</span>end <span class="token operator">-</span> start<span class="token punctuation">)</span><span class="token punctuation">)</span>
 
 <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"===================================================="</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
 <p>运行输出：</p>
-<pre class="line-numbers language-none"><code class="language-none">===================对CNN模型进行测试===================
+<pre class="line-numbers language-none"><code class="language-none">&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;对CNN模型进行测试&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
 SudokuCNN accuracy: 75.1141128540039%
 SudokuCNN cells in error: 141103
-SudokuCNN time = 8.729239000000003
-====================================================<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+SudokuCNN time &#x3D; 8.729239000000003
+&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
 <h3 id="对RNN模型进行测试"><a href="#对RNN模型进行测试" class="headerlink" title="对RNN模型进行测试"></a>对RNN模型进行测试</h3><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"===================对RNN模型进行测试==================="</span><span class="token punctuation">)</span>
 
@@ -1208,18 +1206,18 @@ end <span class="token operator">=</span> time<span class="token punctuation">.<
 
 accuracy <span class="token operator">=</span> correct <span class="token operator">*</span> <span class="token number">100</span> <span class="token operator">/</span> total
 
-<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"SudokuRNN accuracy: {}%"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>accuracy<span class="token punctuation">)</span><span class="token punctuation">)</span>
-<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"SudokuRNN cells in error: {}"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>total <span class="token operator">-</span> correct<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"SudokuRNN accuracy: &#123;&#125;%"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>accuracy<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"SudokuRNN cells in error: &#123;&#125;"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span>total <span class="token operator">-</span> correct<span class="token punctuation">)</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"SudokuRNN time = %s"</span> <span class="token operator">%</span> <span class="token builtin">str</span><span class="token punctuation">(</span>end <span class="token operator">-</span> start<span class="token punctuation">)</span><span class="token punctuation">)</span>
 
 <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"===================================================="</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
 <p>运行输出：</p>
-<pre class="line-numbers language-none"><code class="language-none">===================对RNN模型进行测试===================
+<pre class="line-numbers language-none"><code class="language-none">&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;对RNN模型进行测试&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
 SudokuRNN accuracy: 99.96490299823633%
 SudokuRNN cells in error: 199
-SudokuRNN time = 337.7354459999997
-====================================================<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+SudokuRNN time &#x3D; 337.7354459999997
+&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
 <h3 id="比较分析"><a href="#比较分析" class="headerlink" title="比较分析"></a>比较分析</h3><p>从上面的结果我们发现:</p>
 <ul>
@@ -1795,7 +1793,7 @@ SudokuRNN time = 337.7354459999997
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">467.9k</span>&nbsp;字
+                class="white-color">469.4k</span>&nbsp;字
             
             
             

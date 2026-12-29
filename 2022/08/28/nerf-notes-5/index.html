@@ -76,9 +76,7 @@
     <!-- Liquid Glass: procedural refraction maps + glass interactions -->
     <script defer src="/js/liquid-glass.js"></script>
 
-<meta name="generator" content="Hexo 5.4.2">
-<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
+<meta name="generator" content="Hexo 5.4.2"><link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
 </head>
 
 
@@ -442,7 +440,7 @@
         <div class="card-content article-card-content">
             <div id="articleContent">
                 <h1 id="NeRF学习笔记（五）：神经隐式SLAM方法"><a href="#NeRF学习笔记（五）：神经隐式SLAM方法" class="headerlink" title="NeRF学习笔记（五）：神经隐式SLAM方法"></a>NeRF学习笔记（五）：神经隐式SLAM方法</h1><h2 id="iMAP-Implicit-Mapping-and-Positioning-in-Real-Time"><a href="#iMAP-Implicit-Mapping-and-Positioning-in-Real-Time" class="headerlink" title="iMAP: Implicit Mapping and Positioning in Real-Time"></a>iMAP: Implicit Mapping and Positioning in Real-Time</h2><h3 id="Motivation"><a href="#Motivation" class="headerlink" title="Motivation"></a>Motivation</h3><p>A multilayer perceptron (MLP) can serve as the only scene representation in a real-time SLAM system for a handheld RGB-D camera.</p>
-<h3 id="Novelty"><a href="#Novelty" class="headerlink" title="Novelty"></a>Novelty</h3><img src="/images/nerf-notes-5/image-20220828142210542.png" style="zoom: 80%;">
+<h3 id="Novelty"><a href="#Novelty" class="headerlink" title="Novelty"></a>Novelty</h3><img src="/images/nerf-notes-5/image-20220828142210542.png" style="zoom: 80%;" />
 
 <h3 id="Methods"><a href="#Methods" class="headerlink" title="Methods"></a>Methods</h3><h4 id="System-Overview"><a href="#System-Overview" class="headerlink" title="System Overview"></a>System Overview</h4><p><img src="/images/nerf-notes-5/image-20220828143520145.png"></p>
 <h4 id="Implicit-Scene-Neural-Network"><a href="#Implicit-Scene-Neural-Network" class="headerlink" title="Implicit Scene Neural Network"></a>Implicit Scene Neural Network</h4><p><img src="/images/nerf-notes-5/image-20220828143947957.png"></p>
@@ -472,13 +470,13 @@
 <h3 id="Experiments"><a href="#Experiments" class="headerlink" title="Experiments"></a>Experiments</h3><h4 id="Scene-Reconstruction-Evaluation"><a href="#Scene-Reconstruction-Evaluation" class="headerlink" title="Scene Reconstruction Evaluation"></a>Scene Reconstruction Evaluation</h4><p><img src="/images/nerf-notes-5/image-20220828151136832.png"></p>
 <p><img src="/images/nerf-notes-5/image-20220828152057866.png"></p>
 <p><img src="/images/nerf-notes-5/image-20220828152155886.png"></p>
-<img src="/images/nerf-notes-5/image-20220828152114392.png" style="zoom:80%;">
+<img src="/images/nerf-notes-5/image-20220828152114392.png" style="zoom:80%;" />
 
 <p>这里做实验的时候，需要注意TSDF Fusion只是一个mapping的方法，必须给他一个相机位置，而如果给ground truth肯定不公平，所以给了iMAP的相机位置。</p>
 <p>上面的表格中，加粗的数据是最好的，可以发现TSDF Fusion的误差（Acc.）最低，而iMAP的Completion和Completion Rational都是最高的。</p>
 <p>分析：</p>
 <p>对于TSDF Fusion，它确信的地方才会建图，不确定的地方不会建图，所以Accuracy会高一些（Accuracy指的是重建的结果到ground truth的距离），也是因为这个，他的completion会低一些。</p>
-<h4 id="TUM-Evaluation"><a href="#TUM-Evaluation" class="headerlink" title="TUM Evaluation"></a>TUM Evaluation</h4><img src="/images/nerf-notes-5/image-20220828152303765.png" style="zoom:80%;">
+<h4 id="TUM-Evaluation"><a href="#TUM-Evaluation" class="headerlink" title="TUM Evaluation"></a>TUM Evaluation</h4><img src="/images/nerf-notes-5/image-20220828152303765.png" style="zoom:80%;" />
 
 <p>这里把iMAP和另外三种传统方法作了比较，表中的数据是误差。可以看到iMAP的误差比较大，但是还是说明iMAP能够在TUM这样比较复杂的数据集上面跑通。</p>
 <p><img src="/images/nerf-notes-5/image-20220828152436760.png"></p>
@@ -525,14 +523,14 @@
 <p>Color Leve这里，颜色是需要比较高分辨率的Feature Grid，因为高频信息比较多，然后只从Hierarchical Feature Grid里面取到feature，然后跟点坐标一起过MLP，拿到color prediction；</p>
 <p>最终通过类似NeRF的渲染器得到depth和color图。</p>
 <p>需要注意的是，这里的几何MLP（Coarse Mid Fine Level）都是fixtures的，这样就可以进行局部的更新，因为这样voxel feature是和位置有关的，不会像iMAP一样改变MLP的一个参数就影响整个梯度。</p>
-<h3 id="Depth-and-Color-Rendering"><a href="#Depth-and-Color-Rendering" class="headerlink" title="Depth and Color Rendering"></a>Depth and Color Rendering</h3><img src="/images/nerf-notes-5/image-20220828235737837.png" style="zoom:80%;">
+<h3 id="Depth-and-Color-Rendering"><a href="#Depth-and-Color-Rendering" class="headerlink" title="Depth and Color Rendering"></a>Depth and Color Rendering</h3><img src="/images/nerf-notes-5/image-20220828235737837.png" style="zoom:80%;" />
 
 <p>需要注意的地方：</p>
 <ul>
 <li>NICE-SLAM没有第二轮采样（NeRF和iMAP都有第二轮采样，第二轮采样根据第一轮采样的结果进行分配），因为本身有depth图，可以在depth图对应的表面附近多采样一些，根据经验将采样间隔定义为5%的depth值（depth值指的是当前光线的深度值）。所以这里的Importance就直接在表面附近采样。</li>
 <li>NICE-SLAM使用了Occupancy作为几何的表达而不是volume density，因为volume density过了marching cube之后结果都不是很好（主讲人这里说有一些工作中有对比图）</li>
 </ul>
-<h3 id="Mapping"><a href="#Mapping" class="headerlink" title="Mapping"></a>Mapping</h3><img src="/images/nerf-notes-5/image-20220828235802444.png" style="zoom:80%;">
+<h3 id="Mapping"><a href="#Mapping" class="headerlink" title="Mapping"></a>Mapping</h3><img src="/images/nerf-notes-5/image-20220828235802444.png" style="zoom:80%;" />
 
 <p>需要注意的地方：</p>
 <ul>
@@ -553,7 +551,7 @@
 <li><p>NICE-SLAM使用了三个线程。一个线程是coarse level，一个线程跑staged optimization，一个是前端相机的tracking</p>
 </li>
 </ul>
-<h3 id="Tracking"><a href="#Tracking" class="headerlink" title="Tracking"></a>Tracking</h3><img src="/images/nerf-notes-5/image-20220828235819703.png" style="zoom:80%;">
+<h3 id="Tracking"><a href="#Tracking" class="headerlink" title="Tracking"></a>Tracking</h3><img src="/images/nerf-notes-5/image-20220828235819703.png" style="zoom:80%;" />
 
 <h3 id="保证局部更新的两个系统设计"><a href="#保证局部更新的两个系统设计" class="headerlink" title="保证局部更新的两个系统设计"></a>保证局部更新的两个系统设计</h3><p><img src="/images/nerf-notes-5/image-20220829003247098.png"></p>
 <p>NICE-SLAM基于网格的表示是只支持局部更新并且不会遭受与iMAP相同的遗忘问题，这两个设计不仅可以确保当前视图之外的几何保持静态，同时使得优化非常有效，每次只需要优化必要的参数，即优化当前视锥内的网格特征，不需要把整个网格所有特征放进来优化。</p>
@@ -1127,7 +1125,7 @@
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">467.9k</span>&nbsp;字
+                class="white-color">469.4k</span>&nbsp;字
             
             
             

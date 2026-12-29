@@ -79,9 +79,7 @@ DUSt3R相关工作MASt3R-SfM: a Fully">
     <!-- Liquid Glass: procedural refraction maps + glass interactions -->
     <script defer src="/js/liquid-glass.js"></script>
 
-<meta name="generator" content="Hexo 5.4.2">
-<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
+<meta name="generator" content="Hexo 5.4.2"><link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
 </head>
 
 
@@ -401,22 +399,22 @@ DUSt3R相关工作MASt3R-SfM: a Fully">
 <p><img src="/images/paper-reading-dust3r-series-01/image-20250324161002504.png"></p>
 <p><strong>Pointmap Matching</strong></p>
 <p>这部分比较有意思，不过思路非常简单，先通过投影优化得到一个粗匹配，再根据feature实现细匹配。这个算法可以用cuda实现并行化，速度非常快。比mast3r论文里面的fast nn快不少。</p>
-<img src="/images/paper-reading-dust3r-series-01/image-20250325153224276.png" style="zoom:50%;">
+<img src="/images/paper-reading-dust3r-series-01/image-20250325153224276.png" style="zoom:50%;" />
 
 <p><strong>不过这也导致这篇论文引入了一个假设：相机必须要有一个唯一的光心。</strong></p>
-<img src="/images/paper-reading-dust3r-series-01/image-20250324161519198.png" style="zoom:50%;">
+<img src="/images/paper-reading-dust3r-series-01/image-20250324161519198.png" style="zoom:50%;" />
 
 <p><strong>Tracking and Pointmap Fusion</strong></p>
-<img src="/images/paper-reading-dust3r-series-01/image-20250325152828469.png" style="zoom: 50%;">
+<img src="/images/paper-reading-dust3r-series-01/image-20250325152828469.png" style="zoom: 50%;" />
 
 <p>Tracking部分，最小化3D点误差可能没有那么鲁棒，因为深度预测不一致的情况是频繁的。所以论文基于上面这个公式进行了修改，还是像Pointmap Matching那样计算directional ray error：</p>
-<img src="/images/paper-reading-dust3r-series-01/image-20250325153103167.png" style="zoom:50%;">
+<img src="/images/paper-reading-dust3r-series-01/image-20250325153103167.png" style="zoom:50%;" />
 
 <p>最终，位姿求解通过下面的公式：</p>
-<img src="/images/paper-reading-dust3r-series-01/image-20250325153401821.png" style="zoom:50%;">
+<img src="/images/paper-reading-dust3r-series-01/image-20250325153401821.png" style="zoom:50%;" />
 
 <p>Pointmap Fusion部分，论文提到初始的pointmap具有较大的误差和较低的置信度，他们尝试了各种方法，最后发现加权平均最适合在过滤噪声的同时保持一致性。因此通过如下的公式来进行pointmap fusion：</p>
-<img src="/images/paper-reading-dust3r-series-01/image-20250325153608115.png" style="zoom:50%;">
+<img src="/images/paper-reading-dust3r-series-01/image-20250325153608115.png" style="zoom:50%;" />
 
 <p><strong>Graph Construction and Loop Closure</strong></p>
 <p>关键帧添加标准：valid matches数量低于阈值，或者unique keyframe pixels低于阈值（这里不太理解，可能得看代码了）；</p>
@@ -427,14 +425,14 @@ DUSt3R相关工作MASt3R-SfM: a Fully">
 <blockquote>
 <p>公式写大了，编号挤下去了哈哈哈哈哈</p>
 </blockquote>
-<img src="/images/paper-reading-dust3r-series-01/image-20250325153816338.png" style="zoom:50%;">
+<img src="/images/paper-reading-dust3r-series-01/image-20250325153816338.png" style="zoom:50%;" />
 
 <p><strong>Relocalisation</strong></p>
 <p>做的比较传统，跟丢之后查数据库，查到有匹配的帧再添加新的边到graph中。</p>
 <p><strong>Known Calibration</strong></p>
 <p>从实验来看，这个对位姿精度提升比较大，但是对重建的精度提升有限。</p>
 <p>论文做的和我想得差不多，利用相机内参来调整pointmap，反向投影，并且在像素空间上计算残差。</p>
-<img src="/images/paper-reading-dust3r-series-01/image-20250325154203475.png" style="zoom:50%;">
+<img src="/images/paper-reading-dust3r-series-01/image-20250325154203475.png" style="zoom:50%;" />
 
 <p><strong>Limitations and Future Work</strong></p>
 <p>论文提到的这个点很有意思：While we can estimate accurate geometry by filtering pointmaps in the frontend, we do not currently refine all geometry in the full global optimisation. While DROIDSLAM optimises per-pixel depth via bundle adjustment, this framework permits incoherent geometry. A method that can make pointmaps globally consistent in 3D while retaining the coherence of the original MASt3R predictions all in real-time would be an interesting direction for future work.</p>
@@ -452,7 +450,7 @@ DUSt3R相关工作MASt3R-SfM: a Fully">
 <p><img src="/images/paper-reading-dust3r-series-01/image-20250326210358052.png"></p>
 <h3 id="Fast3R-Towards-3D-Reconstruction-of-1000-Images-in-One-Forward-Pass"><a href="#Fast3R-Towards-3D-Reconstruction-of-1000-Images-in-One-Forward-Pass" class="headerlink" title="Fast3R: Towards 3D Reconstruction of 1000+ Images in One Forward Pass"></a>Fast3R: Towards 3D Reconstruction of 1000+ Images in One Forward Pass</h3><p><img src="/images/paper-reading-dust3r-series-01/image-20250326210604839.png"></p>
 <p>关于Fusion Transformer</p>
-<img src="/images/paper-reading-dust3r-series-01/image-20250326211536047.png" style="zoom:50%;">
+<img src="/images/paper-reading-dust3r-series-01/image-20250326211536047.png" style="zoom:50%;" />
 
 
 
@@ -462,7 +460,7 @@ DUSt3R相关工作MASt3R-SfM: a Fully">
 <p><img src="/images/paper-reading-dust3r-series-01/image-20250326221400752.png"></p>
 <h3 id="Spann3R-3D-Reconstruction-with-Spatial-Memory"><a href="#Spann3R-3D-Reconstruction-with-Spatial-Memory" class="headerlink" title="Spann3R: 3D Reconstruction with Spatial Memory"></a>Spann3R: 3D Reconstruction with Spatial Memory</h3><p>从哪里看到对Spann3R的评价，说这个工作比较适合对物体进行重建，对场景的重建效果很不好。</p>
 <p><img src="/images/paper-reading-dust3r-series-01/image-20250326214339434.png"></p>
-<img src="/images/paper-reading-dust3r-series-01/image-20250326221037225.png" style="zoom:50%;">
+<img src="/images/paper-reading-dust3r-series-01/image-20250326221037225.png" style="zoom:50%;" />
 
 
 
@@ -1015,7 +1013,7 @@ DUSt3R相关工作MASt3R-SfM: a Fully">
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">467.9k</span>&nbsp;字
+                class="white-color">469.4k</span>&nbsp;字
             
             
             

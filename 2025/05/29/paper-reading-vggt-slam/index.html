@@ -78,9 +78,7 @@ However, VGGT is limited in the number of frames th">
     <!-- Liquid Glass: procedural refraction maps + glass interactions -->
     <script defer src="/js/liquid-glass.js"></script>
 
-<meta name="generator" content="Hexo 5.4.2">
-<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
+<meta name="generator" content="Hexo 5.4.2"><link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
 </head>
 
 
@@ -360,7 +358,7 @@ However, VGGT is limited in the number of frames th">
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    5.4k
+                    5.5k
                 </div>
                 
 
@@ -414,17 +412,17 @@ However, VGGT is limited in the number of frames th">
 </blockquote>
 <h3 id="我之前的实验"><a href="#我之前的实验" class="headerlink" title="我之前的实验"></a>我之前的实验</h3><p>我之前也用sim3做过类似的事情，确实也是存在这个问题。虽然之后可以做BA去优化，但是BA只能优化sparse的点，毕竟track是sparse的。除非我们进行dense的track，这样我们才能真正解决这个问题，但是这样的话，开销太大了。</p>
 <p>比如在scannet数据集上，我使用VGGT得到了下面两个submap，现在我希望进行sim3的对齐。</p>
-<img src="/images/paper-reading-vggt-slam/image-20250529154659534.png" style="zoom: 50%;">
+<img src="/images/paper-reading-vggt-slam/image-20250529154659534.png" style="zoom: 50%;" />
 
-<img src="/images/paper-reading-vggt-slam/image-20250529154707568.png" style="zoom: 50%;">
+<img src="/images/paper-reading-vggt-slam/image-20250529154707568.png" style="zoom: 50%;" />
 
 <p>sim3对齐之后的位姿：</p>
-<img src="/images/paper-reading-vggt-slam/image-20250529154721008.png" style="zoom: 50%;">
+<img src="/images/paper-reading-vggt-slam/image-20250529154721008.png" style="zoom: 50%;" />
 
 <p>对齐之后的mesh：（分层挺明显的）</p>
-<img src="/images/paper-reading-vggt-slam/image-20250529154731930.png" style="zoom: 50%;">
+<img src="/images/paper-reading-vggt-slam/image-20250529154731930.png" style="zoom: 50%;" />
 
-<img src="/images/paper-reading-vggt-slam/image-20250529154745809.png" style="zoom: 50%;">
+<img src="/images/paper-reading-vggt-slam/image-20250529154745809.png" style="zoom: 50%;" />
 
 <h3 id="补充一个我的观点"><a href="#补充一个我的观点" class="headerlink" title="补充一个我的观点"></a>补充一个我的观点</h3><p><strong>CVPR 2025 Oral</strong>《MoGe: Unlocking Accurate Monocular Geometry Estimation for Open-Domain Images with Optimal Training Supervision》在下图指出了scale-invariant会出现不一致的监督信号，这会导致模型估计出来的depth存在歧义。</p>
 <p><img src="/images/paper-reading-vggt-slam/image-20250529155507771.png"></p>
@@ -433,16 +431,16 @@ However, VGGT is limited in the number of frames th">
 <p>想象一下，拍摄同一个物体，距离近拍摄一张图，和距离远但是变焦缩放后再拍摄一张图像，看起来好像物体是同样大小的，但是深度却相差很大。对于背景复杂的场景，主体大小不变或者主体占比很小，而背景变化了，可能预测的depth还好，但如果背景比较简单，网络对主体的关注度更高，预测的depth就可能会出问题了。</p>
 <p><strong>这种情况最著名的就是，希区柯克变焦。</strong>下面是我以前拍的一段希区柯克变焦视频。</p>
 <p>【西工大图书馆希区柯克变焦】 <a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV11w7VzgESF/?share_source=copy_web&amp;vd_source=5040c17d0665f566f786d3874bbfd13d">https://www.bilibili.com/video/BV11w7VzgESF/?share_source=copy_web&amp;vd_source=5040c17d0665f566f786d3874bbfd13d</a></p>
-<img src="/images/paper-reading-vggt-slam/image-20250529160644232.png" style="zoom: 50%;">
+<img src="/images/paper-reading-vggt-slam/image-20250529160644232.png" style="zoom: 50%;" />
 
-<img src="/images/paper-reading-vggt-slam/image-20250529160656238.png" style="zoom: 50%;">
+<img src="/images/paper-reading-vggt-slam/image-20250529160656238.png" style="zoom: 50%;" />
 
 <p>尽管VGGT-SLAM没有指出这一点，但是，VGGT会有这个问题吗？VGGT是用scale-invariant训练的吗？</p>
 <p>是的是的，有的有的！看VGGT论文3.4 Training部分，depth loss和pointmap是follow的DUSt3R的。</p>
-<img src="/images/paper-reading-vggt-slam/image-20250529161040681.png" style="zoom:50%;">
+<img src="/images/paper-reading-vggt-slam/image-20250529161040681.png" style="zoom:50%;" />
 
 <p>而DUSt3R是怎么做的呢？在DUSt3R论文3.2. Traning Objective部分，这个其实就是scale-invariant的loss。</p>
-<img src="/images/paper-reading-vggt-slam/image-20250529161129051.png" style="zoom:50%;">
+<img src="/images/paper-reading-vggt-slam/image-20250529161129051.png" style="zoom:50%;" />
 
 <h2 id="做了什么？"><a href="#做了什么？" class="headerlink" title="做了什么？"></a>做了什么？</h2><p>We present VGGT-SLAM, a dense RGB SLAM system constructed by incrementally and globally aligning submaps created from the feed-forward scene reconstruction approach VGGT using only uncalibrated monocular cameras.</p>
 <blockquote>
@@ -499,7 +497,7 @@ However, VGGT is limited in the number of frames th">
 <li><strong>Iloop</strong>：用于回环闭合的图像集合。最多可以包含<code>wloop</code>帧，这些帧将被用于子图的回环闭合。</li>
 </ol>
 </li>
-<li>最终，构建子图的图像集为：<code>Ilatest ← {Mprior}∪Ilatest∪Iloop</code>，即将上述三组图像集合拼接起来，作为子图的图像输入。</li>
+<li>最终，构建子图的图像集为：<code>Ilatest ← &#123;Mprior&#125;∪Ilatest∪Iloop</code>，即将上述三组图像集合拼接起来，作为子图的图像输入。</li>
 </ul>
 <p><strong>生成子图</strong>：</p>
 <ul>
@@ -534,7 +532,7 @@ $$<br>这个二维的单应变换矩阵H包含了相机内参、旋转、平移�
 <p>回顾相机标定的例子，这是一个利用二维平面的单应变换求相机内参的过程，这有个前提——我们知道标定板的参数。假如我们并不知道标定板的参数，那这个过程是有歧义的，$\frac{t n^T}{d}$ 无法确定，导致 $H = K \left( R - \frac{t n^T}{d} \right) K^{-1}$ 中的 $R - \frac{t n^T}{d}$ 不唯一，从而相机内参也不唯一。这进一步导致，我们恢复出来的三维坐标具有不确定性，这种不确定性可能表现为坐标系的某种变换，例如缩放、旋转或畸变。恢复出的三维坐标可能在比例上不准确，或者点之间的相对位置关系失真，无法反映标定板在真实世界中的实际几何结构。</p>
 <p>现在，我们抛开标定板，我们来审视三维空间中任意物体的重建，我们并不知道三维空间中物体的边长等相关的信息，也不知道相机的内参。这样的话，重建出来的点云和恢复的相机内参并不是唯一的，他们都会包含一个unknown projective transformation。</p>
 <p>回顾课程<a target="_blank" rel="noopener" href="http://web.stanford.edu/class/cs231a/">CS231A: Computer Vision, From 3D Perception to 3D Reconstruction and beyond</a>的透视投影矩阵(Perspective Projection Matrices)M。</p>
-<img src="/images/paper-reading-vggt-slam/image-20221012165344068.png" style="zoom:50%;">
+<img src="/images/paper-reading-vggt-slam/image-20221012165344068.png" style="zoom:50%;" />
 
 <p>我们可以把二维平面的单应变换推广到三维空间中的单应变换：<br>$$
 \begin{align*}
@@ -555,14 +553,14 @@ $$<br>事实上，存在一个完整的解集，表示所有可能的矩阵 H的
 <p><img src="/images/paper-reading-vggt-slam/image-20250529193426020.png"></p>
 <p>这里我们介绍<strong>投影重建定理</strong>（The projective reconstruction theorem）：在重建问题中，之前提到过投影等价解的问题，即通过不同的投影变换可能会得到不同的解。换句话说，从二维图像中的对应点出发，我们可能会得到多组不同的三维重建解，它们彼此通过投影变换关联。但是，如果有足够多的对应点（至少8个），并且这些点不处于某些特殊的退化配置中（例如，所有点都在同一直线上，或者在同一平面内等），那么从这些点出发<strong>得到的三维重建解是唯一的，且这些解只会在投影变换下发生变化</strong>。即，<strong>虽然通过不同的投影变换可以得到不同的解，但它们代表的是同一物理场景</strong>。</p>
 <p>也就是说，<strong>如果我们不知道相机内参，我们三维重建出来的结果，和真实的场景会相差一个投影变换。即，存在projective ambiguity。</strong></p>
-<h4 id="如何解决这个问题呢？"><a href="#如何解决这个问题呢？" class="headerlink" title="如何解决这个问题呢？"></a>如何解决这个问题呢？</h4><p>VGGT-SLAM输入给VGGT的图像集为：<code>Ilatest ← {Mprior}∪Ilatest∪Iloop</code>，这说明submap之间存在完全一样的图像帧，这样可以产生密集的匹配关系（毕竟同一张图，不需要特征匹配）。</p>
+<h4 id="如何解决这个问题呢？"><a href="#如何解决这个问题呢？" class="headerlink" title="如何解决这个问题呢？"></a>如何解决这个问题呢？</h4><p>VGGT-SLAM输入给VGGT的图像集为：<code>Ilatest ← &#123;Mprior&#125;∪Ilatest∪Iloop</code>，这说明submap之间存在完全一样的图像帧，这样可以产生密集的匹配关系（毕竟同一张图，不需要特征匹配）。</p>
 <p>通过这个完全一样的图像帧，就可以去求解单应矩阵。由于单应矩阵是按比例估计的，论文按行列式的四次方根进行缩放，使得行列式是单位行列式，这样得到的矩阵属于SL(4)。</p>
 <p>对这个问题，这个工作特意设计好了，不同的submap有完全一样的图像帧，可以得到完全对应的两个点云，这么dense的correspondence，干什么不能干？所以这篇论文求一个Homography，不过维度不一样，常见的是相机标定的Homography，是平面的；而这里是三维的，从SL(3)拓展到了SL(4)。</p>
 <p>这里重建出来的场景和gt还是会相差一个投影变换，但是论文把不同的submap与gt相差的投影变换统一起来了，这样即使分成多个submap的重建，看起来也是几何一致的，不会存在扭曲或者分层的情况。</p>
 <p><strong>另外，本节内容建议看对应的论文章节，更直观：</strong></p>
-<img src="/images/paper-reading-vggt-slam/image-20250529170601400.png" style="zoom:50%;">
+<img src="/images/paper-reading-vggt-slam/image-20250529170601400.png" style="zoom:50%;" />
 
-<img src="/images/paper-reading-vggt-slam/image-20250529170627279.png" style="zoom:50%;">
+<img src="/images/paper-reading-vggt-slam/image-20250529170627279.png" style="zoom:50%;" />
 
 <h3 id="Loop-closures"><a href="#Loop-closures" class="headerlink" title="Loop closures"></a>Loop closures</h3><p><strong>图像检索（步骤 1）</strong>：</p>
 <ul>
@@ -584,10 +582,10 @@ $$<br>事实上，存在一个完整的解集，表示所有可能的矩阵 H的
 </ul>
 <p><strong>替代方法</strong>：可以不使用SALAD描述符，而是使用VGGT的微调DINO骨干网络的输出令牌来生成图像描述符。然而，这种方法需要更多的内存，因为DINO输出的特征比SALAD描述符更大。相比之下，原始的SALAD方法更为节省内存，因为它存储的是较小的描述符，并且避免了存储实际图像。</p>
 <h3 id="Backend-Nonlinear-factor-graph-optimization-on-the-SL-4-manifold"><a href="#Backend-Nonlinear-factor-graph-optimization-on-the-SL-4-manifold" class="headerlink" title="Backend: Nonlinear factor graph optimization on the SL(4) manifold"></a>Backend: Nonlinear factor graph optimization on the SL(4) manifold</h3><p>在前面的种种铺垫之后，我们现在知道VGGT-SLAM最终的目的就是，让所有的submap与gt相比，拥有相同的Homography矩阵。所以论文设计的代价函数就是：</p>
-<img src="/images/paper-reading-vggt-slam/image-20250529215346081.png" style="zoom:50%;">
+<img src="/images/paper-reading-vggt-slam/image-20250529215346081.png" style="zoom:50%;" />
 
 <p>通过线性最小二乘可以求解这个问题，具体看论文的内容即可。</p>
-<img src="/images/paper-reading-vggt-slam/image-20250529215708342.png" style="zoom:50%;">
+<img src="/images/paper-reading-vggt-slam/image-20250529215708342.png" style="zoom:50%;" />
 
 <h2 id="实验部分"><a href="#实验部分" class="headerlink" title="实验部分"></a>实验部分</h2><p><strong>我其实觉得VGGT-SLAM的实验反而证明了，VGGT训练的是比较好的，因为我看sim3和SL4其实没有太大的差别，这说明VGGT学的是很接近GT的，每次输出的结果与GT的Homography是非常相似的。</strong></p>
 <p><img src="/images/paper-reading-vggt-slam/image-20250529215748246.png"></p>
@@ -1162,7 +1160,7 @@ $$<br>事实上，存在一个完整的解集，表示所有可能的矩阵 H的
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">467.9k</span>&nbsp;字
+                class="white-color">469.4k</span>&nbsp;字
             
             
             

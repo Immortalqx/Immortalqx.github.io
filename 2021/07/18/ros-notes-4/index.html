@@ -77,9 +77,7 @@ ROS中机器人模型包含大量">
     <!-- Liquid Glass: procedural refraction maps + glass interactions -->
     <script defer src="/js/liquid-glass.js"></script>
 
-<meta name="generator" content="Hexo 5.4.2">
-<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
+<meta name="generator" content="Hexo 5.4.2"><link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
 </head>
 
 
@@ -455,17 +453,17 @@ ROS中机器人模型包含大量">
 <p>ROS中实际上是靠tf tree来表示整个系统的坐标系关系的，而非简单地靠多个两两父子坐标系的转换关系来描述的。这里的<code>TransformStampde.msg</code>消息的tf tree消息类型的片段即其中的一对父子坐标系位姿的描述方式，tf tree消息类型基于<code>TransformStampde.msg</code>消息，因此先介绍<code>TransformStampde.msg</code>。<code>TransformStampde.msg</code>本质上描述的是tf tree中一小段tf变换。</p>
 <p>具体消息类型如下：</p>
 <p><code>geometry_msgs/TransformStamped</code>（可见该消息类型是属于<code>geometry_msgs</code>程序包的，而非tf包）</p>
-<pre class="line-numbers language-none"><code class="language-none">std_mags/Header header
+<pre class="line-numbers language-none"><code class="language-none">std_mags&#x2F;Header header
         uint32 seq
         time stamp
         string frame_id
 string child_frame_id
-geometry_msgs/Transform transform
-        geometry_msgs/Vector3 translation
+geometry_msgs&#x2F;Transform transform
+        geometry_msgs&#x2F;Vector3 translation
                 float64 x
                 float64 y
                 float64 z
-        geometry_msgs/Quaternion rotation
+        geometry_msgs&#x2F;Quaternion rotation
                 float64 x
                 float64 y
                 flaot64 z
@@ -476,18 +474,18 @@ geometry_msgs/Transform transform
 <p>这样就相当于tf tree是由很多的frame之间tf拼接而成。刚才说的<code>TransformStampde.msg</code>消息类型表示的是两个frame之间tf关系，接下来要介绍真正在<code>/tf</code>话题上进行传输的tf tree的消息类型。</p>
 <p>在tf2中的tf树对应的消息类型是<code>tf2_msgs/TFMessage.msg</code>。可见该消息位于<code>tf2_msgs</code>程序包内。</p>
 <p>tf2_msgs/TFMessage消息的具体格式：</p>
-<pre class="line-numbers language-none"><code class="language-none">geometry_msgs/TransformStamped[] transforms
-        std_msgs/Header header
+<pre class="line-numbers language-none"><code class="language-none">geometry_msgs&#x2F;TransformStamped[] transforms
+        std_msgs&#x2F;Header header
                 uint32 seq
                 time stamp
                 string frame_id
         string child_frame_id
-        geometry_msgs/Transform transform
-                geometry_msgs/Vector3 translation
+        geometry_msgs&#x2F;Transform transform
+                geometry_msgs&#x2F;Vector3 translation
                         float64 x
                         float64 y
                         float64 z
-                geometry_msgs/Quaternion rotation
+                geometry_msgs&#x2F;Quaternion rotation
                         float64 x
                         float64 y
                         flaot64 z
@@ -1071,7 +1069,7 @@ geometry_msgs/Transform transform
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">467.9k</span>&nbsp;字
+                class="white-color">469.4k</span>&nbsp;字
             
             
             

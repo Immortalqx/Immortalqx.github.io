@@ -76,9 +76,7 @@
     <!-- Liquid Glass: procedural refraction maps + glass interactions -->
     <script defer src="/js/liquid-glass.js"></script>
 
-<meta name="generator" content="Hexo 5.4.2">
-<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
+<meta name="generator" content="Hexo 5.4.2"><link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
 </head>
 
 
@@ -398,7 +396,7 @@
 <p>对于depth rendering，论文说这是他们这部分的关键：</p>
 <ul>
 <li><p>当前的所有Gaussian SLAM渲染深度的方式都和渲染颜色的方式一样，用alpha blending。但是这会导致单个高斯渲染的深度是从中间到两边下降的，不适合用来单独拟合一些近似是平面的区域。论文这里放了一张图来展示；</p>
-<img src="/images/paper-reading-rtg-slam/image-20240605210350123.png" style="zoom:50%;">
+<img src="/images/paper-reading-rtg-slam/image-20240605210350123.png" style="zoom:50%;" />
 
 <blockquote>
 <p><strong>==疑问：目前对rendering部分理解的不是很透彻，有两个疑问==</strong></p>
@@ -415,7 +413,7 @@
 <li><p><strong>depth rendering的核心思路是：</strong>对于每个像素，计算view ray与距离最近的不透明ellipsoid disc的交点来获得像素的深度。</p>
 <blockquote>
 <p>ellipsoid disc就是高斯椭球两个相对长的轴构成的椭圆面，因为论文前面提到了把短轴作为高斯的法向。</p>
-<img src="/images/paper-reading-rtg-slam/image-20240605212807029.png" style="zoom:67%;">
+<img src="/images/paper-reading-rtg-slam/image-20240605212807029.png" style="zoom:67%;" />
 
 <blockquote>
 <p>The normal vector is defined as the direction of the smallest eigenvector.</p>
@@ -427,7 +425,7 @@
 <li>而如果夹角比较大，影响的像素点少，当成Ellipse Disc处理可能误差也比较大，于是这部分的像素的深度都是根据高斯的中心点来算的。</li>
 </ul>
 </blockquote>
-<img src="/images/paper-reading-rtg-slam/image-20240605214130735.png" style="zoom:67%;">
+<img src="/images/paper-reading-rtg-slam/image-20240605214130735.png" style="zoom:67%;" />
 
 </li>
 </ul>
@@ -436,7 +434,7 @@
 </blockquote>
 <h4 id="Input-pre-processing"><a href="#Input-pre-processing" class="headerlink" title="Input pre-processing"></a>Input pre-processing</h4><p>根据输入的RGB和Depth，计算local vertex map和local normal map，再利用估计的相机位姿转换成global vertex map和local normal map</p>
 <h4 id="Gaussians-adding"><a href="#Gaussians-adding" class="headerlink" title="Gaussians adding"></a>Gaussians adding</h4><p>这里评价了Gaussian Splatting的Density Control策略是低效的，然后说自己利用基于几何和外观的高斯添加策略是更有效更可靠的，具体是根据渲染的结果计算一个掩码来确定为哪些像素添加高斯：</p>
-<img src="/images/paper-reading-rtg-slam/image-20240608144803374.png" style="zoom:80%;">
+<img src="/images/paper-reading-rtg-slam/image-20240608144803374.png" style="zoom:80%;" />
 
 <p>这里$M_s$是应该添加新几何图形的区域，它的计算依据是：像素射线经过很少的高斯或者没有经过高斯，即新观测的区域；以及深度重渲染的误差过大，即新观测的表面区域与现有场景在这个视角下渲染的结果有区别。</p>
 <p>这里$M_c$表示几何上准确但颜色误差过大的区域。</p>
@@ -460,19 +458,19 @@
 </blockquote>
 </li>
 <li><p>color和depth还是很经典的损失函数，这里论文希望透明高斯函数专注于在不影响其他区域的情况下精炼局部的颜色，因此设计了一个正则化项。总体的损失函数是:</p>
-<img src="/images/paper-reading-rtg-slam/image-20240608152744013.png" style="zoom:80%;">
+<img src="/images/paper-reading-rtg-slam/image-20240608152744013.png" style="zoom:80%;" />
 </li>
 <li><p>论文注意到优化后的高斯函数能很好拟合当前时间窗口，但是对于之前的视图，渲染质量会下降。这里他们提出了一种融合策略，通过加权平均的方法把当前的结果和以前的结果融合到一起，这样可以有效避免遗忘问题：</p>
-<img src="/images/paper-reading-rtg-slam/image-20240608153533128.png" style="zoom:80%;">
+<img src="/images/paper-reading-rtg-slam/image-20240608153533128.png" style="zoom:80%;" />
 </li>
 <li><p>优化所有高斯是非常耗时的，因此论文不优化稳定高斯，只关注受到不稳定高斯分布影响的像素，从而避免对所有像素的优化。</p>
 </li>
 </ul>
 <h4 id="State-management"><a href="#State-management" class="headerlink" title="State management"></a>State management</h4><p>一些稳定高斯和不稳定高斯之间的转换策略，以及错误高斯（长时间不稳定）的删除</p>
-<img src="/images/paper-reading-rtg-slam/image-20240608153855692.png" style="zoom:67%;">
+<img src="/images/paper-reading-rtg-slam/image-20240608153855692.png" style="zoom:67%;" />
 
 <h4 id="Camera-tracking"><a href="#Camera-tracking" class="headerlink" title="Camera tracking"></a>Camera tracking</h4><p><strong>使用frame-to-model的ICP算法作为front-end odometry</strong>，使用前一帧中优化的高斯函数来渲染深度图、法线图，并且转换到全局空间，然后给定当前帧，通过最小化3D反向投影误差得到位姿：</p>
-<img src="/images/paper-reading-rtg-slam/image-20240608154323318.png" style="zoom:67%;">
+<img src="/images/paper-reading-rtg-slam/image-20240608154323318.png" style="zoom:67%;" />
 
 <p>论文还提到为了减小大场景的累积漂移，用了类似ORB-SLAM2的后端优化线程，完成位姿估计的同时还会保留一组3D landmark用于后端的优化。</p>
 <blockquote>
@@ -488,7 +486,7 @@
 <p>只记录个人认为值得注意的细节</p>
 </blockquote>
 <h3 id="GAUSSIAN-INITIALIZATION"><a href="#GAUSSIAN-INITIALIZATION" class="headerlink" title="GAUSSIAN INITIALIZATION"></a>GAUSSIAN INITIALIZATION</h3><p>每个新的高斯都会初始化为一个平面圆盘，根据最近的三个高斯来计算轴的长度，三个轴的比例为1：1：0.1</p>
-<img src="/images/paper-reading-rtg-slam/image-20240608155942944.png" style="zoom:67%;">
+<img src="/images/paper-reading-rtg-slam/image-20240608155942944.png" style="zoom:67%;" />
 
 <h3 id="IMPLEMENTATION-DETAILS"><a href="#IMPLEMENTATION-DETAILS" class="headerlink" title="IMPLEMENTATION DETAILS"></a>IMPLEMENTATION DETAILS</h3><p>系统由三个线程构成：高斯优化、前端在线跟踪、后端图优化。</p>
 <p>前端在线跟踪是用python+pytorch实现的，而后端优化部分是基于ORB-SLAM2用C语言实现的。</p>
@@ -1056,7 +1054,7 @@
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">467.9k</span>&nbsp;字
+                class="white-color">469.4k</span>&nbsp;字
             
             
             

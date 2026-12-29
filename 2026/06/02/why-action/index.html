@@ -77,9 +77,7 @@
     <!-- Liquid Glass: procedural refraction maps + glass interactions -->
     <script defer src="/js/liquid-glass.js"></script>
 
-<meta name="generator" content="Hexo 5.4.2">
-<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
+<meta name="generator" content="Hexo 5.4.2"><link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
 </head>
 
 
@@ -397,11 +395,11 @@
 <p>结合这些论文的讨论，我觉得机器人的智能问题可以概括为：<strong>行为泛化</strong>。这里的行为泛化，指一个有身体的智能体，怎样在环境、身体、目标、反馈、经验和时间都变化的情况下，继续生成、维持、修正、重组和扩展有效行为。其中，会说话会交流是一种行为，会执行一些动作完成一些事情也是一种行为。</p>
 <h2 id="1-机器人的算法框架应该是什么样的？"><a href="#1-机器人的算法框架应该是什么样的？" class="headerlink" title="1. 机器人的算法框架应该是什么样的？"></a>1. 机器人的算法框架应该是什么样的？</h2><p>在讨论本篇文章的主题之前，我们可以先来看一看，一个比较通用的机器人算法框架应该是什么样的。</p>
 <p>这个问题在上世纪60-70年代，就有相关的研究了，当时的人们认为，机器人应该先进行感知，再对这个世界进行建模，然后进行规划，再开始执行操作，把操作的信号发给电机，这个过程是串行的。1969年，Nils J. Nilsson[1]把这个过程分为了三步：(1) problem-solving, (2) modelling, and (3) perception。<strong>其中modelling的功能个人认为与现在的world model是非常相似的，“A body of knowledge about the effects of actions is a type of model of the world.”。</strong>而两年后，Nils J. Nilsson等人[2]把这个过程进一步细化，写成了initial world model、goal formula、operator、precondition 和 effect 的组合，让系统在 world models 的空间里寻找一串 operators完成任务。</p>
-<img src="/images/why-action/image-20260529210650667.png" style="zoom:50%;">
+<img src="/images/why-action/image-20260529210650667.png" style="zoom:50%;" />
 
-<img src="/images/why-action/image-20260529210700949.png" style="zoom:50%;">
+<img src="/images/why-action/image-20260529210700949.png" style="zoom:50%;" />
 
-<img src="/images/why-action/image-20260529210711217.png" style="zoom:50%;">
+<img src="/images/why-action/image-20260529210711217.png" style="zoom:50%;" />
 
 <p>显然，这一套方法（如下图[90]，以及下下图的Figure 1所示）在当时存在很多问题，尤其是算力的瓶颈，导致这种串行的方法很难做到实时，而物理世界的变化往往是迅速的，机器人处理的往往是过时的信息。</p>
 <blockquote>
@@ -661,7 +659,7 @@
 <tr>
 <td>π0 / openpi [18]</td>
 <td>连续 action chunk；每步是 robot-specific action/config vector，可覆盖 single-arm、dual-arm、gripper、mobile base 和 vertically actuated torso 等控制维度。</td>
-<td>action chunk <code>A_t=[a_t,...,a_{t+H-1}]</code>，论文任务中 <code>H=50</code>；action/config vector 统一 pad 到最大 18 维。UR5e 为 7D，bimanual UR5e/Trossen/ARX 为 14D，Franka 为 8D，mobile Trossen/ARX 为 16D，mobile Fibocom 为 17D；20 Hz 机器人执行 16 步后重查，50 Hz 机器人执行 25 步后重查。</td>
+<td>action chunk <code>A_t=[a_t,...,a_&#123;t+H-1&#125;]</code>，论文任务中 <code>H=50</code>；action/config vector 统一 pad 到最大 18 维。UR5e 为 7D，bimanual UR5e/Trossen/ARX 为 14D，Franka 为 8D，mobile Trossen/ARX 为 16D，mobile Fibocom 为 17D；20 Hz 机器人执行 16 步后重查，50 Hz 机器人执行 25 步后重查。</td>
 <td>action expert 生成 <code>H=50</code> continuous chunk；部署时按时间展开为逐步 <code>a_t</code>，机器人在每个控制周期接收对应 embodiment 的 action vector；UR5e/Franka 执行 16 步后重查，其他 50 Hz 机器人执行 25 步后重查。</td>
 <td>在预训练 VLM backbone 上加入 action expert，用 flow matching 生成连续 action chunk；zero-padding 用于统一多 embodiment 张量维度。</td>
 </tr>
@@ -694,7 +692,7 @@
 </tr>
 <tr>
 <td>Fast-WAM [64]</td>
-<td><code>a_{1:h}</code> 形式的 action chunk；每步 action 的物理 schema 继承 LIBERO、RoboTwin 2.0 或真实 Galaxea R1 Lite towel-folding setup。</td>
+<td><code>a_&#123;1:h&#125;</code> 形式的 action chunk；每步 action 的物理 schema 继承 LIBERO、RoboTwin 2.0 或真实 Galaxea R1 Lite towel-folding setup。</td>
 <td>主实验 action horizon <code>h=32</code>；真实 towel-folding 系统报告约 190 ms inference latency；LIBERO/RoboTwin/Galaxea 分别接收各自任务设置下的 action vector sequence。</td>
 <td>推理时 video backbone 只处理当前 observation context，action expert 生成 <code>h=32</code> action chunk；LIBERO/RoboTwin simulator 或 Galaxea robot setup 按时间消费该 chunk 中的逐步 action vector。</td>
 <td>训练时对 action tokens 和 future video latents 做 joint flow matching；测试时移除 future video branch，用 world-grounded latent features 支撑 direct action generation。</td>
@@ -702,7 +700,7 @@
 <tr>
 <td>VLA-JEPA [65]</td>
 <td>7D EEF-control action：EEF delta position、delta axis-angle rotation 和 binary gripper command。论文对 joint-position-control baseline 另用 joint-space delta positions。</td>
-<td>action dimension 为 7，state dimension 为 8，future action horizon 为 7；EEF delta/action 和 joint delta action 做 min-max normalization 到 <code>[0,1]</code>；gripper command 二值化为 <code>{0,1}</code>；action head 使用 4 个 denoising timesteps。</td>
+<td>action dimension 为 7，state dimension 为 8，future action horizon 为 7；EEF delta/action 和 joint delta action 做 min-max normalization 到 <code>[0,1]</code>；gripper command 二值化为 <code>&#123;0,1&#125;</code>；action head 使用 4 个 denoising timesteps。</td>
 <td>latent world model 预测 action-relevant future latent state；flow-matching DiT action head 输出 future EEF action；执行时还原为 EEF delta position、delta axis-angle rotation 和 binary gripper command，LIBERO/SimplerEnv/Franka 接收这一 7D EEF action。</td>
 <td>Qwen3-VL、V-JEPA2 encoder 和 JEPA-style latent world model 产生 future latent supervision；action head 在 embodied action token 条件下用 flow matching 生成 EEF action trajectory。</td>
 </tr>
@@ -783,7 +781,7 @@
 <p><strong>比如给一组图像，VGGT会预测每一张图像的pose，而VLA可能会根据语言指令去预测机器人末端的pose，它们其实都是一个预测物理量的过程[13][17][74]。</strong></p>
 </blockquote>
 <p>回顾DUSt3R、VGGT、VGGT_Omega等论文[73][74][25]，尤其是VGGT_Omega，似乎已经把3D Reconstruction的scaling law给证明了，depth+pose投影得到的3D Reconstruction结果确实是存在scaling law的[25]，但仔细看的话，pose的实验数据没有展示完全[25]。我认为pose可能是最关键的、最底层的，因为只要有了pose，我们其实什么都有了。<strong>我认为pose可能难以被scaling up，但是这么简单类比的话，VLA、WAM应该也难以scaling up</strong>，不过我相信它们应该是有能力做到一个比较低精度的action预测的，做一个比较粗糙的执行。而后续再结合传统方法，也许这样才能解决具身的问题？</p>
-<img src="/images/why-action/image-20260602164603105.png" style="zoom:67%;">
+<img src="/images/why-action/image-20260602164603105.png" style="zoom:67%;" />
 
 <blockquote>
 <p>注1：本文中的框图是使用codex+drawio绘制的，如果你对这个流程感兴趣，可以看看我的GitHub仓库：</p>
@@ -1444,7 +1442,7 @@
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">467.9k</span>&nbsp;字
+                class="white-color">469.4k</span>&nbsp;字
             
             
             

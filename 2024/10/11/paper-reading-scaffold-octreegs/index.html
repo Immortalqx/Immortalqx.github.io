@@ -75,9 +75,7 @@
     <!-- Liquid Glass: procedural refraction maps + glass interactions -->
     <script defer src="/js/liquid-glass.js"></script>
 
-<meta name="generator" content="Hexo 5.4.2">
-<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
+<meta name="generator" content="Hexo 5.4.2"><link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
 </head>
 
 
@@ -426,7 +424,7 @@
 <li><p>从anchor到gaussian：</p>
 <p>$\mu = x_v + O_v  l_v$</p>
 <p>其他参数通过网络解码feature拿到</p>
-<img src="/images/paper-reading-Scaffold-OctreeGS/image-20241018150148940.png" style="zoom:67%;">
+<img src="/images/paper-reading-Scaffold-OctreeGS/image-20241018150148940.png" style="zoom:67%;" />
 </li>
 <li><p>anchor的生长：</p>
 <p>看论文描述，还是类似于Gaussian Splatting的ADC，平均梯度大于阈值，才会生长一个新的锚点。</p>
@@ -444,13 +442,13 @@
 <p>论文里面没找到scaffold保存的是什么，如果是anchor+MLP的话，那确实可以做到还挺小的。。。</p>
 <p>如果是最终保存的ply，用ply来对比，那就非常不合适了。</p>
 </blockquote>
-<img src="/images/paper-reading-Scaffold-OctreeGS/image-20241018162143198.png" style="zoom: 67%;">
+<img src="/images/paper-reading-Scaffold-OctreeGS/image-20241018162143198.png" style="zoom: 67%;" />
 
-<img src="/images/paper-reading-Scaffold-OctreeGS/image-20241018162256737.png" style="zoom:67%;">
+<img src="/images/paper-reading-Scaffold-OctreeGS/image-20241018162256737.png" style="zoom:67%;" />
 </li>
 <li><p>这个实验就更有意思了，看起来最终一个锚点只会产生3-5个高斯。这样的话，锚点的方法和高斯的方法，参数量其实是差不多的。</p>
 <p>不过这个实验也挺有意义的，说明scaffold倾向于去生成不冗余的高斯。</p>
-<img src="/images/paper-reading-Scaffold-OctreeGS/image-20241018162833086.png" style="zoom:67%;">
+<img src="/images/paper-reading-Scaffold-OctreeGS/image-20241018162833086.png" style="zoom:67%;" />
 
 
 
@@ -458,7 +456,7 @@
 </ul>
 <h2 id="Octree-GS-Towards-Consistent-Real-time-Rendering-with-LOD-Structured-3D-Gaussians"><a href="#Octree-GS-Towards-Consistent-Real-time-Rendering-with-LOD-Structured-3D-Gaussians" class="headerlink" title="Octree-GS: Towards Consistent Real-time Rendering with LOD-Structured 3D Gaussians"></a>Octree-GS: Towards Consistent Real-time Rendering with LOD-Structured 3D Gaussians</h2><p><strong>论文的motivation：</strong>However, both of them(Scaffold-GS、Mip-Splatting等工作) <strong>inherit the view-frustum-only based Gaussian selection strategy</strong>, which gives rise to two primary issues. Firstly, this requires rendering every details of an object presented within the view frustum, regardless of whether it is observed from a near or far viewpoint. This redundancy in computation can result in potential inefficiencies and inconsistencies in rendering speed, especially in scenarios involving zoom-out trajectories in large-scale, detail-rich scenes. Secondly, the agnostic approach to LOD implies that all 3D Gaussians must compete to represent the scene across all observed views, leading to compromised rendering quality across different levels of detail.</p>
 <p><strong>论文的贡献：</strong>We found it 1) further enhances the alignment of 3D Gaussians with the content presented in the training images, improving the rendering quality without increasing performance overhead; 2) enables consistent rendering speed by dynamically adjusting the fetched LOD on-the-fly. We demonstrate its superiority in modeling large-scale scenes and extreme-view sequences.</p>
-<img src="/images/paper-reading-Scaffold-OctreeGS/image-20241011210235377.png" style="zoom:67%;">
+<img src="/images/paper-reading-Scaffold-OctreeGS/image-20241011210235377.png" style="zoom:67%;" />
 
 <p>看图注，创建的是有界的八叉树。不过用八叉树来控制细节，还挺方便的。</p>
 <p>感觉和scaffold-gs相比，就是在它上面加了个八叉树，锚点通过八叉树来获取，根据观看距离和场景的丰富程度来给定lod的级别？其他并没有什么很新颖的内容了。</p>
@@ -888,7 +886,7 @@
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">467.9k</span>&nbsp;字
+                class="white-color">469.4k</span>&nbsp;字
             
             
             

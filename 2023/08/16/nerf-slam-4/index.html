@@ -83,9 +83,7 @@ NeRF b">
     <!-- Liquid Glass: procedural refraction maps + glass interactions -->
     <script defer src="/js/liquid-glass.js"></script>
 
-<meta name="generator" content="Hexo 5.4.2">
-<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
+<meta name="generator" content="Hexo 5.4.2"><link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
 </head>
 
 
@@ -508,12 +506,12 @@ feature_grid<span class="token operator">=</span>torch<span class="token punctua
 feature<span class="token operator">=</span>feature_grid<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">,</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token number">2</span><span class="token punctuation">,</span><span class="token number">3</span><span class="token punctuation">]</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
 <h2 id="网络模型"><a href="#网络模型" class="headerlink" title="网络模型"></a>网络模型</h2><h4 id="类class-NICE-nn-Module"><a href="#类class-NICE-nn-Module" class="headerlink" title="类class NICE(nn.Module)"></a>类<code>class NICE(nn.Module)</code></h4><p><strong>论文对应部分：</strong>3.1. Hierarchical Scene Representation</p>
-<img src="/images/nerf-slam-4/2023-08-13 12-01-49 的屏幕截图.png" style="zoom:50%;">
+<img src="/images/nerf-slam-4/2023-08-13 12-01-49 的屏幕截图.png" style="zoom:50%;" />
 
-<p><strong>对<code>def forward(self, p, c_grid, stage='middle', **kwargs)</code>的理解：</strong></p>
+<p><strong>对<code>def forward(self, p, c_grid, stage=&#39;middle&#39;, **kwargs)</code>的理解：</strong></p>
 <p>这部分主要服务于论文介绍的<strong>3.3. Mapping and Tracking</strong>，每个stage应该是和优化相关的，而不是和论文里提到的middle-leve、fine-level的输出相关。</p>
 <p>下面是论文提到的Mapping阶段的三阶段优化：</p>
-<img src="/images/nerf-slam-4/2023-08-13 12-06-56 的屏幕截图.png" style="zoom: 50%;">
+<img src="/images/nerf-slam-4/2023-08-13 12-06-56 的屏幕截图.png" style="zoom: 50%;" />
 
 <p><strong>演示</strong></p>
 <pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> torch
@@ -600,7 +598,7 @@ torch<span class="token punctuation">.</span><span class="token builtin">min</sp
 gt_depth<span class="token operator">=</span>torch<span class="token punctuation">.</span>tensor<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">,</span><span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">]</span><span class="token punctuation">,</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">,</span><span class="token punctuation">[</span><span class="token number">9</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
 
 <span class="token comment"># 拿到有深度的部分</span>
-gt_none_zero_mask <span class="token operator">=</span> gt_depth <span class="token operator">&gt;</span> <span class="token number">0</span>
+gt_none_zero_mask <span class="token operator">=</span> gt_depth <span class="token operator">></span> <span class="token number">0</span>
 gt_none_zero <span class="token operator">=</span> gt_depth<span class="token punctuation">[</span>gt_none_zero_mask<span class="token punctuation">]</span>
 gt_none_zero <span class="token operator">=</span> gt_none_zero<span class="token punctuation">.</span>unsqueeze<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span>
 
@@ -628,7 +626,7 @@ z_vals_surface_depth_zero<span class="token punctuation">.</span>unsqueeze<span 
 z_vals_surface<span class="token punctuation">[</span><span class="token operator">~</span>gt_none_zero_mask<span class="token punctuation">,</span> <span class="token punctuation">:</span><span class="token punctuation">]</span> <span class="token operator">=</span> z_vals_surface_depth_zero<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
 <p><strong>演示z_vals的获取</strong></p>
-<img src="/images/nerf-slam-4/IMG_2305.PNG" style="zoom: 25%;">
+<img src="/images/nerf-slam-4/IMG_2305.PNG" style="zoom: 25%;" />
 
 <pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">import</span> torch
 
@@ -956,12 +954,12 @@ pointsf <span class="token operator">=</span> pts<span class="token punctuation"
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/tags/%E4%B8%89%E7%BB%B4%E9%87%8D%E5%BB%BA/">
-                        <span class="chip bg-color">三维重建</span>
-                    </a>
-                    
                     <a href="/tags/3DGS/">
                         <span class="chip bg-color">3DGS</span>
+                    </a>
+                    
+                    <a href="/tags/%E4%B8%89%E7%BB%B4%E9%87%8D%E5%BB%BA/">
+                        <span class="chip bg-color">三维重建</span>
                     </a>
                     
                 </div>
@@ -1211,7 +1209,7 @@ pointsf <span class="token operator">=</span> pts<span class="token punctuation"
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">467.9k</span>&nbsp;字
+                class="white-color">469.4k</span>&nbsp;字
             
             
             

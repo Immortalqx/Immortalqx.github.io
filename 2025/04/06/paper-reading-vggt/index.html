@@ -76,9 +76,7 @@
     <!-- Liquid Glass: procedural refraction maps + glass interactions -->
     <script defer src="/js/liquid-glass.js"></script>
 
-<meta name="generator" content="Hexo 5.4.2">
-<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
+<meta name="generator" content="Hexo 5.4.2"><link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
 </head>
 
 
@@ -396,14 +394,14 @@
 </blockquote>
 <h2 id="Method"><a href="#Method" class="headerlink" title="Method"></a>Method</h2><p>简单明了的Architecture Overview👍</p>
 <p><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250405212205455.png"></p>
-<h3 id="Problem-definition-and-notation"><a href="#Problem-definition-and-notation" class="headerlink" title="Problem definition and notation"></a>Problem definition and notation</h3><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250405213528961.png" style="zoom:67%;">
+<h3 id="Problem-definition-and-notation"><a href="#Problem-definition-and-notation" class="headerlink" title="Problem definition and notation"></a>Problem definition and notation</h3><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250405213528961.png" style="zoom:67%;" />
 
 <p>一个可能比较关键的信息，网络架构被设计为，除了第一帧之外，所有帧不管怎么排序都是等价的。这是否说明，第一帧（参考帧）的选取，比较关键？</p>
-<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250405215039601.png" style="zoom:67%;">
+<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250405215039601.png" style="zoom:67%;" />
 
 <h3 id="Feature-Backbone"><a href="#Feature-Backbone" class="headerlink" title="Feature Backbone"></a>Feature Backbone</h3><p>略，论文里面有非常详细的介绍，直观易懂</p>
 <h3 id="Prediction-heads"><a href="#Prediction-heads" class="headerlink" title="Prediction heads"></a>Prediction heads</h3><p>略，论文里面有非常详细的介绍，直观易懂</p>
-<h3 id="Training"><a href="#Training" class="headerlink" title="Training"></a>Training</h3><h4 id="Training-Loss"><a href="#Training-Loss" class="headerlink" title="Training Loss"></a>Training Loss</h4><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250406152134514.png" style="zoom:67%;">
+<h3 id="Training"><a href="#Training" class="headerlink" title="Training"></a>Training</h3><h4 id="Training-Loss"><a href="#Training-Loss" class="headerlink" title="Training Loss"></a>Training Loss</h4><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250406152134514.png" style="zoom:67%;" />
 
 <h4 id="Ground-Truth-Coordinate-Normalization"><a href="#Ground-Truth-Coordinate-Normalization" class="headerlink" title="Ground Truth Coordinate Normalization"></a>Ground Truth Coordinate Normalization</h4><p>这部分提了一个比较有意思的点:Importantly, unlike DUSt3R, we do not apply such normalization to the predictions output by the transformer; instead, we force it to learn the normalization we choose from the training data.</p>
 <blockquote>
@@ -411,19 +409,19 @@
 </blockquote>
 <h4 id="Implementation-Details"><a href="#Implementation-Details" class="headerlink" title="Implementation Details"></a>Implementation Details</h4><p>训练的输入是随机的2-24帧；</p>
 <p>训练使用了64张A100，花了9天时间。</p>
-<h4 id="Training-Data"><a href="#Training-Data" class="headerlink" title="Training Data"></a>Training Data</h4><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250406153423825.png" style="zoom:50%;">
+<h4 id="Training-Data"><a href="#Training-Data" class="headerlink" title="Training Data"></a>Training Data</h4><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250406153423825.png" style="zoom:50%;" />
 
 <h2 id="Experiments"><a href="#Experiments" class="headerlink" title="Experiments"></a>Experiments</h2><p>VGGT+BA的效果是最好的，不过花费额的时间可能会稍微长一点。</p>
 <blockquote>
 <p>得去找找BA的代码才行！！！</p>
 </blockquote>
-<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250406153526905.png" style="zoom:67%;">
+<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250406153526905.png" style="zoom:67%;" />
 
 <p>此外，从下面这个实验来看，预测local geometry + pose的结果比预测global geometry要好。</p>
-<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250406153609477.png" style="zoom:67%;">
+<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250406153609477.png" style="zoom:67%;" />
 
 <p>从消融实验来看，就像建元汇报说的那样，如果没有track，指标会下降。</p>
-<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250406153820020.png" style="zoom:67%;">
+<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250406153820020.png" style="zoom:67%;" />
 
 <p>其他的实验看论文吧~</p>
 <h2 id="Discussions"><a href="#Discussions" class="headerlink" title="Discussions"></a>Discussions</h2><p>这部分作者写了很多，非常值得看一看。</p>
@@ -448,7 +446,7 @@
 </li>
 </ul>
 <h3 id="Patchifying"><a href="#Patchifying" class="headerlink" title="Patchifying"></a>Patchifying</h3><p>DINOv2 model</p>
-<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250406155610010.png" style="zoom:67%;">
+<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250406155610010.png" style="zoom:67%;" />
 
 <h3 id="Differentiable-BA"><a href="#Differentiable-BA" class="headerlink" title="Differentiable BA"></a>Differentiable BA</h3><p>看起来，VGGT的BA和VGGSfM的BA是差不多的？</p>
 <p>不过作者提到尽管Differentiable BA表现了良好的性能，但是会导致每个training step慢4倍。</p>
@@ -475,7 +473,7 @@
 </ul>
 </li>
 <li><p>这种完全tokenize化的设计，以及Frame Attention保证了训练的时候可以<strong>用随机的帧数</strong>进行训练。测试的时候模型展现了很好的泛化能力。</p>
-<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250403210723658.png" style="zoom:33%;">
+<img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250403210723658.png" style="zoom:33%;" />
 </li>
 <li><p>即使从来没有训练过VGGT学习single view task，但是VGGT的表现和领域内的SOTA基本相当。</p>
 <p><img src="/images/paper-reading-FLARE-VGGSFM-VGGT/image-20250403212448594.png"></p>
@@ -1030,7 +1028,7 @@
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">467.9k</span>&nbsp;字
+                class="white-color">469.4k</span>&nbsp;字
             
             
             

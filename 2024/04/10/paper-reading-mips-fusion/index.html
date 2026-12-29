@@ -78,9 +78,7 @@ Mul">
     <!-- Liquid Glass: procedural refraction maps + glass interactions -->
     <script defer src="/js/liquid-glass.js"></script>
 
-<meta name="generator" content="Hexo 5.4.2">
-<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
+<meta name="generator" content="Hexo 5.4.2"><link rel="alternate" href="/atom.xml" title="所念皆星河" type="application/atom+xml">
 </head>
 
 
@@ -386,37 +384,37 @@ Mul">
 
         <div class="card-content article-card-content">
             <div id="articleContent">
-                <h1 id="论文阅读《MIPS-Fusion-Multi-Implicit-Submaps-for-Scalable-and-Robust-Online-Neural-RGB-D-》Reconstruction"><a href="#论文阅读《MIPS-Fusion-Multi-Implicit-Submaps-for-Scalable-and-Robust-Online-Neural-RGB-D-》Reconstruction" class="headerlink" title="论文阅读《MIPS-Fusion: Multi-Implicit-Submaps for Scalable and Robust Online Neural RGB-D 》Reconstruction"></a>论文阅读《MIPS-Fusion: Multi-Implicit-Submaps for Scalable and Robust Online Neural RGB-D 》Reconstruction</h1><h3 id="System-Pipeline"><a href="#System-Pipeline" class="headerlink" title="System Pipeline"></a>System Pipeline</h3><img src="/images/paper-reading-MIPS-Fusion/image-20240410131638745.png" style="zoom: 80%;">
+                <h1 id="论文阅读《MIPS-Fusion-Multi-Implicit-Submaps-for-Scalable-and-Robust-Online-Neural-RGB-D-》Reconstruction"><a href="#论文阅读《MIPS-Fusion-Multi-Implicit-Submaps-for-Scalable-and-Robust-Online-Neural-RGB-D-》Reconstruction" class="headerlink" title="论文阅读《MIPS-Fusion: Multi-Implicit-Submaps for Scalable and Robust Online Neural RGB-D 》Reconstruction"></a>论文阅读《MIPS-Fusion: Multi-Implicit-Submaps for Scalable and Robust Online Neural RGB-D 》Reconstruction</h1><h3 id="System-Pipeline"><a href="#System-Pipeline" class="headerlink" title="System Pipeline"></a>System Pipeline</h3><img src="/images/paper-reading-MIPS-Fusion/image-20240410131638745.png" style="zoom: 80%;" />
 
 <h3 id="Multi-Implicit-Submap-Representation"><a href="#Multi-Implicit-Submap-Representation" class="headerlink" title="Multi-Implicit-Submap Representation"></a>Multi-Implicit-Submap Representation</h3><p>对于每一个子地图，表示为：TSDF（MLP分类器）、radiance filed（MLP场景表示or解码器）、第一个关键帧在全局地图中的姿态、关联的关键帧集合、axis-aligned长方体体素。</p>
 <p><strong>这里提到一个观点：</strong>构建子地图比较灵活，每一个子地图都可以作为一个整体进行转换。同时，由于子地图局部坐标分布导致low data bias，这样更容易学习。</p>
 <p><strong>Classification-based neural TSDF</strong></p>
 <p>区域内不重叠的点就直接查询MLP分类器拿到TSDF值了，而对于重叠部分的点，会使用如下公式，根据不确定性计算权重，再求一个加权和：</p>
-<img src="/images/paper-reading-MIPS-Fusion/image-20240410132325671.png" style="zoom:67%;">
+<img src="/images/paper-reading-MIPS-Fusion/image-20240410132325671.png" style="zoom:67%;" />
 
 <p>论文把TSDF值分成了5类，如下：</p>
-<img src="/images/paper-reading-MIPS-Fusion/image-20240410133057662.png" style="zoom:67%;">
+<img src="/images/paper-reading-MIPS-Fusion/image-20240410133057662.png" style="zoom:67%;" />
 
 <p>查询MLP分类器的话，就会得到该点处于这五个类别的概率，然后使用soft argmax函数就能拿到该点的TSDF值。</p>
 <blockquote>
 <p>这一步还挺妙的，用分类器。看论文的Fig.6. 分类器的方法收敛的速度更快。</p>
 <p>好像有一些深度估计的方法也是按照分类器的思路去做的。</p>
 </blockquote>
-<img src="/images/paper-reading-MIPS-Fusion/image-20240410133527668.png" style="zoom: 67%;">
+<img src="/images/paper-reading-MIPS-Fusion/image-20240410133527668.png" style="zoom: 67%;" />
 
 <p>这个所谓的soft argmax函数加了一个额外的参数，这个参数论文说是用来调整平滑度和梯度的。</p>
 <p>另外由于用这种分类器的方式，还可以计算出来TSDF的不确定度，而且对类别数量不敏感。下面这张图说明，至少Shannon entropy低的情况下，TSDF error极大概率也很低，所以可以只晒选Shannon entropy低的点。（主要是很多情况下Shannon entropy高，但实际上TSDF error又很低，存在假阳性的情况）</p>
-<img src="/images/paper-reading-MIPS-Fusion/image-20240410134542128.png" style="zoom: 67%;">
+<img src="/images/paper-reading-MIPS-Fusion/image-20240410134542128.png" style="zoom: 67%;" />
 
 <p><strong>Neural radiance field</strong></p>
 <p>上面的TSDF分类器表示了场景的几何结构，但是对于外观，这篇论文还是沿用了神经辐射场的方法，这部分看起来是主要参考的iMAP，省略了视线方向的编码。</p>
 <p><strong>Color and depth map rendering</strong></p>
 <p>这部分就是根据TSDF值去计算权重了，权重的计算方法和Co-SLAM比较相似。</p>
 <p>本文的：</p>
-<img src="/images/paper-reading-MIPS-Fusion/image-20240410214104301.png" style="zoom: 67%;">
+<img src="/images/paper-reading-MIPS-Fusion/image-20240410214104301.png" style="zoom: 67%;" />
 
 <p>Co-SLAM的：</p>
-<img src="/images/paper-reading-MIPS-Fusion/image-20240410214120538.png" style="zoom:67%;">
+<img src="/images/paper-reading-MIPS-Fusion/image-20240410214120538.png" style="zoom:67%;" />
 
 <p>另外，Co-SLAM应该是沿着射线进行采样了一系列的点；MIPS-Fusion声称他们是截断区域内进行采样。</p>
 <blockquote>
@@ -439,18 +437,18 @@ Mul">
 </blockquote>
 <p><strong>Depth-to-TSDF loss</strong>    we define a frame-to-model error metric to measure <strong>the fitness of how well 𝐷𝑡 “fits into” the TSDF under pose</strong></p>
 <p>大概意思就是，在这个pose下，对于某个像素p，根据观测的深度值计算出它世界坐标系下的坐标，再拿到在当前子图的坐标，去查询子图下定义的TSDF，如果pose正确的话，这个点到曲面的距离应该为0，即TSDF应该为0</p>
-<img src="/images/paper-reading-MIPS-Fusion/image-20240411102301885.png" style="zoom:67%;">
+<img src="/images/paper-reading-MIPS-Fusion/image-20240411102301885.png" style="zoom:67%;" />
 
 <p><strong>TSDF truncation-region loss</strong>    The truncation-region loss is devised to <strong>supervise the MLP to output correct SDF values for points within the truncation region</strong></p>
 <p>大概意思就是，根据传感器观测深度和采样深度计算一个SDF值，然后和网络预测的值做差，看看对不对。</p>
-<img src="/images/paper-reading-MIPS-Fusion/image-20240411104211489.png" style="zoom:67%;">
+<img src="/images/paper-reading-MIPS-Fusion/image-20240411104211489.png" style="zoom:67%;" />
 
 <p><strong>TSDF free-space loss</strong>    The free-space loss directs the neural map to output a value equal to the truncation value 𝜏 for the empty region in the visible side of the viewing frustum</p>
 <p>这里应该是希望TSDF MLP能够准确表示free space，即相机到物体表面的视锥内，TSDF值应该为1，对应的，网络的输出也应该尽可能地接近截断距离。这样设计有助于提高三维重建的质量和精度。</p>
-<img src="/images/paper-reading-MIPS-Fusion/image-20240411111210362.png" style="zoom:67%;">
+<img src="/images/paper-reading-MIPS-Fusion/image-20240411111210362.png" style="zoom:67%;" />
 
 <p><strong>RGB rendering loss</strong>    非常常规的损失函数了</p>
-<img src="/images/paper-reading-MIPS-Fusion/image-20240411112422189.png" style="zoom:67%;">
+<img src="/images/paper-reading-MIPS-Fusion/image-20240411112422189.png" style="zoom:67%;" />
 
 <h3 id="Tracking-with-Hybrid-Optimization"><a href="#Tracking-with-Hybrid-Optimization" class="headerlink" title="Tracking with Hybrid Optimization"></a>Tracking with Hybrid Optimization</h3><p>这里的Hybrid Optimization指的是结合了随即优化（RO）和基于梯度的优化（GO）。在固定次数的 RO 迭代之后，针对另外固定次数的迭代的两个损失调用 GO。</p>
 <p><strong>关于RO：</strong>Randomized pose optimization</p>
@@ -473,7 +471,7 @@ Mul">
 </blockquote>
 <p>Active submap optimization这里提到每个帧的优化包括5个不同的帧，包括：当前帧、submap第一个关键帧、随机选择的另外三个关键帧。</p>
 <p>根据下面的损失函数，看起来pose和d2t、rgb关联比较大，而mapping更关心tr与fs。</p>
-<img src="/images/paper-reading-MIPS-Fusion/image-20240411195438087.png" style="zoom:67%;">
+<img src="/images/paper-reading-MIPS-Fusion/image-20240411195438087.png" style="zoom:67%;" />
 
 <h3 id="Back-end-Optimization-and-Loop-Closure"><a href="#Back-end-Optimization-and-Loop-Closure" class="headerlink" title="Back-end Optimization and Loop Closure"></a>Back-end Optimization and Loop Closure</h3><p>开头提到这个工作分成两个线程，一个是tracking and mapping activate submap的，一个是refinement inactive submap的。</p>
 <p>Optimization of inactive submaps这里说，按顺序重复优化每一个inactive submap，对于每一个正在优化的submap，从中随机选择四个关键帧+第一帧进行优化，迭代10次。</p>
@@ -491,14 +489,14 @@ Mul">
 <p><strong>疑问：这个涉及至少四个submap的loop，或许指的是四个以上submap的subvolume重合的时候才回环一次？？？也可能是说相机轨迹跨越了至少四个不同子地图之后，才开始检测闭环？？？</strong></p>
 </blockquote>
 <h3 id="实验部分"><a href="#实验部分" class="headerlink" title="实验部分"></a>实验部分</h3><p>看论文的消融实验，看起来RO、SR、LC对结果的影响很大。其中如果没有SI、SR、LC，甚至可能会跑不完一个数据集。</p>
-<img src="/images/paper-reading-MIPS-Fusion/image-20240411205041142.png" style="zoom:80%;">
+<img src="/images/paper-reading-MIPS-Fusion/image-20240411205041142.png" style="zoom:80%;" />
 
 <p>另外实验也证明了RO、GO、RO+GO的方法中，RO+GO是最好的。</p>
 <p><strong>看了TUM RGBD数据集的结果，还是有一个问题：</strong>在常见的三个数据集上，MIPS-Fusion没有表现出非常亮眼的效果，可以理解。<strong>但是，为什么不放一些大场景、带回环的数据集的结果呢？？？</strong></p>
-<img src="/images/paper-reading-MIPS-Fusion/image-20240411205441212.png" style="zoom:80%;">
+<img src="/images/paper-reading-MIPS-Fusion/image-20240411205441212.png" style="zoom:80%;" />
 
 <p>不过这里倒是展示了FastCaMo-Large datasets的一些结果，可以看到论文方法的优越性</p>
-<img src="/images/paper-reading-MIPS-Fusion/image-20240411210338298.png" style="zoom:80%;">
+<img src="/images/paper-reading-MIPS-Fusion/image-20240411210338298.png" style="zoom:80%;" />
 
 
                 
@@ -1047,7 +1045,7 @@ Mul">
             <br>
             
             &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                class="white-color">467.9k</span>&nbsp;字
+                class="white-color">469.4k</span>&nbsp;字
             
             
             
