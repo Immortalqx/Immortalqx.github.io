@@ -305,7 +305,9 @@
         <i class="toc-arrow fas fa-chevron-down" aria-hidden="true"></i>
     </summary>
     <div class="toc-body">
+        
         <div id="toc-content" class="toc-pane is-active" data-toc-pane="toc"></div>
+        
         
         <div id="series-content" class="toc-pane" data-toc-pane="series" hidden>
             <div class="toc-series-header">
@@ -476,12 +478,12 @@
                                 <span class="chip bg-color">美股</span>
                             </a>
                         
-                            <a href="/tags/%E8%B4%A2%E6%8A%A5/">
-                                <span class="chip bg-color">财报</span>
-                            </a>
-                        
                             <a href="/tags/%E5%9F%BA%E6%9C%AC%E9%9D%A2/">
                                 <span class="chip bg-color">基本面</span>
+                            </a>
+                        
+                            <a href="/tags/%E8%B4%A2%E6%8A%A5/">
+                                <span class="chip bg-color">财报</span>
                             </a>
                         
                     </div>
@@ -697,12 +699,12 @@ $$</p>
                                     <span class="chip bg-color">美股</span>
                                 </a>
                             
-                                <a href="/tags/%E8%B4%A2%E6%8A%A5/">
-                                    <span class="chip bg-color">财报</span>
-                                </a>
-                            
                                 <a href="/tags/%E5%9F%BA%E6%9C%AC%E9%9D%A2/">
                                     <span class="chip bg-color">基本面</span>
+                                </a>
+                            
+                                <a href="/tags/%E8%B4%A2%E6%8A%A5/">
+                                    <span class="chip bg-color">财报</span>
                                 </a>
                             
                         </div>
@@ -982,12 +984,12 @@ $$</p>
                         <span class="chip bg-color">美股</span>
                     </a>
                     
-                    <a href="/tags/%E8%B4%A2%E6%8A%A5/">
-                        <span class="chip bg-color">财报</span>
-                    </a>
-                    
                     <a href="/tags/%E5%9F%BA%E6%9C%AC%E9%9D%A2/">
                         <span class="chip bg-color">基本面</span>
+                    </a>
+                    
+                    <a href="/tags/%E8%B4%A2%E6%8A%A5/">
+                        <span class="chip bg-color">财报</span>
                     </a>
                     
                 </div>
@@ -1041,13 +1043,16 @@ $$</p>
 <script src="/libs/tocbot/tocbot.min.js"></script>
 <script>
     $(function () {
-        tocbot.init({
-            tocSelector: '#toc-content',
-            contentSelector: '#articleContent',
-            headingsOffset: -($(window).height() * 0.4 - 45),
-            collapseDepth: Number('0'),
-            headingSelector: 'h2, h3, h4'
-        });
+        const tocContent = document.getElementById('toc-content');
+        if (tocContent) {
+            tocbot.init({
+                tocSelector: '#toc-content',
+                contentSelector: '#articleContent',
+                headingsOffset: -($(window).height() * 0.4 - 45),
+                collapseDepth: Number('0'),
+                headingSelector: 'h2, h3, h4'
+            });
+        }
 
         const tocPanel = document.getElementById('toc-aside');
         const seriesPane = document.getElementById('series-content');
@@ -1092,7 +1097,7 @@ $$</p>
         }
 
         // A post without usable h2/h3/h4 headings should fall back to series tab if available, or hide the empty panel.
-        if (document.querySelectorAll('#toc-content a').length === 0) {
+        if (tocContent && tocContent.querySelectorAll('a').length === 0) {
             if (seriesPane && tocPanel) {
                 const tocTabBtn = tocPanel.querySelector('.toc-tab[data-toc-tab="toc"]');
                 if (tocTabBtn) tocTabBtn.style.display = 'none';

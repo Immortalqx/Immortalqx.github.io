@@ -295,16 +295,85 @@ NeRF b">
     
     
 
-<details id="toc-aside" class="toc-panel" open>
+<details id="toc-aside" class="toc-panel has-series" open>
     <summary>
         
-        <i class="far fa-list-alt" aria-hidden="true"></i>
-        <span>目录</span>
+        <div class="toc-tabs" role="tablist" aria-label="目录 / 系列">
+            <button type="button" class="toc-tab is-active" role="tab" aria-selected="true" data-toc-tab="toc">
+                <i class="far fa-list-alt" aria-hidden="true"></i>
+                <span>目录</span>
+            </button>
+            <button type="button" class="toc-tab" role="tab" aria-selected="false" data-toc-tab="series">
+                <i class="fas fa-layer-group" aria-hidden="true"></i>
+                <span>系列</span>
+            </button>
+        </div>
         
         <i class="toc-arrow fas fa-chevron-down" aria-hidden="true"></i>
     </summary>
     <div class="toc-body">
+        
         <div id="toc-content" class="toc-pane is-active" data-toc-pane="toc"></div>
+        
+        
+        <div id="series-content" class="toc-pane" data-toc-pane="series" hidden>
+            <div class="toc-series-header">
+                <span class="toc-series-name">NeRF based SLAM学习笔记</span>
+                <span class="toc-series-count">5 / 7</span>
+            </div>
+            <ol class="toc-series-list">
+                
+                <li class="toc-series-item">
+                    <a href="/2023/07/26/nerf-slam-0/">
+                        <span class="toc-series-index">1.</span>
+                        <span class="toc-series-title">NeRF based SLAM学习笔记（1）：相关工作整理</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2023/07/30/nerf-slam-1/">
+                        <span class="toc-series-index">2.</span>
+                        <span class="toc-series-title">NeRF based SLAM学习笔记（2）：NeRF与iMap</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2023/08/02/nerf-slam-2/">
+                        <span class="toc-series-index">3.</span>
+                        <span class="toc-series-title">NeRF based SLAM学习笔记（3）：Nice-SLAM（1）</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2023/08/10/nerf-slam-3/">
+                        <span class="toc-series-index">4.</span>
+                        <span class="toc-series-title">NeRF based SLAM学习笔记（4）：Nice-SLAM（2）</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item is-current">
+                    <a href="/2023/08/16/nerf-slam-4/" aria-current="page">
+                        <span class="toc-series-index">5.</span>
+                        <span class="toc-series-title">NeRF based SLAM学习笔记（5）：NICE-SLAM源码阅读笔记（1）</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2024/03/01/nerf-slam-5/">
+                        <span class="toc-series-index">6.</span>
+                        <span class="toc-series-title">NeRF based SLAM学习笔记（6）：关于co-slam中提到的one-blob编码</span>
+                    </a>
+                </li>
+                
+                <li class="toc-series-item">
+                    <a href="/2024/04/02/nerf-slam-6/">
+                        <span class="toc-series-index">7.</span>
+                        <span class="toc-series-title">NeRF based SLAM学习笔记（7）：从Point NeRF到Loopy SLAM</span>
+                    </a>
+                </li>
+                
+            </ol>
+        </div>
         
     </div>
 </details>
@@ -999,13 +1068,16 @@ pointsf <span class="token operator">=</span> pts<span class="token punctuation"
 <script src="/libs/tocbot/tocbot.min.js"></script>
 <script>
     $(function () {
-        tocbot.init({
-            tocSelector: '#toc-content',
-            contentSelector: '#articleContent',
-            headingsOffset: -($(window).height() * 0.4 - 45),
-            collapseDepth: Number('0'),
-            headingSelector: 'h2, h3, h4'
-        });
+        const tocContent = document.getElementById('toc-content');
+        if (tocContent) {
+            tocbot.init({
+                tocSelector: '#toc-content',
+                contentSelector: '#articleContent',
+                headingsOffset: -($(window).height() * 0.4 - 45),
+                collapseDepth: Number('0'),
+                headingSelector: 'h2, h3, h4'
+            });
+        }
 
         const tocPanel = document.getElementById('toc-aside');
         const seriesPane = document.getElementById('series-content');
@@ -1050,7 +1122,7 @@ pointsf <span class="token operator">=</span> pts<span class="token punctuation"
         }
 
         // A post without usable h2/h3/h4 headings should fall back to series tab if available, or hide the empty panel.
-        if (document.querySelectorAll('#toc-content a').length === 0) {
+        if (tocContent && tocContent.querySelectorAll('a').length === 0) {
             if (seriesPane && tocPanel) {
                 const tocTabBtn = tocPanel.querySelector('.toc-tab[data-toc-tab="toc"]');
                 if (tocTabBtn) tocTabBtn.style.display = 'none';

@@ -298,7 +298,9 @@
         <i class="toc-arrow fas fa-chevron-down" aria-hidden="true"></i>
     </summary>
     <div class="toc-body">
+        
         <div id="toc-content" class="toc-pane is-active" data-toc-pane="toc"></div>
+        
         
     </div>
 </details>
@@ -1183,12 +1185,12 @@
                         <span class="chip bg-color">通用大模型</span>
                     </a>
                     
-                    <a href="/tags/%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0/">
-                        <span class="chip bg-color">论文笔记</span>
-                    </a>
-                    
                     <a href="/tags/Agent/">
                         <span class="chip bg-color">Agent</span>
+                    </a>
+                    
+                    <a href="/tags/%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0/">
+                        <span class="chip bg-color">论文笔记</span>
                     </a>
                     
                 </div>
@@ -1299,13 +1301,16 @@
 <script src="/libs/tocbot/tocbot.min.js"></script>
 <script>
     $(function () {
-        tocbot.init({
-            tocSelector: '#toc-content',
-            contentSelector: '#articleContent',
-            headingsOffset: -($(window).height() * 0.4 - 45),
-            collapseDepth: Number('0'),
-            headingSelector: 'h2, h3, h4'
-        });
+        const tocContent = document.getElementById('toc-content');
+        if (tocContent) {
+            tocbot.init({
+                tocSelector: '#toc-content',
+                contentSelector: '#articleContent',
+                headingsOffset: -($(window).height() * 0.4 - 45),
+                collapseDepth: Number('0'),
+                headingSelector: 'h2, h3, h4'
+            });
+        }
 
         const tocPanel = document.getElementById('toc-aside');
         const seriesPane = document.getElementById('series-content');
@@ -1350,7 +1355,7 @@
         }
 
         // A post without usable h2/h3/h4 headings should fall back to series tab if available, or hide the empty panel.
-        if (document.querySelectorAll('#toc-content a').length === 0) {
+        if (tocContent && tocContent.querySelectorAll('a').length === 0) {
             if (seriesPane && tocPanel) {
                 const tocTabBtn = tocPanel.querySelector('.toc-tab[data-toc-tab="toc"]');
                 if (tocTabBtn) tocTabBtn.style.display = 'none';
